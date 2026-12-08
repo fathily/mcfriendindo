@@ -21,7 +21,6 @@ on:
       - 'translations/java_literals_scope.json'
       - 'tools/patch_classfile.py'
       - 'translations/resource_overrides/indonesian/**'
-      - 'reports/PROGRESS-batch-*.md'
 
 permissions:
   contents: read
