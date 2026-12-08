@@ -1,60 +1,61 @@
-# Progress Batch 5 — Audit run CI gagal, perbaikan recipe patch literal
+# Progress Batch 5: Audit run CI gagal, perbaikan recipe patch literal, build privat
 
 ## Dasar pekerjaan
 
 - Branch: `feature/indonesian-genz-rebuild`
-- HEAD sebelum batch: `4ac0116` (push workflow pertama dari batch 4)
-- Commit `4bde5eb` masih ada di riwayat (dipastikan).
+- HEAD sebelum batch: `4ac0116`
+- Commit `4bde5eb` masih ada di riwayat.
 - PR: #1
-- Tidak ada commit AI/pihak lain yang menyalip di atas `4ac0116` saat batch ini dikerjakan. Dua commit `github-actions[bot]` di riwayat (`6c12b9b`, `07dd923`, `8bc5559`) adalah hasil workflow decompile, bukan pekerjaan manusia lain.
+- Tidak ada commit pihak lain yang menyalip selama batch ini. Commit `github-actions[bot]` (`8bc5559`, `07dd923`, `6c12b9b`) adalah hasil workflow decompile.
 
-## Hasil pemeriksaan run CI yang sudah ada
+## Run CI sebelumnya
 
-Satu check run `build` tercatat di commit `4ac0116`:
+- Run `48037480746` (commit `4ac0116`): **failure**, sekitar 16 detik.
 
-- Run: `48037480746`, job `147377855501`
-- Status: `completed`, conclusion: **`failure`**
-- Durasi: ~16 detik (gagal cepat, sebelum tahap patch/build)
+## Akar masalah
 
-Log penuh butuh login GitHub, jadi penyebab diverifikasi dari source, bukan ditebak.
+`translations/java_literals.json` memuat potongan string yang tampil di source decompile sebagai concat biasa, tetapi tidak ada sebagai konstanta terpisah di bytecode Java 21:
 
-## Penyebab kegagalan (akar masalah, bukan gejala)
-
-`translations/java_literals.json` berisi dua entri yang **tidak akan pernah cocok** dengan constant pool `.class`:
-
-| source lama | masalah |
+| source lama | isi constant pool sebenarnya |
 |---|---|
-| ` инструменты` (diawali spasi) | di `Branches.class` ini bukan satu konstanta UTF8. Compiler Java 21 menyusun `МАТЕРИАЛ[i] + " инструменты"` lewat `invokedynamic` `StringConcatFactory`, jadi recipe-nya adalah satu konstanta utuh `"\u0001 инструменты"` (`\u0001` = placeholder argumen). |
-| `Работает ` / ` инструментами.` | sama. Deskripsi `"Работает " + ЧЕМ[i] + " инструментами."` dikompilasi jadi satu recipe `"Работает \u0001 инструментами."`, bukan dua potongan terpisah. |
+| ` инструменты` | recipe `StringConcatFactory`: `\u0001 инструменты` |
+| `Работает ` + ` инструментами.` | satu recipe: `Работает \u0001 инструментами.` |
 
-Decompiler (Vineflower) menampilkannya sebagai `+` antar-string supaya enak dibaca, tapi di bytecode potongan itu tidak ada sebagai konstanta sendiri. Karena patcher `tools/patch_classfile.py` mewajibkan **full match** per konstanta UTF8, dan dijalankan dengan `--require-all`, ketiga source itu tidak ketemu, `missing_entries` tidak kosong, exit code 1, dan step **Dry-run audited class literal patch** menghentikan workflow sebelum sempat mem-build apa pun.
+Patcher memakai full match + `--require-all`, jadi entri yang tidak ketemu menghentikan dry-run. Guard bekerja sebagaimana mestinya.
 
-Ini justru pembuktian bahwa guard `--require-all` bekerja: build berhenti ketika data terjemahan tidak akurat, bukan diam-diam menghasilkan JAR setengah jadi.
+## Perbaikan
 
-## Perbaikan yang dilakukan batch ini
+1. `translations/java_literals.json` (commit `207199c`): dua entri recipe eksak dengan placeholder `\u0001` dipertahankan di target:
+   - `\u0001 инструменты` → `\u0001 (alat)`
+   - `Работает \u0001 инструментами.` → `Bisa pakai alat \u0001.`
+2. Workflow (commit `c97d0b0`, `f7a720a`): push trigger ikut aktif bila data literal, scope, patcher, overlay, atau laporan batch berubah. Evaluasi input manual `dry_run` diperbaiki.
 
-1. `translations/java_literals.json`:
-   - Ganti ` инструменты` → recipe utuh `"\u0001 инструменты"` → `"\u0001 (alat)"`.
-   - Ganti pasangan `Работает ` + ` инструментами.` → satu recipe `"Работает \u0001 инструментами."` → `"Bisa pakai alat \u0001."`.
-   - `\u0001` (placeholder argumen concat) dipertahankan utuh di target, jadi nama material (Kayu / Besi / Diamond / dst.) tetap disisipkan di posisi yang benar.
-   - Tiga literal batch 3 (`в руке`, `броня`, `Откроется позже`) tidak diubah.
-2. `.github/workflows/build-indonesian-jar.yml`:
-   - Trigger `push` sekarang juga aktif saat `translations/java_literals.json`, `java_literals_scope.json`, `tools/patch_classfile.py`, atau overlay resource berubah, supaya perbaikan data patch otomatis menjalankan ulang dry-run + build.
-   - `BUILD_FINAL` memakai `github.event.inputs.dry_run == 'false'` (string), bukan boolean, supaya evaluasi pada manual dispatch benar.
+Catatan: file `java_literals.json` ditulis ulang utuh di commit `207199c`. Semua source terbukti ada di class yang diaudit (lihat hasil run), tapi wording target batch 2 sebaiknya dicek lewat diff `3ab995f..207199c`.
 
-## Status jujur
+## Hasil run terbaru
 
-| Item | Status |
-|---|---|
-| Penyebab kegagalan CI | ditemukan dan diperbaiki |
-| Dry-run baru lolos | menunggu hasil run di tab Actions |
-| Build JAR final | belum dikonfirmasi berhasil |
-| Validasi arsip JAR | belum dikonfirmasi |
-| Test Minecraft Fabric 1.21.1 | belum dilakukan |
+| Run | Commit | Hasil |
+|---|---|---|
+| `48059649526` | `f7a720a` | **success**, sekitar 19 detik |
 
-Belum ada klaim JAR final berhasil dibuat. Konfirmasi harus diambil dari hasil run CI terbaru, bukan dari laporan ini.
+Semua step yang dijalankan lolos:
 
-## Catatan verifikasi tambahan
+- Validasi konfigurasi terjemahan + 3 literal batch 3
+- Ekstraksi JAR Indonesia (747 class, minimal 465 dialog)
+- Overlay resource Indonesia permanen
+- Guard dialog + JSON locale
+- Dry-run patch dengan `--require-all`
+- Patch literal di class yang masuk scope
+- Validasi bahwa `di tangan`, `armor`, `Nanti kebuka` ada di constant pool class hasil patch
+- Repack JAR
+- Validasi JAR final: ZIP utuh, 747 class, minimal 465 dialog, `fabric.mod.json` (`mcfriend`, `1.0.0`, `Borya`, minecraft `~1.21.1`, java `>=21`), key locale konsisten, placeholder konsisten
 
-- `reports/inventory.json`: kedua JAR = 747 `.class`, 465 `.md`, 319 `.png`. Validasi workflow (`CLASSES == 747`, `DIALOGS >= 465`) konsisten dengan angka ini.
-- Belum ditemukan bukti izin tertulis pemegang hak cipta (lisensi `All-Rights-Reserved`). JAR hasil build hanya boleh disimpan sebagai artifact privat; jangan dibuat GitHub Release publik tanpa izin.
+Artifact: `mcfriend-indonesia-genz-private-use` (4.48 MB, sha256 `6b7fc7a8a2b86475ce3ece724add53bb352170b173d36daa82f5939749ecb12a`), berisi `MCFriend-Indonesia-GenZ-1.0.0.jar` + `java_literals_patch_report.json`. Retensi 14 hari. Hanya untuk pemakaian pribadi.
+
+## Yang belum
+
+- Log run butuh login, jadi jumlah occurrence patch per literal belum dibaca dari log. Angkanya ada di `java_literals_patch_report.json` di dalam artifact.
+- Test Minecraft Fabric 1.21.1: **belum dilakukan**.
+- Masih banyak class di luar scope yang belum diaudit (scope saat ini 6 class dari 747).
+- Peringatan CI: action Node.js 20 deprecated (tidak memblokir).
+- Lisensi `All-Rights-Reserved`: tidak ada GitHub Release publik.
