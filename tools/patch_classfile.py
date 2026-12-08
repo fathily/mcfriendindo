@@ -7,10 +7,11 @@ rewrites the class file without modifying bytecode or any other structure.
 
 Safety boundaries:
 - only classes allowed by translations/java_literals_scope.json are scanned;
+- an entry may additionally pin itself to specific classes via "classes";
 - only exact source strings from translations/java_literals.json are replaced;
 - UTF-8 entries used as class/method/field names or descriptors are never touched;
 - dialogue .md files and every non-.class resource are out of scope;
-- duplicate source literals with conflicting targets are rejected;
+- duplicate source literals with conflicting targets in the same class are rejected;
 - class files are parsed again after patching before they replace the originals.
 """
 from __future__ import annotations
@@ -19,7 +20,7 @@ import argparse
 import json
 import struct
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -149,13 +150,24 @@ def patch_bytes(data: bytes, replacements: dict[str, str]) -> tuple[bytes, Count
     return patched, changed
 
 
-def load_config() -> tuple[list[dict], dict[str, str], list[str]]:
+def normalize_prefix(value: str) -> str:
+    stem = str(value).strip().strip("/")
+    if stem.endswith(".class"):
+        stem = stem[:-6]
+    return stem
+
+
+def matches_prefix(stem: str, prefix: str) -> bool:
+    return stem == prefix or stem.startswith(prefix + "$")
+
+
+def load_config() -> tuple[list[dict], list[str]]:
     raw = json.loads(TRANSLATIONS.read_text(encoding="utf-8"))
     entries = raw.get("entries", [])
     if not isinstance(entries, list) or not entries:
         raise ValueError("translations/java_literals.json has no entries")
 
-    replacements: dict[str, str] = {}
+    cleaned: list[dict] = []
     for item in entries:
         source = item.get("source")
         target = item.get("target")
@@ -163,24 +175,56 @@ def load_config() -> tuple[list[dict], dict[str, str], list[str]]:
             raise ValueError(f"invalid source literal: {source!r}")
         if not isinstance(target, str) or not target:
             raise ValueError(f"empty/invalid target for {source!r}")
-        old = replacements.get(source)
-        if old is not None and old != target:
-            raise ValueError(f"conflicting targets for {source!r}: {old!r} vs {target!r}")
-        replacements[source] = target
+        pinned = item.get("classes", [])
+        if isinstance(pinned, str):
+            pinned = [pinned]
+        if not isinstance(pinned, list):
+            raise ValueError(f"invalid 'classes' for {source!r}")
+        cleaned.append({
+            "source": source,
+            "target": target,
+            "where": item.get("where", ""),
+            "kind": item.get("kind", ""),
+            "classes": [normalize_prefix(p) for p in pinned if normalize_prefix(p)],
+        })
 
     scope_raw = json.loads(SCOPE.read_text(encoding="utf-8"))
     prefixes = scope_raw.get("class_prefixes", [])
     if not isinstance(prefixes, list) or not prefixes:
         raise ValueError("translations/java_literals_scope.json has no class_prefixes")
-    normalized = [str(p).strip("/") for p in prefixes if str(p).strip("/")]
+    normalized = [normalize_prefix(p) for p in prefixes if normalize_prefix(p)]
     if not normalized:
         raise ValueError("class scope is empty")
-    return entries, replacements, normalized
+
+    # Every pinned class must also be inside the audited global scope.
+    for item in cleaned:
+        for pinned in item["classes"]:
+            if not any(pinned == prefix or pinned.startswith(prefix + "$") for prefix in normalized):
+                raise ValueError(
+                    f"entry {item['source']!r} pins class {pinned!r} that is not in java_literals_scope.json"
+                )
+    return cleaned, normalized
 
 
 def in_scope(relative: str, prefixes: list[str]) -> bool:
-    stem = relative[:-6] if relative.endswith(".class") else relative
-    return any(stem == prefix or stem.startswith(prefix + "$") for prefix in prefixes)
+    stem = normalize_prefix(relative)
+    return any(matches_prefix(stem, prefix) for prefix in prefixes)
+
+
+def replacements_for(stem: str, entries: list[dict]) -> dict[str, str]:
+    table: dict[str, str] = {}
+    for item in entries:
+        pinned = item["classes"]
+        if pinned and not any(matches_prefix(stem, prefix) for prefix in pinned):
+            continue
+        source = item["source"]
+        old = table.get(source)
+        if old is not None and old != item["target"]:
+            raise ValueError(
+                f"conflicting targets for {source!r} in {stem}: {old!r} vs {item['target']!r}"
+            )
+        table[source] = item["target"]
+    return table
 
 
 def main() -> int:
@@ -196,7 +240,8 @@ def main() -> int:
         print(f"ERROR: class tree not found: {tree}", file=sys.stderr)
         return 2
 
-    entries, replacements, prefixes = load_config()
+    entries, prefixes = load_config()
+    unique_sources = {item["source"] for item in entries}
     class_files = sorted(tree.rglob("*.class"))
     scoped_files = [p for p in class_files if in_scope(p.relative_to(tree).as_posix(), prefixes)]
     if not scoped_files:
@@ -209,9 +254,13 @@ def main() -> int:
 
     for path in scoped_files:
         relative = path.relative_to(tree).as_posix()
+        stem = normalize_prefix(relative)
         try:
+            table = replacements_for(stem, entries)
+            if not table:
+                continue
             original = path.read_bytes()
-            patched, counts = patch_bytes(original, replacements)
+            patched, counts = patch_bytes(original, table)
             if counts:
                 files_changed[relative] = dict(sorted(counts.items()))
                 total.update(counts)
@@ -222,18 +271,22 @@ def main() -> int:
         except Exception as exc:
             errors.append({"class": relative, "error": str(exc)})
 
-    missing = [item for item in entries if total[item["source"]] == 0]
+    missing = [
+        {"source": item["source"], "where": item["where"], "classes": item["classes"]}
+        for item in entries
+        if total[item["source"]] == 0
+    ]
     report = {
         "dry_run": args.dry_run,
         "engine": "dependency-free classfile parser",
         "tree": str(tree),
         "configured_entries": len(entries),
-        "configured_unique_sources": len(replacements),
+        "configured_unique_sources": len(unique_sources),
         "scope_prefixes": prefixes,
         "scoped_class_files": len(scoped_files),
         "files_changed": files_changed,
         "replacement_occurrences": sum(total.values()),
-        "matched_unique_sources": sum(1 for source in replacements if total[source] > 0),
+        "matched_unique_sources": sum(1 for source in unique_sources if total[source] > 0),
         "counts_by_source": dict(sorted(total.items())),
         "missing_entries": missing,
         "errors": errors,
@@ -242,7 +295,7 @@ def main() -> int:
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"Scoped classes: {len(scoped_files)}")
-    print(f"Configured entries: {len(entries)} ({len(replacements)} unique sources)")
+    print(f"Configured entries: {len(entries)} ({len(unique_sources)} unique sources)")
     print(f"Replacement occurrences: {sum(total.values())}")
     print(f"Matched unique sources: {report['matched_unique_sources']}")
     print(f"Missing entries: {len(missing)}")
