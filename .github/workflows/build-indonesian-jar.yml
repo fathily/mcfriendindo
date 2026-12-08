@@ -9,14 +9,18 @@ on:
         description: 'Validate and report only; do not patch or upload a JAR'
         type: boolean
         default: true
-  # The connector cannot dispatch workflow_dispatch directly. A workflow-only
-  # branch push therefore runs the same guarded pipeline once. The dry-run step
-  # must pass before patching and building can start.
+  # The connector cannot dispatch workflow_dispatch directly. A guarded branch
+  # push therefore runs the same pipeline: dry-run first, then final private
+  # artifact build only if dry-run succeeds.
   push:
     branches:
       - feature/indonesian-genz-rebuild
     paths:
       - '.github/workflows/build-indonesian-jar.yml'
+      - 'translations/java_literals.json'
+      - 'translations/java_literals_scope.json'
+      - 'tools/patch_classfile.py'
+      - 'translations/resource_overrides/indonesian/**'
 
 permissions:
   contents: read
@@ -30,9 +34,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # Push is a one-shot dry-run + final private artifact build. A manual run
-      # still honours the dry_run checkbox.
-      BUILD_FINAL: ${{ github.event_name == 'push' || inputs.dry_run == false }}
+      # Push is a one-shot dry-run + final private artifact build. Manual
+      # workflow_dispatch still honours the dry_run checkbox.
+      BUILD_FINAL: ${{ github.event_name == 'push' || github.event.inputs.dry_run == 'false' }}
 
     steps:
       - name: Checkout requested branch
@@ -51,6 +55,7 @@ jobs:
       - name: Validate translation configuration
         run: |
           set -euo pipefail
+          echo "event=${GITHUB_EVENT_NAME} build_final=${BUILD_FINAL}"
           python3 -m py_compile tools/patch_classfile.py
           python3 - <<'PY'
           import json
