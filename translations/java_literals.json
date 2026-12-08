@@ -1,11 +1,12 @@
 {
-  "_about": "Literal string Java yang hardcoded di dalam .class MCFriend dan TERLIHAT oleh pemain. Dipakai oleh tools/patch_java_literals.py. Setiap entri di sini sudah diverifikasi dengan membaca source hasil decompile di decompiled/indonesian/, bukan hasil pencarian kata Rusia secara buta.",
+  "_about": "Literal string Java yang hardcoded di dalam .class MCFriend dan TERLIHAT oleh pemain. Dipakai oleh tools/patch_classfile.py. Setiap entri di sini sudah diverifikasi dengan membaca source hasil decompile di decompiled/indonesian/, bukan hasil pencarian kata Rusia secara buta.",
   "_schema": "entries[] = { source, target, where, kind }. 'source' harus cocok PERSIS dengan isi konstanta UTF8 di constant pool. 'where' hanya catatan audit, patch tetap dicocokkan per-string.",
   "_rules": [
     "Hanya konstanta UTF8 yang dirujuk CONSTANT_String yang boleh diganti.",
     "Pencocokan harus full match, bukan substring.",
     "Identifier, nama method, nama field, descriptor, resource path, dan key Map internal TIDAK boleh diganti.",
-    "Dialog .md (465 file) tidak disentuh sama sekali oleh patcher ini."
+    "Dialog .md (465 file) tidak disentuh sama sekali oleh patcher ini.",
+    "String concat dinamis Java dipatch sebagai recipe CONSTANT_String utuh yang memakai placeholder \\u0001, bukan sebagai potongan substring hasil decompile."
   ],
   "_jangan_diterjemahkan": {
     "шахта": "id node skill (Branches.ЗАБАГОВАНЫ), huruf kecil, bukan teks pemain",
@@ -35,29 +36,26 @@
 
     { "source": "Пока очень забаговано", "target": "Masih banyak bug-nya", "where": "client/skills/Branches.ЗАБАГОВАНО", "kind": "peringatan" },
 
-    { "source": "Деревянные", "target": "Kayu", "where": "client/skills/Branches.МАТЕРИАЛ[0]", "kind": "judul tooltip (digabung dengan ' инструменты')" },
+    { "source": "Деревянные", "target": "Kayu", "where": "client/skills/Branches.МАТЕРИАЛ[0]", "kind": "judul tooltip" },
     { "source": "Каменные и золотые", "target": "Batu sama emas", "where": "client/skills/Branches.МАТЕРИАЛ[1]", "kind": "judul tooltip" },
     { "source": "Железные", "target": "Besi", "where": "client/skills/Branches.МАТЕРИАЛ[2]", "kind": "judul tooltip" },
     { "source": "Алмазные", "target": "Diamond", "where": "client/skills/Branches.МАТЕРИАЛ[3]", "kind": "judul tooltip" },
     { "source": "Незеритовые", "target": "Netherite", "where": "client/skills/Branches.МАТЕРИАЛ[4]", "kind": "judul tooltip" },
-    { "source": " инструменты", "target": " (alat)", "where": "client/skills/Branches, sufiks judul tooltip", "kind": "sufiks" },
+    { "source": "\u0001 инструменты", "target": "\u0001 (alat)", "where": "client/skills/Branches recipe StringConcatFactory untuk judul tooltip", "kind": "recipe concat dinamis" },
 
-    { "source": "Работает ", "target": "Bisa pakai alat ", "where": "client/skills/Branches, prefiks deskripsi tooltip", "kind": "prefiks" },
     { "source": "деревянными", "target": "kayu", "where": "client/skills/Branches.ЧЕМ[0]", "kind": "isi deskripsi" },
     { "source": "каменными и золотыми", "target": "batu sama emas", "where": "client/skills/Branches.ЧЕМ[1]", "kind": "isi deskripsi" },
     { "source": "железными", "target": "besi", "where": "client/skills/Branches.ЧЕМ[2]", "kind": "isi deskripsi" },
     { "source": "алмазными", "target": "diamond", "where": "client/skills/Branches.ЧЕМ[3]", "kind": "isi deskripsi" },
     { "source": "незеритовыми", "target": "netherite", "where": "client/skills/Branches.ЧЕМ[4]", "kind": "isi deskripsi" },
-    { "source": " инструментами.", "target": ".", "where": "client/skills/Branches, sufiks deskripsi tooltip", "kind": "sufiks" },
+    { "source": "Работает \u0001 инструментами.", "target": "Bisa pakai alat \u0001.", "where": "client/skills/Branches recipe StringConcatFactory untuk deskripsi tooltip", "kind": "recipe concat dinamis" },
 
     { "source": "Учится драться. Открывает ветку боя.", "target": "Belajar berantem. Buka cabang bertarung.", "where": "client/skills/Branches", "kind": "deskripsi node" },
     { "source": "Ходит с тобой в шахту.", "target": "Ikut lu turun ke tambang.", "where": "client/skills/Branches", "kind": "deskripsi node" },
     { "source": "Сам делает себе вещи.", "target": "Bikin barangnya sendiri.", "where": "client/skills/Branches", "kind": "deskripsi node" },
 
     { "source": "‹ назад", "target": "‹ balik", "where": "client/wheel/WheelScreen.НАЗАД_ТЕКСТ", "kind": "tombol roda interaksi" },
-
     { "source": "Откроется позже", "target": "Nanti kebuka", "where": "client/skills/SkillsScreen label cabang skill terkunci", "kind": "status cabang skill" },
-
     { "source": "в руке", "target": "di tangan", "where": "client/BoryaBagScreen label slot item yang sedang dipegang", "kind": "label inventory Borya" },
     { "source": "броня", "target": "armor", "where": "client/BoryaBagScreen label slot armor", "kind": "label inventory Borya" },
 
