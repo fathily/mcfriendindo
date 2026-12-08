@@ -2,6 +2,13 @@ name: Build MCFriend Indonesia Gen Z JAR
 
 # Build is intentionally artifact-only: it never commits generated files and
 # never modifies extracted/, decompiled/, or the 465 committed dialogue files.
+#
+# BASE JAR: mcfriend-indonesian-1.0.0.jar, and that is not interchangeable.
+# Every entry in translations/java_literals.json uses the RUSSIAN literal as its
+# source. Those constants exist only in the Indonesian JAR's classes; the
+# original mcfriend-1.0.0.jar ships the same classes with ENGLISH literals.
+# Swapping the base therefore makes the patcher miss nearly every entry.
+# If the base ever has to change, rewrite java_literals.json first.
 on:
   workflow_dispatch:
     inputs:
@@ -81,21 +88,65 @@ jobs:
           print('batch-3 literals: OK')
           PY
 
-      - name: Extract original working source JAR
+      - name: Extract Indonesian source JAR
         run: |
           set -euo pipefail
           rm -rf work/build dist
           mkdir -p work/build/tree dist
           cd work/build/tree
-          unzip -qo "$GITHUB_WORKSPACE/mcfriend-1.0.0.jar"
+          unzip -qo "$GITHUB_WORKSPACE/mcfriend-indonesian-1.0.0.jar"
           FILES=$(find . -type f | wc -l)
           CLASSES=$(find . -name '*.class' | wc -l)
           DIALOGS=$(find assets/mcfriend/lines -name '*.md' 2>/dev/null | wc -l || true)
-          echo "[extract] base=original files=${FILES} classes=${CLASSES} dialogs=${DIALOGS}"
+          echo "[extract] base=indonesian files=${FILES} classes=${CLASSES} dialogs=${DIALOGS}"
           test "$CLASSES" -eq 747
           test "$DIALOGS" -ge 465
 
-      - name: Overlay committed Indonesian resources onto original classes
+      # Fails fast and readably if the base JAR is swapped again. The patcher's
+      # --require-all would also fail, but only with a long MISSING list that
+      # hides the real cause.
+      - name: Verify base JAR carries the Russian source literals
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('patch_classfile', 'tools/patch_classfile.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          tree = Path('work/build/tree')
+          sentinels = {
+              'net/donila/friend/client/skills/SkillsScreen.class': 'Откроется позже',
+              'net/donila/friend/client/BoryaBagScreen.class': 'в руке',
+              'net/donila/friend/wheel/Wheel.class': 'Иди домой',
+          }
+          problems = []
+          for relative, needle in sentinels.items():
+              path = tree / relative
+              if not path.exists():
+                  problems.append(f'{relative}: class tidak ada di base JAR')
+                  continue
+              _, entries = module.parse_constant_pool(path.read_bytes())
+              values = {
+                  str(entries[i]['value'])
+                  for i in module.string_utf8_indexes(entries)
+                  if entries[i] is not None
+              }
+              if needle in values:
+                  print(f'{relative}: sentinel OK ({needle!r})')
+              else:
+                  problems.append(f'{relative}: sentinel {needle!r} tidak ditemukan')
+          if problems:
+              detail = '; '.join(problems)
+              print(f'::error title=wrong base JAR::{detail}')
+              raise SystemExit(
+                  'Base JAR tidak cocok dengan translations/java_literals.json. '
+                  'Entri literal memakai teks Rusia yang hanya ada di '
+                  'mcfriend-indonesian-1.0.0.jar. ' + detail
+              )
+          PY
+
+      - name: Overlay committed Indonesian resources
         run: |
           set -euo pipefail
           if [ -d extracted/indonesian ]; then
@@ -158,6 +209,9 @@ jobs:
               },
               'net/donila/friend/client/skills/SkillsScreen.class': {
                   'Nanti kebuka'
+              },
+              'net/donila/friend/wheel/Wheel.class': {
+                  'Ikut gue', 'Pulang ke rumah'
               },
           }
           for relative, expected in checks.items():
