@@ -1,0 +1,10 @@
+{
+  "_about": "Daftar class yang SUDAH diaudit manual. tools/patch_java_literals.py hanya akan menyentuh .class yang path-nya diawali salah satu prefix di bawah. Ini mencegah kata pendek seperti 'Боря', 'Дома', 'Бой', atau 'Спит' ikut terganti di class lain yang mungkin memakainya sebagai kunci logika.",
+  "_cara_menambah": "Baca dulu source decompile class tersebut, pastikan literal yang mau diterjemahkan memang tampil ke pemain, baru tambahkan prefix-nya di sini.",
+  "class_prefixes": [
+    "net/donila/friend/client/skills/Branches",
+    "net/donila/friend/client/skills/SkillBranches",
+    "net/donila/friend/client/wheel/WheelScreen",
+    "net/donila/friend/okno/ДелоСтрокой"
+  ]
+}

@@ -6,20 +6,20 @@ Yang dilakukan hanya menulis ulang konstanta UTF8 di constant pool sebuah
 .class, sehingga teks Rusia yang hardcoded bisa jadi Bahasa Indonesia tanpa
 menyentuh perilaku kode.
 
-Aturan keamanan yang benar-benar dijalankan, bukan cuma ditulis di dokumen:
-  1. Hanya konstanta UTF8 yang dirujuk oleh CONSTANT_String yang boleh diubah.
-     Nama class, nama method, nama field, dan descriptor tidak pernah tersentuh.
-  2. Penggantian hanya terjadi kalau isi konstanta SAMA PERSIS dengan 'source'.
-     Tidak ada pencocokan sebagian.
-  3. Target kosong ditolak, supaya tidak ada teks yang hilang.
-  4. source yang sama dengan target diabaikan.
+Aturan keamanan yang benar-benar dijalankan:
+  1. Hanya class yang path-nya cocok dengan translations/java_literals_scope.json
+     yang boleh disentuh. Class lain dilewati walau berisi string yang sama.
+  2. Hanya konstanta UTF8 yang dirujuk oleh CONSTANT_String yang boleh diubah.
+     Nama class, method, field, dan descriptor tidak pernah tersentuh.
+  3. Penggantian hanya terjadi kalau isi konstanta SAMA PERSIS dengan 'source'.
+  4. Target kosong ditolak. Source ganda dengan target berbeda ditolak.
   5. File .md dialog dan resource lain tidak disentuh sama sekali.
-  6. Semua perubahan dicatat ke file laporan JSON.
+  6. Semua perubahan dan literal yang tidak ketemu dicatat ke laporan JSON.
 
 Pakai:
     pip install jawa
-    python3 tools/patch_java_literals.py --tree work/build/tree
     python3 tools/patch_java_literals.py --tree work/build/tree --dry-run
+    python3 tools/patch_java_literals.py --tree work/build/tree
 """
 from __future__ import annotations
 
@@ -40,6 +40,7 @@ except ImportError:  # pragma: no cover
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TREE = ROOT / "work" / "build" / "tree"
 DEFAULT_LITERALS = ROOT / "translations" / "java_literals.json"
+DEFAULT_SCOPE = ROOT / "translations" / "java_literals_scope.json"
 DEFAULT_REPORT = ROOT / "reports" / "patched_java_literals.json"
 
 
@@ -65,14 +66,33 @@ def load_mapping(path: Path) -> dict[str, str]:
     return mapping
 
 
+def load_scope(path: Path) -> list[str]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    prefixes = data.get("class_prefixes")
+    if not isinstance(prefixes, list) or not prefixes:
+        raise SystemExit(f"FATAL: {path} tidak punya 'class_prefixes'")
+    return [p.strip("/") for p in prefixes if isinstance(p, str) and p.strip()]
+
+
+def in_scope(rel: str, prefixes: list[str]) -> bool:
+    rel = rel.replace("\\", "/")
+    if rel.endswith(".class"):
+        rel = rel[: -len(".class")]
+    for p in prefixes:
+        # cocok untuk class itu sendiri dan inner class (Nama$Inner)
+        if rel == p or rel.startswith(p + "$"):
+            return True
+    return False
+
+
 def patch_class(path: Path, mapping: dict[str, str], dry_run: bool) -> list[dict]:
     raw = path.read_bytes()
     try:
-        cf = ClassFile(path.open("rb"))
-    except Exception as exc:  # class rusak atau versi tidak dikenal
+        with path.open("rb") as fh:
+            cf = ClassFile(fh)
+    except Exception as exc:
         return [{"file": str(path), "error": f"gagal dibaca: {exc}"}]
 
-    # Kumpulkan index UTF8 yang benar-benar dipakai sebagai string literal.
     string_utf8 = set()
     for const in cf.constants:
         if type(const).__name__ == "ConstantString":
@@ -89,31 +109,30 @@ def patch_class(path: Path, mapping: dict[str, str], dry_run: bool) -> list[dict
             continue
         value = const.value
         if value in mapping:
-            new_value = mapping[value]
-            changes.append({"file": str(path), "from": value, "to": new_value})
+            changes.append({"file": str(path), "from": value, "to": mapping[value]})
             if not dry_run:
-                const.value = new_value
+                const.value = mapping[value]
 
     if changes and not dry_run:
         tmp = path.with_suffix(path.suffix + ".tmp")
         with tmp.open("wb") as fh:
             cf.save(fh)
         written = tmp.read_bytes()
-        if not written:
-            tmp.unlink(missing_ok=True)
-            return [{"file": str(path), "error": "hasil tulis kosong, perubahan dibatalkan"}]
-        path.write_bytes(written)
         tmp.unlink(missing_ok=True)
+        if not written or written[:4] != b"\xca\xfe\xba\xbe":
+            return [{"file": str(path), "error": "hasil tulis bukan class valid, perubahan dibatalkan"}]
+        path.write_bytes(written)
         if len(written) < len(raw) // 2:
-            return changes + [{"file": str(path), "warning": "ukuran class turun drastis, periksa manual"}]
+            changes.append({"file": str(path), "warning": "ukuran class turun drastis, periksa manual"})
 
     return changes
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tree", default=str(DEFAULT_TREE), help="folder hasil ekstraksi JAR")
+    ap.add_argument("--tree", default=str(DEFAULT_TREE))
     ap.add_argument("--literals", default=str(DEFAULT_LITERALS))
+    ap.add_argument("--scope", default=str(DEFAULT_SCOPE))
     ap.add_argument("--report", default=str(DEFAULT_REPORT))
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
@@ -124,50 +143,56 @@ def main() -> int:
         return 1
 
     mapping = load_mapping(Path(args.literals))
-    print(f"[patch] {len(mapping)} literal siap dicocokkan")
+    prefixes = load_scope(Path(args.scope))
+    print(f"[patch] {len(mapping)} literal, {len(prefixes)} prefix class yang diizinkan")
 
-    classes = sorted(tree.rglob("*.class"))
-    print(f"[patch] memeriksa {len(classes)} file .class di {tree}")
+    all_classes = sorted(tree.rglob("*.class"))
+    scoped = [c for c in all_classes if in_scope(str(c.relative_to(tree)), prefixes)]
+    print(f"[patch] {len(all_classes)} class total, {len(scoped)} masuk scope")
+    for c in scoped:
+        print(f"[patch]   scope: {c.relative_to(tree)}")
 
     all_changes: list[dict] = []
-    errors: list[dict] = []
-    touched_files = set()
-    for cls in classes:
+    problems: list[dict] = []
+    touched = set()
+    for cls in scoped:
         for item in patch_class(cls, mapping, args.dry_run):
             if "error" in item or "warning" in item:
-                errors.append(item)
+                problems.append(item)
             else:
                 all_changes.append(item)
-                touched_files.add(item["file"])
+                touched.add(item["file"])
 
-    applied_sources = {c["from"] for c in all_changes}
-    missing = sorted(set(mapping) - applied_sources)
+    applied = {c["from"] for c in all_changes}
+    missing = sorted(set(mapping) - applied)
 
     report = {
         "dry_run": args.dry_run,
-        "tree": str(tree),
-        "classes_scanned": len(classes),
-        "classes_changed": len(touched_files),
+        "classes_total": len(all_classes),
+        "classes_in_scope": len(scoped),
+        "classes_changed": len(touched),
         "replacements": len(all_changes),
         "literals_in_mapping": len(mapping),
-        "literals_applied": len(applied_sources),
+        "literals_applied": len(applied),
         "literals_not_found": missing,
         "changes": all_changes,
-        "problems": errors,
+        "problems": problems,
     }
-    report_path = Path(args.report)
-    report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    rp = Path(args.report)
+    rp.parent.mkdir(parents=True, exist_ok=True)
+    rp.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"[patch] class diubah : {len(touched_files)}")
+    print(f"[patch] class diubah : {len(touched)}")
     print(f"[patch] penggantian  : {len(all_changes)}")
     print(f"[patch] tidak ketemu : {len(missing)}")
     for s in missing:
-        print(f"[patch]   belum ketemu di class mana pun: {s!r}")
-    for e in errors:
-        print(f"[patch]   MASALAH: {e}")
-    print(f"[patch] laporan -> {report_path}")
+        print(f"[patch]   belum ketemu: {s!r}")
+    for p in problems:
+        print(f"[patch]   MASALAH: {p}")
 
+    if problems and any("error" in p for p in problems):
+        print("[patch] ada class gagal diproses, build dihentikan", file=sys.stderr)
+        return 2
     return 0
 
 
