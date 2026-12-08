@@ -8,7 +8,7 @@ on:
       dry_run:
         description: 'Validate and report only; do not patch or upload a JAR'
         type: boolean
-        default: true
+        default: false
   # The connector cannot dispatch workflow_dispatch directly. A guarded branch
   # push therefore runs the same pipeline: dry-run first, then final private
   # artifact build only if dry-run succeeds.
