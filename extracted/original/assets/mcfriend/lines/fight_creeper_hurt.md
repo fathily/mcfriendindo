@@ -1,0 +1,16 @@
+# Creeper blew up, Borya got hurt
+взгляд испуг
+1. Ow! Got hit! [взгляд испуг]
+2. [пауза 1] Ow-ow, that hurts! [взгляд испуг]
+3. [пауза 1] Didn't make it! [взгляд недовольный]
+4. [пауза 1] My tail got singed! [взгляд испуг]
+5. [пауза 1] Oh, right on me. [взгляд грусть]
+6. Ow-ow-ow! [взгляд испуг]
+7. [пауза 1] My fur is smoking! [взгляд испуг]
+8. [пауза 1] Just barely didn't make it. [взгляд грусть]
+9. [пауза 1] Great, it scorched me. [взгляд недовольный]
+10. [пауза 1] Oh... am I in one piece? Seems so. [взгляд вопрос]
+11. [пауза 1] It hurts, but I'm alive. [взгляд грусть]
+12. [пауза 1] Why so loud?! [взгляд злость]
+13. [пауза 1] Should have run faster. [взгляд грусть]
+14. [пауза 1] Next time I'll run farther. [взгляд недовольный]

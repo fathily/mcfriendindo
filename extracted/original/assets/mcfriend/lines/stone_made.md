@@ -1,0 +1,21 @@
+# Made a stone item
+взгляд радость
+голос радость
+1. Look, look! It's {вещь}! [взгляд радость]
+2. Who's got {вещь}? Me! [взгляд радость]
+3. Know what I made? It's {вещь}! [взгляд радость]
+4. And here's {вещь}, straight out of stone. [взгляд радость]
+5. Check it out, I have {вещь} now, like a real master! [взгляд радость]
+6. You won't believe it, I've got {вещь} now! [взгляд радость]
+7. Behold, it's {вещь}! [взгляд радость]
+8. Why, that's {вещь}! Made it myself, honestly. [взгляд прищур]
+9. Yay, now we've got {вещь}! [взгляд радость]
+10. Just so you know, I've got {вещь} now. Ask if you need it! [взгляд прищур]
+11. So much stone went into it, but now there's {вещь}! [взгляд обычный]
+12. Who's the clever one here? Me! I've got {вещь}! [взгляд радость]
+13. Look what I can do! It's {вещь}. [взгляд прищур]
+14. Guess what I've got. That's right, {вещь}! [взгляд прищур]
+15. Finally I have {вещь} too! [взгляд радость]
+16. Just look how it turned out! It's {вещь}. [взгляд радость]
+17. The stone came in handy! Now there's {вещь}. [взгляд радость]
+18. Wow! I've got {вещь}! [взгляд удивление]

@@ -1,0 +1,21 @@
+# Ты отправил его домой, а он без сил
+взгляд грусть
+голос ворчит
+1. Pulang... Tapi pelan-pelan. [взгляд грусть] [тебе]
+2. Aku pulang. Sempoyongan, tapi pulang. [взгляд грусть] [тебе]
+3. Pulang? Iya, aku mau rebahan. [взгляд грусть] [тебе]
+4. Aku pulang. Kakiku nggak mau nurut. [взгляд грусть] [тебе]
+5. Oke, pulang. Kuseret diriku entah gimana. [взгляд грусть] [тебе]
+6. Aku pulang dulu, istirahat. [взгляд обычный] [голос спокойно] [тебе]
+7. Aku pulang. Jangan buru-buru. [взгляд недовольный] [тебе]
+8. Pulang... Tenagaku cukup. Mungkin. [взгляд грусть] [тебе]
+9. Pulang? Oke. Yang penting jangan ketiduran di jalan. [взгляд грусть] [тебе]
+10. Ya sudah, pulang. Selangkah demi selangkah. [взгляд обычный] [голос спокойно] [тебе]
+11. Pulang. Istirahat. Segera. [взгляд грусть] [тебе]
+12. Pelan tapi pasti aku pulang. [взгляд обычный] [голос спокойно] [тебе]
+13. Aku pulang... pelan-pelan... [взгляд грусть] [тебе]
+14. Iya, pulang. Aku memang sudah kehabisan tenaga. [взгляд грусть] [тебе]
+15. Pulang! Aduh... teriak aja nggak ada tenaga. [взгляд грусть] [тебе]
+16. Aku pulang. Kalau ketemu kasur di jalan, aku rebahan. [взгляд грусть] [тебе]
+17. Pulang... Kalau ketemu kasur di jalan, aku tidur sebentar. [взгляд грусть] [тебе]
+18. Aku pulang. Di jalan kucari tempat buat rebahan. [взгляд обычный] [голос спокойно] [тебе]

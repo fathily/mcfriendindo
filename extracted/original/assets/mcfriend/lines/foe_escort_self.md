@@ -1,0 +1,17 @@
+# Escort: home is close, goes on by himself
+взгляд радость
+1. Thanks for walking me! I'll go on myself. [тебе]
+2. I'll go on myself, it's right here! Thanks! [тебе]
+3. Home is close now! Thanks, I'll run the rest. [тебе]
+4. You've almost brought me home, I'll go on myself! [тебе]
+5. Thanks for the company! I'll run from here. [тебе]
+6. That's it, I'll go on myself from here! Thank you! [тебе]
+7. I'll run from here, don't walk me further. Thanks! [тебе]
+8. It wasn't scary with you! I'll go on myself. [тебе]
+9. Almost there! Thanks, I'm off. [тебе]
+10. Thanks! I'll go on myself, good night! [тебе]
+11. You're the best! Home is close, I'll go on myself. [тебе]
+12. Thanks for not leaving me! I'll go on myself. [тебе]
+13. Home is close! Thanks for coming with me. [тебе]
+14. I'll go on myself, thanks! You're a real friend. [тебе]
+15. Thank you! It's not scary from here. [тебе]

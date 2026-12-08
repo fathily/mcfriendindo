@@ -1,0 +1,17 @@
+# Бросает драку
+взгляд испуг
+1. Aduh, jumlah mereka lebih banyak! [взгляд испуг] [ещё]
+2. Bukan begini kesepakatannya! [взгляд недовольный] [ещё]
+3. Kok kalian banyak banget dari mana?! [взгляд испуг] [ещё]
+4. Satu lawan satu, kataku! [взгляд испуг] [ещё]
+5. Aku nggak sanggup ngadepin kalian semua! [взгляд испуг] [ещё]
+6. Sudah, aku nggak kuat lagi! [взгляд испуг] [ранен]
+7. Aduh! Aku sudah cukup! [взгляд испуг] [ранен]
+8. Sakit tahu! Aku pergi! [взгляд испуг] [ранен]
+9. Satu lagi kayak gitu, tamat! [взгляд испуг] [ранен]
+10. Nah, cukup sudah. [взгляд недовольный] [ранен]
+11. Nggak, ini kelewatan! [взгляд испуг]
+12. Aku berubah pikiran! [взгляд испуг]
+13. Lain kali aja! [взгляд испуг]
+14. Seri! Seri! [взгляд испуг]
+15. Ini ide yang buruk! [взгляд испуг]

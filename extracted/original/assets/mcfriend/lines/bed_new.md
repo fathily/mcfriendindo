@@ -1,0 +1,23 @@
+# The bed became his
+взгляд радость
+голос спокойно
+1. Mine? Really mine? Thanks! [колесом]
+2. My own bed! Now that I understand. [колесом]
+3. Yay, I have a bed! [колесом]
+4. Nice one. I'll take it. [колесом]
+5. I'll sleep here. Every night. [колесом]
+6. Finally, a place of my own. [колесом]
+7. Is it soft? I'll test it tonight. [колесом]
+8. Thanks. I won't give it to anyone. Well, to you, maybe. [тебе] [колесом]
+9. Got it. This is my bed. [колесом]
+10. Having your own bed is almost like having your own home. [колесом]
+11. Oh, a second bed. That's for me, right? [сам]
+12. A bed for me? That's what I figured. [сам]
+13. You put down a bed. I'm taking it. [тебе] [сам]
+14. Two beds, one yours, one mine. Fair. [тебе] [сам]
+15. This one's mine, right? Yes. I decided. [сам]
+16. A new bed! Dibs, it's mine! [сам]
+17. I knew you wouldn't forget about me. [тебе] [сам]
+18. Nice spot. I'll sleep here. [сам]
+19. Thanks for the bed. I noticed. [тебе] [сам]
+20. Now I have somewhere to sleep. [сам]

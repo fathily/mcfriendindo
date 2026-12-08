@@ -1,0 +1,12 @@
+# Bee
+боится
+взгляд испуг
+голос урон
+1. AAAH! A BEE!
+2. GET AWAY FROM ME!
+3. LEAVE ME ALONE.
+4. I HATE THESE BASTARDS.
+5. HOW ABOUT YOU DON'T TOUCH ME! AND I DON'T TOUCH YOU! [пятится]
+6. NO! NO!
+7. I HATE BEES!
+8. QUIET! QUIET!

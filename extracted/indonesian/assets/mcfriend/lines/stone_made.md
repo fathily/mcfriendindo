@@ -1,0 +1,21 @@
+# Сделал каменную вещь
+взгляд радость
+голос радость
+1. Lihat, lihat! Ini kan {вещь}! [взгляд радость]
+2. Siapa yang punya {вещь}? Aku! [взгляд радость]
+3. Tahu nggak apa yang kubuat? Ini {вещь}! [взгляд радость]
+4. Dan inilah {вещь}, langsung dari batu. [взгляд радость]
+5. Lihat, sekarang aku punya {вещь}, kayak ahli beneran! [взгляд радость]
+6. Nggak bakal percaya, sekarang aku punya {вещь}! [взгляд радость]
+7. Kenalkan, ini {вещь}! [взгляд радость]
+8. Ini kan {вещь}! Kubuat sendiri, sungguh. [взгляд прищур]
+9. Hore, sekarang kita punya {вещь}! [взгляд радость]
+10. Kalau ada apa-apa, {вещь} sudah ada. Silakan! [взгляд прищур]
+11. Habis banyak batu, tapi sekarang ada {вещь}! [взгляд обычный]
+12. Siapa yang hebat di sini? Aku hebat! Aku punya {вещь}! [взгляд радость]
+13. Lihat nih apa yang bisa kubuat! Ini {вещь}. [взгляд прищур]
+14. Tebak apa yang kupunya. Benar, {вещь}! [взгляд прищур]
+15. Akhirnya aku juga punya {вещь}! [взгляд радость]
+16. Coba lihat, bagus banget hasilnya! Ini {вещь}. [взгляд радость]
+17. Batunya berguna! Sekarang ada {вещь}. [взгляд радость]
+18. Wah! Aku punya {вещь}! [взгляд удивление]

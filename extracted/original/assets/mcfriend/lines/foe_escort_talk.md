@@ -1,0 +1,16 @@
+# Escort: on the way
+взгляд настороженный
+1. It's so dark... [взгляд настороженный]
+2. Good thing you're here. [взгляд радость] [тебе]
+3. At night everything is so scary. [взгляд испуг]
+4. You won't leave, right? [взгляд грусть] [тебе]
+5. Did you hear that? No? Okay. [взгляд настороженный] [тебе]
+6. I think someone's over there... [взгляд настороженный]
+7. It's not scary here at all in the daytime. [взгляд грусть]
+8. Aren't you afraid at night? [взгляд вопрос] [тебе]
+9. I'm not afraid. I'm just careful. [взгляд не испугался]
+10. The stars are beautiful. But I'd rather it were dawn. [взгляд грусть] [ясно] [не под крышей]
+11. I wish morning would hurry up. [взгляд грусть]
+12. I feel calmer with you. [взгляд радость] [тебе]
+13. What's that rustling? [взгляд настороженный]
+14. It's good to have a friend. [взгляд радость] [тебе]

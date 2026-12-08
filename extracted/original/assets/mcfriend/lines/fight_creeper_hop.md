@@ -1,0 +1,16 @@
+# Creeper hissed: hits and jumps back
+взгляд испуг
+1. Oh-oh-oh! [взгляд испуг]
+2. Hit and run! [взгляд прищур]
+3. Hissing! Back off! [взгляд испуг]
+4. Take that! And run! [взгляд злость]
+5. You won't make it! [взгляд прищур]
+6. One! And back! [взгляд прищур]
+7. Don't hiss at me! [взгляд злость]
+8. Just don't explode! [взгляд испуг]
+9. Okay, backing off! [взгляд настороженный]
+10. Take this! I'm out! [взгляд прищур]
+11. Ssss? You're the ssss! [взгляд злость]
+12. Bounce back! [взгляд настороженный]
+13. Explode without me! [взгляд прищур]
+14. Ow, hot! [взгляд испуг]

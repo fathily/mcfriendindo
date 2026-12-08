@@ -1,0 +1,2084 @@
+package net.donila.friend.client.skills;
+
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import net.donila.friend.McFriend;
+import net.donila.friend.skills.FightProgress;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.class_1041;
+import net.minecraft.class_1058;
+import net.minecraft.class_156;
+import net.minecraft.class_2561;
+import net.minecraft.class_276;
+import net.minecraft.class_286;
+import net.minecraft.class_287;
+import net.minecraft.class_289;
+import net.minecraft.class_290;
+import net.minecraft.class_2960;
+import net.minecraft.class_310;
+import net.minecraft.class_332;
+import net.minecraft.class_3414;
+import net.minecraft.class_3417;
+import net.minecraft.class_437;
+import net.minecraft.class_4587;
+import net.minecraft.class_6367;
+import net.minecraft.class_757;
+import net.minecraft.class_7833;
+import net.minecraft.class_8002;
+import net.minecraft.class_8658;
+import net.minecraft.class_293.class_5596;
+import net.minecraft.class_8690.class_8693;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
+@Environment(EnvType.CLIENT)
+public class FightScreen extends class_437 {
+   static final int ОШ = 370;
+   static final int ОВ = 244;
+   static final int F = 9;
+   static final int ШП = 40;
+   static final int КОЛ = 70;
+   static final int ШАГ = 46;
+   static final int IW = 352;
+   static final int IH = 226;
+   static final int ЗАПАС = 128;
+   static final int ВЕРХ = 49;
+   static final int ДХ = 10;
+   static final int НИЗ = 235;
+   static final int ТАБЛ_Ш = 72;
+   static final int ТАБЛ_В = 26;
+   static final int УГОЛОК = 26;
+   static final int СЖАТО = 14;
+   static final int ЦЕПЬ_ПОДНЯТА = 16;
+   static final float CX = 185.0F;
+   static final float CY = 122.0F;
+   private static final Map<String, class_2960> КАРТИНКИ = new HashMap<>();
+   static final class_2960 РАМКА = т("frame");
+   static final class_2960 РАМКА_ШИРЕ = т("frame_wide");
+   static final class_2960 ТАБЛ = т("plaque");
+   static final class_2960 ТАБЛ_БУКВЫ = т("plaque_letters");
+   static final class_2960 ТАБЛ_ТЕНЬ = т("plaque_shadow");
+   static final class_2960 ШАПКА = т("header");
+   static final class_2960 СТУПЕНИ = т("steps");
+   static final class_2960 ТЕНЬ_ОКНА = т("window_shadow");
+   static final class_2960 ЦЕПЬ = т("chain");
+   static final class_2960 ТРОЛЛЬ = т("troll");
+   static final class_2960 ЗАТЕМНЕНИЕ = т("backdrop");
+   static final class_2960 ЗАМОК_НОЛЬ = т("lock_wall_0");
+   private static final class_2960[] УГОЛКИ = new class_2960[]{т("corner_tl"), т("corner_tr"), т("corner_bl"), т("corner_br")};
+   private static final class_2960 ЗАМОК = class_2960.method_60656("container/cartography_table/locked");
+   private static final class_2960 ТЕНЬ_КРУЖКА = McFriend.id("skills/branch_shadow");
+   private static final class_2960 ОПЫТ_ФОН = class_2960.method_60656("hud/experience_bar_background");
+   private static final class_2960 ОПЫТ = class_2960.method_60656("hud/experience_bar_progress");
+   static final List<FightScreen.Узел> УЗЛЫ = List.of(
+      меч(
+         "\u043c1",
+         1,
+         "wooden_sword",
+         List.of(),
+         "Wooden Sword",
+         "Borya is a grown-up cat now! Time to learn to use a sword! A toy one for now, but you can still give an enemy a decent beating with it!",
+         "Borya will learn to use a wooden sword."
+      ),
+      меч(
+         "\u043c2",
+         2,
+         "stone_sword",
+         List.of(),
+         "Stone Sword",
+         "The wooden one was for practice. The stone one is heavier and hits harder. Time to fight like an adult!",
+         "Borya will learn to use a stone sword."
+      ),
+      меч(
+         "\u043c3",
+         3,
+         "iron_sword",
+         List.of(new FightScreen.Веер("golden_sword", -32.0F)),
+         "Iron and Golden Sword",
+         "A real weapon! The iron one is reliable, the golden one is pretty but breaks quickly. Borya will take whichever he finds.",
+         "Borya will learn to use an iron and golden sword."
+      ),
+      меч(
+         "\u043c4",
+         4,
+         "diamond_sword",
+         List.of(),
+         "Diamond Sword",
+         "Sharp, durable and very expensive! Borya will polish it every evening so it shines.",
+         "Borya will learn to use a diamond sword."
+      ),
+      меч(
+         "\u043c5",
+         5,
+         "netherite_sword",
+         List.of(),
+         "Netherite Sword",
+         "The toughest sword in the world, even lava can't harm it! Borya will never craft one himself. Only if you give it to him.",
+         "Borya will learn to use a netherite sword."
+      ),
+      броня(
+         "\u04311",
+         1,
+         "leather_chestplate",
+         List.of(new FightScreen.Веер("chainmail_chestplate", 30.0F)),
+         "Leather and Chainmail Armor",
+         "Borya's first armor! Leather is soft and warm, chainmail jingles with every step. Not so scary anymore!",
+         "Borya will learn to wear leather and chainmail armor."
+      ),
+      броня(
+         "\u04312",
+         2,
+         "iron_chestplate",
+         List.of(new FightScreen.Веер("golden_chestplate", 30.0F)),
+         "Iron and Golden Armor",
+         "Armor like a real warrior's! The golden one is more for looks, though.",
+         "Borya will learn to wear iron and golden armor."
+      ),
+      броня(
+         "\u04313",
+         3,
+         "diamond_chestplate",
+         List.of(),
+         "Diamond Armor",
+         "Tough and beautiful! Mobs will now have to try really hard to hurt Borya.",
+         "Borya will learn to wear diamond armor."
+      ),
+      броня(
+         "\u04314",
+         4,
+         "netherite_chestplate",
+         List.of(),
+         "Netherite Armor",
+         "The toughest armor in the world! Borya will never craft it himself. Only if you give it to him.",
+         "Borya will learn to wear netherite armor."
+      ),
+      new FightScreen.Узел(
+         "\u043b\u0443\u043a",
+         2,
+         2,
+         "bow",
+         false,
+         -1,
+         -1,
+         0.0F,
+         13.0F,
+         List.of(),
+         32,
+         null,
+         "Bow",
+         "You can hit an enemy from afar without getting close! For Borya that's a dream come true.",
+         "Borya will learn to shoot a bow."
+      ),
+      new FightScreen.Узел(
+         "\u0441\u043a\u0435\u043b\u0435\u0442\u044b",
+         2,
+         3,
+         "skeleton",
+         true,
+         0,
+         0,
+         0.0F,
+         13.0F,
+         List.of(),
+         32,
+         null,
+         "Skeletons",
+         "Skeletons aim all night and still can't hit anything. Borya even feels a little sorry for them.",
+         "Borya will learn to dodge arrows."
+      ),
+      new FightScreen.Узел(
+         "\u043a\u0440\u0438\u043f\u0435\u0440",
+         2,
+         4,
+         "creeper",
+         true,
+         0,
+         0,
+         0.0F,
+         13.0F,
+         List.of(),
+         32,
+         null,
+         "Creeper",
+         "Borya is still afraid of creepers. But he came up with his own technique to beat one without blowing up! Well, or he copied it from somebody.",
+         "Borya will learn to defeat creepers."
+      ),
+      new FightScreen.Узел(
+         "\u0440\u0430\u0437\u043c\u0430\u0445",
+         3,
+         2,
+         "sword_sweep",
+         false,
+         0,
+         0,
+         -11.0F,
+         13.0F,
+         List.of(),
+         32,
+         "\u043c1",
+         "Sweeping Strike",
+         "Why hit one at a time when you can hit them all at once? Zombies that come in a crowd will regret it!",
+         "Borya will learn to swing wide, hitting all mobs nearby."
+      ),
+      new FightScreen.Узел(
+         "\u0449\u0438\u0442",
+         3,
+         3,
+         "shield",
+         false,
+         0,
+         0,
+         0.0F,
+         13.0F,
+         List.of(),
+         32,
+         null,
+         "Shield",
+         "Arrows and zombie hits now go to the shield! And Borya stays safe and sound behind it.",
+         "Borya will learn to block with a shield."
+      ),
+      new FightScreen.Узел(
+         "\u043f\u0440\u044b\u0436\u043e\u043a",
+         3,
+         4,
+         "sword_jump",
+         false,
+         0,
+         0,
+         0.0F,
+         13.0F,
+         List.of(),
+         48,
+         null,
+         "Jump Strike",
+         "Borya's secret technique! Jump, swing and strike from above. Just don't tell anyone!",
+         "Borya will learn to strike while jumping. Such a hit is stronger than a normal one."
+      )
+   );
+   private static final Set<Integer> БЕЗ_СВЯЗЕЙ = Set.of(2, 3);
+   private final Set<Integer> показСтенки = new HashSet<>();
+   private final Set<String> показУзлы = new HashSet<>();
+   private static final double ФОН_МС = 300.0;
+   private static final double УГОЛКИ_МС = 320.0;
+   private static final double ПЕРЕЛЁТ = 1.4;
+   private static final double ТАБЛ_С = 250.0;
+   private static final double ТАБЛ_МС = 420.0;
+   private static final double СТУП_С = 330.0;
+   private static final double СТУП_МЕЖДУ = 70.0;
+   private static final double СТУП_МС = 180.0;
+   private static final double КРУЖКИ_С = 420.0;
+   private static final double КРУЖКИ_МЕЖДУ = 80.0;
+   private static final double РЯДЫ_МЕЖДУ = 30.0;
+   private static final double КРУЖКИ_МС = 600.0;
+   private static final double УПРУГОСТЬ = 1.25;
+   private static final double ПЕРИОД = 0.8;
+   private static final double ГРОМ_УГОЛКИ = 0.25;
+   private static final double ГРОМ_ТАБЛ = 0.25;
+   private static final double ГРОМ_КРУЖКИ = 0.1;
+   private static final double ГРОМ_ЗАМОК = 0.25;
+   private static final double ТРЯСКА_МС = 450.0;
+   private static final double ТРЯСКА_СИЛА = 1.5;
+   private static final double ЛОМКА_МС = 900.0;
+   private static final double ПОДЪЁМ_МС = 900.0;
+   private static final double ЦЕПЬ_РАЗГОН = 0.45;
+   private static final double ЦЕПЬ_УПРУГОСТЬ = 1.0;
+   private static final double ЦЕПЬ_ПЕРИОД = 0.45;
+   private static final double СВЕТЛЕЕТ_МС = 400.0;
+   private static final double ПОДЪЁМ_С = 530.0;
+   private static final double СВЕТ_С = 750.0;
+   private static final double УЗЛЫ_С = 1150.0;
+   private static final double ТРЯСКА_УЗЛА = 250.0;
+   private static final double МЕЖДУ_ЗАМКАМИ = 300.0;
+   private static final double МЕЖДУ_ВЗЯТЫМ = 150.0;
+   private static final double ТЯЖЕСТЬ = 900.0;
+   private static final double[] ТЕМНЕЕ = new double[]{0.0, 0.45, 0.65, 0.8, 0.9};
+   private static final double ВСПЫШКА_МС = 760.0;
+   private static final String[] ЗАМОК_КЛЕТКИ = new String[]{".###.", "#####", "##.##", "#####", "#####", "#####", "#####"};
+   private static final List<List<FightScreen.Осколок>> ОСКОЛКИ_СТЕНОК = new ArrayList<>();
+   private static final List<List<FightScreen.Осколок>> ОСКОЛКИ_УЗЛА = new ArrayList<>();
+   private final SkillsScreen родитель;
+   private static final long НАЧАТЬ = -9223372036854775808L;
+   private long откр = -9223372036854775808L;
+   private final Set<String> былоОткр = new HashSet<>();
+   private boolean назад;
+   private FightScreen.Отпир отпир;
+   private FightScreen.Взятие взятие;
+   static final double ДОЛЯ_Ш = 0.6;
+   static final double ДОЛЯ_В = 0.75;
+   private float k = 1.0F;
+   private float x0;
+   private float y0;
+   private double п = 1.0;
+   private double мышьX = -1.0;
+   private double мышьY = -1.0;
+   private static final int ВЫЕЗД = 160;
+   private static final int ВОЗВРАТ = 120;
+   private static final int ПОДСКАЗКА_МС = 160;
+   private final Map<String, FightScreen.Ход> ход = new HashMap<>();
+   private FightScreen.Узел под;
+   private long подсказкаС = -1L;
+   private class_6367 резкий;
+   private static final double ВНУТРЬ = 0.015625;
+   private final Deque<int[]> ножницы = new ArrayDeque<>();
+   private static List<FightScreen.Связь> связиВсе;
+   private static final double РОСТ_ЗНАЧКА = 0.12;
+   static final String ПАСХАЛКА = "of yours";
+   static final String ПАСХАЛКА2 = ". Bend over.";
+   static final double ПАСХАЛКА_С = 6000.0;
+   static final double ПАСХАЛКА_ШИРЕ = 300.0;
+   static final double ПАСХАЛКА_МС = 2500.0;
+   static final double ПАСХАЛКА2_С = 5000.0;
+   static final double ПАСХАЛКА_НАЧАЛО2 = 7800.0;
+   static final int КАРТИНКА_В = 12;
+   static final int КАРТИНКА_Ш;
+   private static final int ПЕРЕНОС = 190;
+
+   private static class_2960 т(String имя) {
+      return КАРТИНКИ.computeIfAbsent(имя, и -> McFriend.id("textures/gui/skills/fight/" + и + ".png"));
+   }
+
+   private static FightScreen.Узел меч(String id, int ст, String значок, List<FightScreen.Веер> веер, String имя, String шутка, String даёт) {
+      return new FightScreen.Узел(id, 0, ст, значок, false, 0, 0, -11.0F, 13.0F, веер, 32, null, имя, шутка, даёт);
+   }
+
+   private static FightScreen.Узел броня(String id, int ст, String значок, List<FightScreen.Веер> веер, String имя, String шутка, String даёт) {
+      return new FightScreen.Узел(id, 1, ст, значок, false, 0, 0, 0.0F, 13.0F, веер, 32, null, имя, шутка, даёт);
+   }
+
+   private static FightScreen.Узел узел(String id) {
+      for (FightScreen.Узел n : УЗЛЫ) {
+         if (n.id().equals(id)) {
+            return n;
+         }
+      }
+
+      return null;
+   }
+
+   private static FightScreen.Узел предыдущий(FightScreen.Узел n) {
+      if (n.нужен() != null) {
+         return узел(n.нужен());
+      } else if (БЕЗ_СВЯЗЕЙ.contains(n.ряд())) {
+         return null;
+      } else {
+         for (FightScreen.Узел m : УЗЛЫ) {
+            if (m.ряд() == n.ряд() && m.ст() == n.ст() - 1) {
+               return m;
+            }
+         }
+
+         return null;
+      }
+   }
+
+   private static boolean толькоСтенка(FightScreen.Узел n) {
+      FightScreen.Узел п = предыдущий(n);
+      return п == null || FightProgress.взят(п.id());
+   }
+
+   private static int взятоДо(int ст) {
+      int k = 0;
+
+      for (FightScreen.Узел n : УЗЛЫ) {
+         if (n.ст() <= ст && FightProgress.взят(n.id())) {
+            k++;
+         }
+      }
+
+      return k;
+   }
+
+   private static int осталось(int после) {
+      return Math.max(0, FightProgress.НУЖНО[после - 1] - взятоДо(после));
+   }
+
+   private static boolean стенкаОткрыта(int после) {
+      return осталось(после) == 0;
+   }
+
+   private static boolean доступен(FightScreen.Узел n) {
+      if (FightProgress.взят(n.id())) {
+         return false;
+      } else {
+         for (int с = 1; с < n.ст(); с++) {
+            if (!стенкаОткрыта(с)) {
+               return false;
+            }
+         }
+
+         return толькоСтенка(n);
+      }
+   }
+
+   private boolean закрыта(int после) {
+      return !this.показСтенки.contains(после);
+   }
+
+   private boolean заСтенкой(int ст) {
+      for (int с = 1; с < ст; с++) {
+         if (this.закрыта(с)) {
+            return true;
+         }
+      }
+
+      return false;
+   }
+
+   private FightScreen.Вид вид(FightScreen.Узел n) {
+      if (this.взятие != null && this.взятие.n == n && !this.взятие.вспыхнул) {
+         return FightScreen.Вид.МОЖНО;
+      } else if (FightProgress.взят(n.id())) {
+         return FightScreen.Вид.ЕСТЬ;
+      } else {
+         return this.показУзлы.contains(n.id()) ? FightScreen.Вид.МОЖНО : FightScreen.Вид.НЕТ;
+      }
+   }
+
+   private boolean открыт(FightScreen.Узел n) {
+      return this.вид(n) != FightScreen.Вид.НЕТ;
+   }
+
+   private void запомнитьПоказ() {
+      FightProgress.показать(new ArrayList<>(this.показСтенки), new ArrayList<>(this.показУзлы));
+   }
+
+   static double зажать(double x, double a, double b) {
+      return Math.max(a, Math.min(b, x));
+   }
+
+   private static double сПерелётом(double t, double c1) {
+      double c3 = c1 + 1.0;
+      return 1.0 + c3 * Math.pow(t - 1.0, 3.0) + c1 * Math.pow(t - 1.0, 2.0);
+   }
+
+   private static double сПерелётом(double t) {
+      return сПерелётом(t, 1.70158);
+   }
+
+   private static double плавно(double t) {
+      return t * t * (3.0 - 2.0 * t);
+   }
+
+   private static double упруго(double t, double a, double п) {
+      if (t <= 0.0) {
+         return 0.0;
+      } else if (t >= 1.0) {
+         return 1.0;
+      } else {
+         a = Math.max(1.0, a);
+         double s = п / 6.283185307179586 * Math.asin(1.0 / a);
+         return a * Math.pow(2.0, -10.0 * t) * Math.sin((t - s) * 2.0 * 3.141592653589793 / п) + 1.0;
+      }
+   }
+
+   static double качание(double τ, double a, double k, double ω) {
+      return a * Math.exp(-k * τ) * (Math.cos(ω * τ) + k / ω * Math.sin(ω * τ));
+   }
+
+   private static double ход(double t, double t0, double t1) {
+      double p = зажать((t - t0) / Math.max(1.0, t1 - t0), 0.0, 1.0);
+      return p >= 1.0 ? 1.0 : сПерелётом(p, 1.4);
+   }
+
+   private static double[] размерОкна(double t) {
+      double ex = ход(t, 0.0, 192.0);
+      double ey = ход(t, 128.0, 320.0);
+      return new double[]{14.0 + 171.0 * ex, 14.0 + 108.0 * ey};
+   }
+
+   private static double началоКружка(int ст, int ряд) {
+      return 420.0 + (double)(ст - 1) * 80.0 + (double)ряд * 30.0;
+   }
+
+   private static double конецОткрытия() {
+      double t = Math.max(Math.max(300.0, 320.0), Math.max(670.0, 790.0));
+      t = Math.max(t, 530.0);
+
+      for (FightScreen.Узел n : УЗЛЫ) {
+         t = Math.max(t, началоКружка(n.ст(), n.ряд()) + 600.0);
+      }
+
+      return t;
+   }
+
+   private static double цепьХод(double p) {
+      if (p <= 0.0) {
+         return 0.0;
+      } else if (p >= 1.0) {
+         return 1.0;
+      } else {
+         double a = зажать(0.45, 0.05, 0.95);
+         if (p < a) {
+            double q = p / a;
+            return q * q;
+         } else {
+            double τ = (p - a) / (1.0 - a);
+            double ω = 6.283185307179586 / Math.max(0.05, 0.45);
+            double v0 = 2.0 * (1.0 - a) / a;
+            return 1.0 + 1.0 * v0 / ω * Math.exp(-5.0 * τ) * Math.sin(ω * τ);
+         }
+      }
+   }
+
+   private static List<FightScreen.Осколок> осколки(int кус, long зерно) {
+      FightScreen.Случай с = new FightScreen.Случай((double)зерно);
+      List<FightScreen.Осколок> out = new ArrayList<>();
+      double Ш = (double)(5 * кус);
+      double В = (double)(7 * кус);
+
+      for (int j = 0; j < ЗАМОК_КЛЕТКИ.length; j++) {
+         for (int i = 0; i < 5; i++) {
+            if (ЗАМОК_КЛЕТКИ[j].charAt(i) == '#') {
+               double xx = (double)(i * кус);
+               double y = (double)(j * кус);
+               double dx = xx + (double)кус / 2.0 - Ш / 2.0;
+               double dy = y + (double)кус / 2.0 - В / 2.0;
+               double дл = Math.hypot(dx, dy);
+               if (дл == 0.0) {
+                  дл = 1.0;
+               }
+
+               double ск = (double)(кус == 4 ? 45 : 35) + 50.0 * с.next();
+               out.add(
+                  new FightScreen.Осколок(
+                     i * кус, j * кус, xx - Ш / 2.0, y - В / 2.0, dx / дл * ск + (с.next() - 0.5) * 30.0, dy / дл * ск * 0.5 - 90.0 - 60.0 * с.next()
+                  )
+               );
+            }
+         }
+      }
+
+      return out;
+   }
+
+   private static List<FightScreen.Искра> искры(FightScreen.Узел n) {
+      double h = 7.0;
+
+      for (char c : n.id().toCharArray()) {
+         h = (h * 31.0 + (double)c) % 2.147483647E9;
+      }
+
+      FightScreen.Случай с = new FightScreen.Случай(h);
+      int[] ЦВ = new int[]{-1, -7859, -3168};
+      List<FightScreen.Искра> out = new ArrayList<>();
+
+      for (int i = 0; i < 12; i++) {
+         double у = (-200.0 + 220.0 * ((double)i + с.next()) / 12.0) * 3.141592653589793 / 180.0;
+         double ск = 55.0 + 50.0 * с.next();
+         out.add(
+            new FightScreen.Искра(
+               13.0 * Math.cos(у),
+               13.0 * Math.sin(у),
+               Math.cos(у) * ск,
+               Math.sin(у) * ск - 50.0 - 60.0 * с.next(),
+               520.0 + 240.0 * с.next(),
+               с.next() < 0.7 ? 2 : 1,
+               ЦВ[i % 3]
+            )
+         );
+      }
+
+      return out;
+   }
+
+   public FightScreen(SkillsScreen родитель) {
+      super(class_2561.method_43470("Combat"));
+      this.родитель = родитель;
+      List<Integer> с = FightProgress.показСтенки();
+      List<String> у = FightProgress.показУзлы();
+      if (с != null && у != null) {
+         this.показСтенки.addAll(с);
+         this.показУзлы.addAll(у);
+      } else {
+         for (int i = 1; i <= 4; i++) {
+            if (стенкаОткрыта(i)) {
+               this.показСтенки.add(i);
+            }
+         }
+
+         for (FightScreen.Узел n : УЗЛЫ) {
+            if (доступен(n)) {
+               this.показУзлы.add(n.id());
+            }
+         }
+
+         this.запомнитьПоказ();
+      }
+   }
+
+   public void method_25410(class_310 mc, int w, int h) {
+      this.родитель.method_25410(mc, w, h);
+      super.method_25410(mc, w, h);
+   }
+
+   public void method_25419() {
+      this.назад = true;
+      this.field_22787.method_1507(this.родитель);
+   }
+
+   public void method_25432() {
+      this.засчитатьВсё();
+      if (this.резкий != null) {
+         this.резкий.method_1238();
+         this.резкий = null;
+      }
+
+      if (!this.назад) {
+         this.родитель.отпустить();
+      }
+   }
+
+   public boolean method_25421() {
+      return false;
+   }
+
+   private void засчитатьВсё() {
+      for (int i = 1; i <= 4; i++) {
+         if (стенкаОткрыта(i)) {
+            this.показСтенки.add(i);
+         }
+      }
+
+      for (FightScreen.Узел n : УЗЛЫ) {
+         if (доступен(n) || FightProgress.взят(n.id())) {
+            this.показУзлы.add(n.id());
+         }
+      }
+
+      this.отпир = null;
+      this.запомнитьПоказ();
+   }
+
+   static int пикселейНаТочку(class_1041 окно, int ш, int в) {
+      return (int)Math.max(1.0, Math.floor(Math.min(0.6 * (double)окно.method_4489() / (double)ш, 0.75 * (double)окно.method_4506() / (double)в)));
+   }
+
+   private void раскладка() {
+      class_1041 окно = this.field_22787.method_22683();
+      int p = пикселейНаТочку(окно, 370, 244);
+      double gs = окно.method_4495();
+      this.k = (float)((double)p / gs);
+      this.x0 = (float)(Math.floor((double)(окно.method_4489() - 370 * p) / 2.0) / gs);
+      this.y0 = (float)(Math.floor((double)(окно.method_4506() - 244 * p) / 2.0 + (double)(3 * p)) / gs);
+      this.п = (double)p;
+   }
+
+   private double пкс(double v) {
+      return (double)Math.round(v * this.п) / this.п;
+   }
+
+   private FightScreen.Ход ход(FightScreen.Узел n) {
+      return this.ход.computeIfAbsent(n.id(), id -> new FightScreen.Ход());
+   }
+
+   private static int рост(double v) {
+      return v > 0.66 ? 2 : (v > 0.2 ? 1 : 0);
+   }
+
+   private void навести(FightScreen.Узел над, long now) {
+      for (FightScreen.Узел n : УЗЛЫ) {
+         FightScreen.Ход х = this.ход(n);
+         int цель = n == над ? 1 : 0;
+         if (х.цель != цель) {
+            х.цель = цель;
+            х.от = х.v;
+            х.t0 = now;
+            х.идёт = true;
+         }
+      }
+   }
+
+   private void шаг(long now) {
+      for (FightScreen.Ход х : this.ход.values()) {
+         if (х.идёт) {
+            double t = Math.min(1.0, (double)(now - х.t0) / (double)(х.цель == 1 ? 160 : 120));
+            х.v = х.цель == 1 ? х.от + (1.0 - х.от) * сПерелётом(t) : х.от * (1.0 - плавно(t));
+            х.идёт = t < 1.0;
+         }
+      }
+   }
+
+   private FightScreen.Узел найти() {
+      if (this.откр == -1L && this.отпир == null) {
+         if (this.под != null && Math.hypot(this.мышьX + 0.5 - (double)this.под.cx(), this.мышьY + 0.5 - (double)this.под.cy()) <= 19.0) {
+            return this.под;
+         } else {
+            for (FightScreen.Узел n : УЗЛЫ) {
+               if (Math.hypot(this.мышьX + 0.5 - (double)n.cx(), this.мышьY + 0.5 - (double)n.cy()) <= 16.0) {
+                  return n;
+               }
+            }
+
+            return null;
+         }
+      } else {
+         return null;
+      }
+   }
+
+   public boolean method_25402(double mouseX, double mouseY, int кнопка) {
+      if (кнопка == 0) {
+         this.раскладка();
+         this.мышьX = Math.floor((mouseX - (double)this.x0) / (double)this.k);
+         this.мышьY = Math.floor((mouseY - (double)this.y0) / (double)this.k);
+         FightScreen.Узел n = this.найти();
+         if (n != null) {
+            this.взять(n);
+            return true;
+         }
+      }
+
+      return super.method_25402(mouseX, mouseY, кнопка);
+   }
+
+   private void взять(FightScreen.Узел n) {
+      if (this.откр == -1L && this.отпир == null && this.взятие == null && this.вид(n) == FightScreen.Вид.МОЖНО) {
+         if (!FightProgress.взять(n.id())) {
+            з((class_3414)class_3417.field_14624.comp_349(), 0.35, 0.7);
+         } else {
+            this.взятие = new FightScreen.Взятие(n, class_156.method_658());
+         }
+      }
+   }
+
+   private void следующее() {
+      if (this.откр == -1L && this.отпир == null) {
+         int с = 0;
+
+         for (int i = 1; i <= 4; i++) {
+            if (this.закрыта(i) && стенкаОткрыта(i)) {
+               с = i;
+               break;
+            }
+         }
+
+         List<FightScreen.Узел> кто = new ArrayList<>();
+
+         for (FightScreen.Узел n : УЗЛЫ) {
+            if (!this.показУзлы.contains(n.id()) && доступен(n) && (с > 0 ? n.ст() == с + 1 : !this.заСтенкой(n.ст()))) {
+               кто.add(n);
+            }
+         }
+
+         if (с > 0) {
+            кто.sort(Comparator.comparingInt(FightScreen.Узел::ряд));
+         } else {
+            if (кто.isEmpty()) {
+               return;
+            }
+
+            кто.sort(Comparator.comparingInt(FightScreen.Узел::ст).thenComparingInt(FightScreen.Узел::ряд));
+         }
+
+         List<FightScreen.Ломается> ломаются = new ArrayList<>();
+
+         for (int j = 0; j < кто.size(); j++) {
+            ломаются.add(new FightScreen.Ломается(кто.get(j), (с > 0 ? 1150.0 : 150.0) + (double)j * 300.0));
+         }
+
+         this.под = null;
+         this.навести(null, class_156.method_658());
+         this.отпир = new FightScreen.Отпир(с, ломаются);
+      }
+   }
+
+   private double конецОтпирания() {
+      double t = this.отпир.с > 0 ? Math.max(1350.0, Math.max(1430.0, 1150.0)) : 0.0;
+
+      for (FightScreen.Ломается л : this.отпир.ломаются) {
+         t = Math.max(t, л.t() + 250.0 + 900.0);
+      }
+
+      return t;
+   }
+
+   private void отперто() {
+      FightScreen.Отпир о = this.отпир;
+      this.отпир = null;
+      if (о.с > 0 && стенкаОткрыта(о.с)) {
+         this.показСтенки.add(о.с);
+      }
+
+      for (FightScreen.Ломается л : о.ломаются) {
+         if (доступен(л.n()) || FightProgress.взят(л.n().id())) {
+            this.показУзлы.add(л.n().id());
+         }
+      }
+
+      this.запомнитьПоказ();
+      this.следующее();
+   }
+
+   private static void раз(Set<String> было, String ключ, double когда, double t, Runnable что) {
+      if (t >= когда && было.add(ключ)) {
+         что.run();
+      }
+   }
+
+   private static void з(class_3414 з, double громкость, double высота) {
+      SkillSounds.звук(з, громкость, высота);
+   }
+
+   private static double разброс(double k) {
+      return 1.0 + (double)SkillSounds.разброс() * k;
+   }
+
+   private void звукЗахода() {
+      з((class_3414)class_3417.field_15204.comp_349(), 0.15, 1.6 * разброс(0.05));
+   }
+
+   private void звукиОткрытия(double t) {
+      раз(this.былоОткр, "\u0443\u0433\u043e\u043b\u043a\u0438", 0.0, t, () -> з(class_3417.field_48793, 0.25, 1.0));
+      раз(this.былоОткр, "\u0442\u0430\u0431\u043b\u0438\u0447\u043a\u0430", 250.0, t, () -> з(class_3417.field_15197, 0.15, 0.8));
+
+      for (int i = 0; i < 5; i++) {
+         int ii = i;
+         раз(
+            this.былоОткр,
+            "\u043a\u0440\u0443\u0436\u043a\u0438" + i,
+            420.0 + (double)i * 80.0,
+            t,
+            () -> з(class_3417.field_15197, 0.05, 1.0 + 0.1 * (double)ii)
+         );
+      }
+   }
+
+   private void звукиОтпирания(double тз) {
+      FightScreen.Отпир о = this.отпир;
+      if (о.с > 0) {
+         раз(о.было, "\u0442\u0440\u044f\u0441\u043a\u0430", 0.0, тз, () -> з((class_3414)class_3417.field_15191.comp_349(), 0.25, разброс(0.05)));
+         раз(о.было, "\u043f\u043e\u043b\u043e\u043c\u043a\u0430", 450.0, тз, () -> з(class_3417.field_15075, 0.25, 0.9));
+         раз(о.было, "\u0446\u0435\u043f\u044c", 530.0, тз, () -> з(class_3417.field_48793, 0.25, 1.0));
+      }
+
+      for (int j = 0; j < о.ломаются.size(); j++) {
+         FightScreen.Ломается л = о.ломаются.get(j);
+         int jj = j;
+         раз(
+            о.было,
+            "\u0443\u0437\u0435\u043b-\u0442\u0440\u044f\u0441\u043a\u0430" + j,
+            л.t(),
+            тз,
+            () -> з((class_3414)class_3417.field_15191.comp_349(), 0.125, 1.25)
+         );
+         раз(
+            о.было,
+            "\u0443\u0437\u0435\u043b-\u043b\u043e\u043c\u043a\u0430" + j,
+            л.t() + 250.0,
+            тз,
+            () -> з(class_3417.field_15075, 0.15, 1.15 + 0.1 * (double)jj)
+         );
+      }
+   }
+
+   private void звукиВзятия(double т) {
+      FightScreen.Взятие в = this.взятие;
+      раз(в.было, "\u0432\u0437\u044f\u043b", 0.0, т, () -> з(class_3417.field_22463, 0.4, разброс(0.05)));
+      раз(в.было, "\u043e\u0447\u043a\u043e", 30.0, т, () -> з(class_3417.field_14627, 0.22, 1.1));
+   }
+
+   private void часы(long now) {
+      if (this.откр == -9223372036854775808L) {
+         this.откр = now;
+      }
+
+      if (this.откр != -1L) {
+         double t = (double)(now - this.откр);
+         this.звукиОткрытия(t);
+         if (t >= конецОткрытия()) {
+            this.откр = -1L;
+            this.следующее();
+         }
+      } else if (this.взятие != null) {
+         double т = (double)(now - this.взятие.t0);
+         this.звукиВзятия(т);
+         this.взятие.вспыхнул = true;
+         if (т >= 760.0) {
+            this.взятие = null;
+            this.следующее();
+         }
+      } else if (this.отпир != null) {
+         if (this.отпир.t0 < 0L) {
+            this.отпир.t0 = now;
+         }
+
+         double тз = (double)(now - this.отпир.t0);
+         this.звукиОтпирания(тз);
+         if (тз >= this.конецОтпирания()) {
+            this.отперто();
+         }
+      }
+
+      FightScreen.Узел н = this.найти();
+      if (н != this.под) {
+         this.под = н;
+         this.навести(н, now);
+         if (н != null) {
+            this.звукЗахода();
+            this.подсказкаС = now;
+         }
+      }
+
+      this.шаг(now);
+   }
+
+   public void method_25394(class_332 g, int mouseX, int mouseY, float partialTick) {
+      long now = class_156.method_658();
+      this.раскладка();
+      this.мышьX = Math.floor((double)(((float)mouseX - this.x0) / this.k));
+      this.мышьY = Math.floor((double)(((float)mouseY - this.y0) / this.k));
+      this.часы(now);
+      double t = this.откр == -1L ? 1.0 / 0.0 : (double)(now - this.откр);
+      double тз = this.отпир != null && this.отпир.t0 >= 0L ? (double)(now - this.отпир.t0) : -1.0;
+      double аф = Double.isInfinite(t) ? 1.0 : плавно(зажать(t / 300.0, 0.0, 1.0));
+      this.фон(g, partialTick, аф);
+      class_4587 pose = g.method_51448();
+      pose.method_22903();
+      pose.method_46416(this.x0, this.y0, 0.0F);
+      pose.method_22905(this.k, this.k, 1.0F);
+      this.сцена(g, t, тз, now);
+      if (Double.isInfinite(t) && this.отпир == null && this.под != null) {
+         this.подсказка(g, this.под, now, ((float)this.field_22789 - this.x0) / this.k);
+      }
+
+      pose.method_22909();
+      сброситьЦвет();
+      RenderSystem.defaultBlendFunc();
+      RenderSystem.disableBlend();
+   }
+
+   private void фон(class_332 g, float partialTick, double аф) {
+      this.родитель.method_25394(g, -10000, -10000, partialTick);
+      g.method_51452();
+      class_276 мир = this.field_22787.method_1522();
+      boolean таять = аф < 1.0;
+      if (таять) {
+         if (this.резкий == null || this.резкий.field_1482 != мир.field_1482 || this.резкий.field_1481 != мир.field_1481) {
+            if (this.резкий != null) {
+               this.резкий.method_1238();
+            }
+
+            this.резкий = new class_6367(мир.field_1482, мир.field_1481, false, class_310.field_1703);
+         }
+
+         GlStateManager._glBindFramebuffer(36008, мир.field_1476);
+         GlStateManager._glBindFramebuffer(36009, this.резкий.field_1476);
+         GlStateManager._glBlitFrameBuffer(0, 0, мир.field_1482, мир.field_1481, 0, 0, мир.field_1482, мир.field_1481, 16384, 9728);
+         this.резкий.method_1235(false);
+         RenderSystem.colorMask(false, false, false, true);
+         RenderSystem.clearColor(0.0F, 0.0F, 0.0F, 1.0F);
+         RenderSystem.clear(16384, class_310.field_1703);
+         RenderSystem.colorMask(true, true, true, true);
+      } else if (this.резкий != null) {
+         this.резкий.method_1238();
+         this.резкий = null;
+      }
+
+      this.field_22787.field_1773.method_57796(partialTick);
+      мир.method_1235(false);
+      картинка(g, ЗАТЕМНЕНИЕ, 0.0, 0.0, (double)this.field_22789, (double)this.field_22790, 0, 0, 512, 288, 512, 288);
+      if (таять) {
+         смешать();
+         RenderSystem.setShader(class_757::method_34543);
+         RenderSystem.setShaderTexture(0, this.резкий.method_30277());
+         Matrix4f м = g.method_51448().method_23760().method_23761();
+         float a = (float)(1.0 - аф);
+         class_287 bb = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+         bb.method_22918(м, 0.0F, 0.0F, 0.0F).method_22913(0.0F, 1.0F).method_22915(1.0F, 1.0F, 1.0F, a);
+         bb.method_22918(м, 0.0F, (float)this.field_22790, 0.0F).method_22913(0.0F, 0.0F).method_22915(1.0F, 1.0F, 1.0F, a);
+         bb.method_22918(м, (float)this.field_22789, (float)this.field_22790, 0.0F).method_22913(1.0F, 0.0F).method_22915(1.0F, 1.0F, 1.0F, a);
+         bb.method_22918(м, (float)this.field_22789, 0.0F, 0.0F).method_22913(1.0F, 1.0F).method_22915(1.0F, 1.0F, 1.0F, a);
+         class_286.method_43433(bb.method_60800());
+      }
+   }
+
+   private static void смешать() {
+      RenderSystem.enableBlend();
+      RenderSystem.defaultBlendFunc();
+   }
+
+   private static void кусок(
+      class_332 g, class_2960 tex, double x0, double y0, double x1, double y1, double u0, double v0, double u1, double v1, int tw, int th
+   ) {
+      if (!(x1 <= x0) && !(y1 <= y0)) {
+         смешать();
+         RenderSystem.setShaderTexture(0, tex);
+         RenderSystem.setShader(class_757::method_34542);
+         Matrix4f м = g.method_51448().method_23760().method_23761();
+         float a0 = (float)(u0 / (double)tw);
+         float a1 = (float)(u1 / (double)tw);
+         float b0 = (float)(v0 / (double)th);
+         float b1 = (float)(v1 / (double)th);
+         class_287 bb = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1585);
+         bb.method_22918(м, (float)x0, (float)y0, 0.0F).method_22913(a0, b0);
+         bb.method_22918(м, (float)x0, (float)y1, 0.0F).method_22913(a0, b1);
+         bb.method_22918(м, (float)x1, (float)y1, 0.0F).method_22913(a1, b1);
+         bb.method_22918(м, (float)x1, (float)y0, 0.0F).method_22913(a1, b0);
+         class_286.method_43433(bb.method_60800());
+      }
+   }
+
+   static void картинка(class_332 g, class_2960 tex, double x, double y, double w, double h, int u, int v, int uw, int vh, int tw, int th) {
+      кусок(g, tex, x, y, x + w, y + h, (double)u, (double)v, (double)(u + uw), (double)(v + vh), tw, th);
+   }
+
+   private static void спрайт(class_332 g, class_2960 s, int x, int y, int w, int h) {
+      class_8658 атлас = class_310.method_1551().method_52699();
+      class_1058 sp = атлас.method_18667(s);
+      if (!(атлас.method_52714(sp) instanceof class_8693)) {
+         смешать();
+         g.method_52706(s, x, y, w, h);
+      } else {
+         double du = (double)((sp.method_4577() - sp.method_4594()) / (float)sp.method_45851().method_45807()) * 0.015625;
+         double dv = (double)((sp.method_4575() - sp.method_4593()) / (float)sp.method_45851().method_45815()) * 0.015625;
+         кусок(
+            g,
+            sp.method_45852(),
+            (double)x,
+            (double)y,
+            (double)(x + w),
+            (double)(y + h),
+            (double)sp.method_4594() + du,
+            (double)sp.method_4593() + dv,
+            (double)sp.method_4577() - du,
+            (double)sp.method_4575() - dv,
+            1,
+            1
+         );
+      }
+   }
+
+   private static void спрайтСлева(class_332 g, class_2960 s, int x, int y, int w, int h, int часть) {
+      class_1058 sp = class_310.method_1551().method_52699().method_18667(s);
+      double du = (double)((sp.method_4577() - sp.method_4594()) / (float)sp.method_45851().method_45807()) * 0.015625;
+      double dv = (double)((sp.method_4575() - sp.method_4593()) / (float)sp.method_45851().method_45815()) * 0.015625;
+      double u1 = часть >= w ? (double)sp.method_4577() - du : (double)(sp.method_4594() + (sp.method_4577() - sp.method_4594()) * (float)часть / (float)w);
+      кусок(
+         g,
+         sp.method_45852(),
+         (double)x,
+         (double)y,
+         (double)(x + Math.min(часть, w)),
+         (double)(y + h),
+         (double)sp.method_4594() + du,
+         (double)sp.method_4593() + dv,
+         u1,
+         (double)sp.method_4575() - dv,
+         1,
+         1
+      );
+   }
+
+   private static void заливка(class_332 g, double x0, double y0, double x1, double y1, int argb) {
+      if (!(x1 <= x0) && !(y1 <= y0)) {
+         class_4587 pose = g.method_51448();
+         pose.method_22903();
+         pose.method_22904(x0, y0, 0.0);
+         pose.method_22905((float)(x1 - x0), (float)(y1 - y0), 1.0F);
+         g.method_25294(0, 0, 1, 1, argb);
+         pose.method_22909();
+      }
+   }
+
+   static int сАльфой(int argb, double a) {
+      int aa = (int)Math.round((double)(argb >>> 24 & 0xFF) * зажать(a, 0.0, 1.0));
+      return aa << 24 | argb & 16777215;
+   }
+
+   private static void цвет(double r, double gg, double b, double a) {
+      RenderSystem.setShaderColor((float)r, (float)gg, (float)b, (float)a);
+   }
+
+   private static void сброситьЦвет() {
+      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+   }
+
+   private void ножницы(class_332 g, double x0, double y0, double x1, double y1) {
+      g.method_51452();
+      Matrix4f м = g.method_51448().method_23760().method_23761();
+      Vector3f a = м.transformPosition((float)x0, (float)y0, 0.0F, new Vector3f());
+      Vector3f b = м.transformPosition((float)x1, (float)y1, 0.0F, new Vector3f());
+      double s = this.field_22787.method_22683().method_4495();
+      int[] r = new int[]{
+         (int)Math.round((double)Math.min(a.x, b.x) * s),
+         (int)Math.round((double)Math.min(a.y, b.y) * s),
+         (int)Math.round((double)Math.max(a.x, b.x) * s),
+         (int)Math.round((double)Math.max(a.y, b.y) * s)
+      };
+      int[] над = this.ножницы.peek();
+      if (над != null) {
+         r = new int[]{Math.max(r[0], над[0]), Math.max(r[1], над[1]), Math.min(r[2], над[2]), Math.min(r[3], над[3])};
+      }
+
+      this.ножницы.push(r);
+      this.ножницы(r);
+   }
+
+   private void безНожниц(class_332 g) {
+      g.method_51452();
+      this.ножницы.pop();
+      int[] над = this.ножницы.peek();
+      if (над == null) {
+         RenderSystem.disableScissor();
+      } else {
+         this.ножницы(над);
+      }
+   }
+
+   private void ножницы(int[] r) {
+      int H = this.field_22787.method_22683().method_4506();
+      RenderSystem.enableScissor(r[0], H - r[3], Math.max(0, r[2] - r[0]), Math.max(0, r[3] - r[1]));
+   }
+
+   private void текст(class_332 g, String s, double x, double y, int argb, boolean тень) {
+      if (argb >>> 24 >= 4) {
+         class_4587 pose = g.method_51448();
+         pose.method_22903();
+         pose.method_22904(x, y, 0.0);
+         g.method_51433(this.field_22793, s, 0, 0, argb, тень);
+         pose.method_22909();
+      }
+   }
+
+   private void обвести(class_332 g, String s, double x, double y, int argb, double a) {
+      int чёрный = сАльфой(-16777216, a);
+      this.текст(g, s, x + 1.0, y, чёрный, false);
+      this.текст(g, s, x - 1.0, y, чёрный, false);
+      this.текст(g, s, x, y + 1.0, чёрный, false);
+      this.текст(g, s, x, y - 1.0, чёрный, false);
+      this.текст(g, s, x, y, сАльфой(argb, a), false);
+   }
+
+   private void сцена(class_332 g, double t, double тз, long now) {
+      boolean открыто = Double.isInfinite(t);
+      double[] пол = открыто ? new double[]{185.0, 122.0} : размерОкна(t);
+      double X = 185.0 - пол[0];
+      double Y = 122.0 - пол[1];
+      double w = 2.0 * пол[0];
+      double h = 2.0 * пол[1];
+      class_4587 pose = g.method_51448();
+      pose.method_22903();
+      pose.method_46416(185.0F, 122.0F, 0.0F);
+      pose.method_22905((float)(пол[0] / 185.0), (float)(пол[1] / 122.0), 1.0F);
+      картинка(g, ТЕНЬ_ОКНА, -205.0, -142.0, 410.0, 284.0, 0, 0, 820, 568, 820, 568);
+      pose.method_22909();
+      double вx = X + 9.0;
+      double вy = Y + 9.0;
+      double вw = w - 18.0;
+      double вh = h - 18.0;
+      if (вw > 0.0 && вh > 0.0) {
+         заливка(g, this.пкс(вx), this.пкс(вy), this.пкс(вx + вw), this.пкс(вy + вh), -15856624);
+         this.ножницы(g, вx, вy, вx + вw, вy + вh);
+         картинка(g, ШАПКА, -119.0, this.пкс(вy), 608.0, 40.0, 0, 0, 608, 40, 608, 40);
+
+         for (int i = 0; i < 5; i++) {
+            double а = плавно(зажать((t - 330.0 - (double)i * 70.0) / 180.0, 0.0, 1.0));
+            if (!(а <= 0.0)) {
+               int xa = i == 0 ? 0 : 1 + i * 70;
+               int xb = i == 4 ? 352 : 1 + (i + 1) * 70;
+               цвет(1.0, 1.0, 1.0, а);
+               картинка(g, СТУПЕНИ, (double)(9 + xa), 49.0, (double)(xb - xa), 186.0, xa * 4, 0, (xb - xa) * 4, 744, 1408, 744);
+               сброситьЦвет();
+            }
+         }
+
+         this.безНожниц(g);
+      }
+
+      if (w == 370.0 && h == 244.0) {
+         картинка(g, РАМКА, this.пкс(X - 2.0), this.пкс(Y - 2.0), 374.0, 248.0, 0, 0, 374, 248, 374, 248);
+      } else {
+         double РШ = 626.0;
+         double РВ = 500.0;
+         double Б = 11.0;
+         double дw = Math.min(w + 2.0, РШ + 2.0);
+         double дh = Math.min(h + 2.0, РВ + 2.0);
+         this.полоса(g, 1.0, 2.0 + РВ / 2.0 - дh / 2.0, Б, дh, X - 1.0, 122.0 - дh / 2.0);
+         this.полоса(g, 2.0 + РШ - 9.0 - 1.0, 2.0 + РВ / 2.0 - дh / 2.0, Б, дh, X + w - 9.0 - 1.0, 122.0 - дh / 2.0);
+         this.полоса(g, 2.0 + РШ / 2.0 - дw / 2.0, 1.0, дw, Б, 185.0 - дw / 2.0, Y - 1.0);
+         this.полоса(g, 2.0 + РШ / 2.0 - дw / 2.0, 2.0 + РВ - 9.0 - 1.0, дw, Б, 185.0 - дw / 2.0, Y + h - 9.0 - 1.0);
+      }
+
+      this.уголок(g, 0, X - 2.0, Y - 2.0);
+      this.уголок(g, 1, X + w + 2.0 - 26.0, Y - 2.0);
+      this.уголок(g, 2, X - 2.0, Y + h + 2.0 - 26.0);
+      this.уголок(g, 3, X + w + 2.0 - 26.0, Y + h + 2.0 - 26.0);
+      double ао = плавно(зажать((t - 330.0) / 200.0, 0.0, 1.0));
+      if (ао > 0.0) {
+         this.опыт(g, ао);
+      }
+
+      this.связи(g, t);
+      List<FightScreen.Узел> видны = new ArrayList<>();
+      Map<FightScreen.Узел, double[]> мера = new HashMap<>();
+
+      for (FightScreen.Узел n : УЗЛЫ) {
+         double q = открыто ? 1.0 : (t - началоКружка(n.ст(), n.ряд())) / 600.0;
+         double м = q <= 0.0 ? 0.0 : (q >= 1.0 ? 1.0 : упруго(q, 1.25, 0.8));
+         if (Math.abs(м - 1.0) < 0.005) {
+            м = 1.0;
+         }
+
+         if (м > 0.001) {
+            видны.add(n);
+            мера.put(n, new double[]{м, зажать(q * 4.0, 0.0, 1.0)});
+         }
+      }
+
+      FightScreen.Узел берётся = this.взятие != null && открыто ? this.взятие.n : null;
+
+      for (FightScreen.Узел n : видны) {
+         if (n != берётся) {
+            double[] ма = мера.get(n);
+            pose.method_22903();
+            pose.method_46416(n.cx(), n.cy() + 2.0F, 0.0F);
+            pose.method_22905((float)ма[0], (float)ма[0], 1.0F);
+            цвет(1.0, 1.0, 1.0, ма[1]);
+            спрайт(g, ТЕНЬ_КРУЖКА, -26, -26, 52, 52);
+            сброситьЦвет();
+            pose.method_22909();
+         }
+      }
+
+      for (FightScreen.Узел nx : видны) {
+         if (nx != берётся) {
+            double мx = мера.get(nx)[0];
+            pose.method_22903();
+            pose.method_46416(nx.cx(), nx.cy(), 0.0F);
+            pose.method_22905((float)мx, (float)мx, 1.0F);
+            спрайт(g, this.кольцо(nx, открыто ? рост(this.ход(nx).v) : 0, false), -24, -24, 48, 48);
+            pose.method_22909();
+         }
+      }
+
+      List<FightScreen.Узел> поПорядку = new ArrayList<>(видны);
+      поПорядку.sort(Comparator.comparingDouble(nxx -> this.ход(nxx).v));
+      int слой = 0;
+
+      for (FightScreen.Узел nxx : поПорядку) {
+         pose.method_22903();
+         pose.method_46416(0.0F, 0.0F, (float)(30 + 30 * слой++));
+         double мx = мера.get(nxx)[0];
+         if (nxx == берётся) {
+            this.взятиеКадр(g, nxx, now);
+         } else if (мx < 1.0) {
+            pose.method_22903();
+            pose.method_46416(nxx.cx(), nxx.cy(), 0.0F);
+            pose.method_22905((float)мx, (float)мx, 1.0F);
+            pose.method_46416(-nxx.cx(), -nxx.cy(), 0.0F);
+            this.значокВПокое(g, nxx);
+            this.замок(g, nxx, тз);
+            pose.method_22909();
+         } else {
+            this.инструменты(g, nxx, открыто ? this.ход(nxx).v : 0.0);
+            this.замок(g, nxx, тз);
+         }
+
+         pose.method_22909();
+      }
+
+      pose.method_22903();
+      pose.method_46416(0.0F, 0.0F, 600.0F);
+      this.завеса(g, t, тз, X, Y, w, h);
+      double pt = открыто ? 1.0 : (t - 250.0) / 420.0;
+      if (pt > 0.0) {
+         double мx = pt >= 1.0 ? 1.0 : упруго(pt, 1.25, 0.8);
+         if (Math.abs(мx - 1.0) < 0.005) {
+            мx = 1.0;
+         }
+
+         double тx = 149.0;
+         double тy = Y - 7.0;
+         if (мx == 1.0) {
+            this.табличка(g, this.пкс(тx), this.пкс(тy));
+         } else if (мx > 0.001) {
+            pose.method_22903();
+            pose.method_22904(тx + 36.0, тy + 13.0, 0.0);
+            pose.method_22905((float)мx, (float)мx, 1.0F);
+            this.табличка(g, -36.0, -13.0);
+            pose.method_22909();
+         }
+      }
+
+      if (тз >= 0.0) {
+         this.осколкиЗамка(g, тз);
+      }
+
+      pose.method_22909();
+   }
+
+   private void полоса(class_332 g, double sx, double sy, double sw, double sh, double dx, double dy) {
+      if (sw > 0.0 && sh > 0.0) {
+         кусок(g, РАМКА_ШИРЕ, this.пкс(dx), this.пкс(dy), this.пкс(dx + sw), this.пкс(dy + sh), sx, sy, sx + sw, sy + sh, 630, 504);
+      }
+   }
+
+   private void уголок(class_332 g, int i, double x, double y) {
+      картинка(g, УГОЛКИ[i], this.пкс(x), this.пкс(y), 26.0, 26.0, 0, 0, 26, 26, 26, 26);
+   }
+
+   private void табличка(class_332 g, double x, double y) {
+      картинка(g, ТАБЛ, x, y, 72.0, 26.0, 0, 0, 72, 26, 72, 26);
+      картинка(g, ТАБЛ_ТЕНЬ, x, y, 72.0, 26.0, 0, 0, 288, 104, 288, 104);
+      картинка(g, ТАБЛ_БУКВЫ, x, y, 72.0, 26.0, 0, 0, 72, 26, 72, 26);
+   }
+
+   private void опыт(class_332 g, double а) {
+      int ox = 185;
+      int oy = 40;
+      цвет(1.0, 1.0, 1.0, а);
+      спрайт(g, ОПЫТ_ФОН, ox - 91, oy, 182, 5);
+      int пw = (int)Math.floor((double)(182.0F * FightProgress.доля()));
+      if (пw > 0) {
+         спрайтСлева(g, ОПЫТ, ox - 91, oy, 182, 5, пw);
+      }
+
+      сброситьЦвет();
+      String ур = String.valueOf(FightProgress.уровень());
+      this.обвести(g, ур, (double)(ox - this.field_22793.method_1727(ур) / 2 + 1), (double)(oy - 9), -8323296, а);
+      int очки = FightProgress.очки();
+      if (очки > 0) {
+         String тк = "Points: " + очки;
+         this.текст(g, тк, (double)(353 - this.field_22793.method_1727(тк)), (double)(oy - 2), сАльфой(-8323296, а), true);
+      }
+   }
+
+   private static List<int[]> точкиПути(int[][] p) {
+      List<int[]> out = new ArrayList<>();
+
+      for (int k = 1; k < p.length; k++) {
+         int x0 = p[k - 1][0];
+         int y0 = p[k - 1][1];
+         int x1 = p[k][0];
+         int y1 = p[k][1];
+         int dx = Integer.signum(x1 - x0);
+         int dy = Integer.signum(y1 - y0);
+         int n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+
+         for (int i = k == 1 ? 0 : 1; i <= n; i++) {
+            out.add(new int[]{x0 + dx * i, y0 + dy * i});
+         }
+      }
+
+      return out;
+   }
+
+   private static List<FightScreen.Связь> связи() {
+      if (связиВсе != null) {
+         return связиВсе;
+      } else {
+         List<FightScreen.Связь> все = new ArrayList<>();
+
+         for (int r = 0; r < 4; r++) {
+            if (!БЕЗ_СВЯЗЕЙ.contains(r)) {
+               List<FightScreen.Узел> ряд = new ArrayList<>();
+
+               for (FightScreen.Узел n : УЗЛЫ) {
+                  if (n.ряд() == r) {
+                     ряд.add(n);
+                  }
+               }
+
+               ряд.sort(Comparator.comparingInt(FightScreen.Узел::ст));
+
+               for (int k = 1; k < ряд.size(); k++) {
+                  FightScreen.Узел a = ряд.get(k - 1);
+                  FightScreen.Узел b = ряд.get(k);
+                  все.add(new FightScreen.Связь(a, b, точкиПути(new int[][]{{(int)a.cx(), (int)a.cy()}, {(int)b.cx(), (int)b.cy()}})));
+               }
+            }
+         }
+
+         for (FightScreen.Узел nx : УЗЛЫ) {
+            if (nx.нужен() != null) {
+               FightScreen.Узел a = узел(nx.нужен());
+               int ax = (int)a.cx();
+               int ay = (int)a.cy();
+               int bx = (int)nx.cx();
+               int by = (int)nx.cy();
+               int d = 4;
+               int x = ax - 26;
+               int вн = by == ay ? 1 : Integer.signum(by - ay);
+               все.add(new FightScreen.Связь(a, nx, точкиПути(new int[][]{{ax, ay}, {x + d, ay}, {x, ay + вн * d}, {x, by - вн * d}, {x + d, by}, {bx, by}})));
+            }
+         }
+
+         связиВсе = все;
+         return все;
+      }
+   }
+
+   private void связи(class_332 g, double t) {
+      boolean открыто = Double.isInfinite(t);
+      List<FightScreen.Связь> все = связи();
+      int[] сколько = new int[все.size()];
+
+      for (int i = 0; i < все.size(); i++) {
+         FightScreen.Связь с = все.get(i);
+         double доля = 1.0;
+         if (!открыто) {
+            double t0 = началоКружка(с.a().ст(), с.a().ряд()) + 150.0;
+            double t1 = началоКружка(с.b().ст(), с.b().ряд()) + 150.0;
+            доля = зажать((t - t0) / Math.max(1.0, t1 - t0), 0.0, 1.0);
+         }
+
+         сколько[i] = (int)Math.ceil((double)с.точки().size() * доля);
+      }
+
+      g.method_51741(() -> {
+         for (int ixx = 0; ixx < все.size(); ixx++) {
+            for (int j = 0; j < сколько[ixx]; j++) {
+               int[] p = все.get(ixx).точки().get(j);
+               g.method_25294(p[0] - 1, p[1] - 1, p[0] + 2, p[1] + 2, -956301312);
+            }
+         }
+
+         for (int ix = 0; ix < все.size(); ix++) {
+            FightScreen.Связь сx = все.get(ix);
+            int c = this.открыт(сx.a()) && this.открыт(сx.b()) ? -1 : -8224120;
+
+            for (int j = 0; j < сколько[ix]; j++) {
+               int[] p = сx.точки().get(j);
+               g.method_25294(p[0], p[1], p[0] + 1, p[1] + 1, c);
+            }
+         }
+      });
+   }
+
+   private class_2960 кольцо(FightScreen.Узел n, int рост, boolean белое) {
+      return McFriend.id("skills/fight/ring_" + n.ст() + "_" + рост + (белое ? "_white" : (this.вид(n) == FightScreen.Вид.ЕСТЬ ? "" : "_dark")));
+   }
+
+   private void предмет(
+      class_332 g,
+      String имя,
+      boolean объём,
+      int поле,
+      float рукX,
+      float рукY,
+      double x,
+      double y,
+      double мас,
+      double угол,
+      boolean тёмный,
+      double тень,
+      double a
+   ) {
+      if (!(a <= 0.001)) {
+         class_4587 pose = g.method_51448();
+         pose.method_22903();
+         double px = (double)рукX * мас;
+         double py = (double)рукY * мас;
+         pose.method_22904(x + px, y + py, 0.0);
+         if (угол != 0.0) {
+            pose.method_22907(class_7833.field_40718.rotationDegrees((float)угол));
+         }
+
+         pose.method_22904((double)(-поле) / 2.0 * мас - px, (double)(-поле) / 2.0 * мас - py, 0.0);
+         String тусклый = тёмный && тень <= 0.0 ? "_dark" : "";
+         class_2960 tex;
+         int ш;
+         if (объём) {
+            int N = (int)Math.max(1L, Math.min(8L, Math.round(this.п * мас)));
+            ш = 32 * N;
+            tex = т("icon_" + имя + "_" + N + тусклый);
+         } else if (тень > 0.0 && имя.equals("sword_jump")) {
+            ш = 192;
+            tex = т("icon_sword_jump_shadow");
+         } else {
+            ш = поле == 48 ? 192 : 128;
+            tex = т("icon_" + имя + тусклый);
+         }
+
+         if (тень > 0.0 && имя.equals("sword_jump")) {
+            цвет(1.0, 1.0, 1.0, тень / 0.6 * a);
+         } else if (тень > 0.0) {
+            цвет(0.0, 0.0, 0.0, тень * a);
+         } else {
+            цвет(1.0, 1.0, 1.0, a);
+         }
+
+         картинка(g, tex, 0.0, 0.0, (double)поле * мас, (double)поле * мас, 0, 0, ш, ш, ш, ш);
+         сброситьЦвет();
+         pose.method_22909();
+      }
+   }
+
+   private void значокВПокое(class_332 g, FightScreen.Узел n) {
+      boolean тёмный = this.вид(n) != FightScreen.Вид.ЕСТЬ;
+      double x = (double)(n.cx() + (float)n.sx());
+      double y = (double)(n.cy() + (float)n.sy());
+      this.предмет(g, n.значок(), n.объём(), n.поле(), n.рукX(), n.рукY(), x, y + 2.0, 1.0, 0.0, false, 0.6, 1.0);
+      this.предмет(g, n.значок(), n.объём(), n.поле(), n.рукX(), n.рукY(), x, y, 1.0, 0.0, тёмный, 0.0, 1.0);
+   }
+
+   private void инструменты(class_332 g, FightScreen.Узел n, double f) {
+      if (f <= 0.001) {
+         this.значокВПокое(g, n);
+      } else {
+         FightScreen.Вид в = this.вид(n);
+         boolean тёмный = в != FightScreen.Вид.ЕСТЬ;
+         double свет = в == FightScreen.Вид.МОЖНО ? Math.min(1.0, Math.max(0.0, f)) : 0.0;
+         double cx = (double)(n.cx() + (float)n.sx());
+         double cy = (double)(n.cy() + (float)n.sy()) - f;
+         double к = 1.0 + 0.12 * f;
+         double кт = 1.0 + 0.04 * f;
+         double сдв = 2.0 + f;
+         double ал = Math.min(1.0, Math.max(0.0, f * 4.0));
+         double тень = 0.6 - 0.1 * f;
+         boolean пара = n.веер().size() == 1;
+         double своё = пара ? (double)(-n.веер().get(0).угол() / 2.0F) : 0.0;
+
+         for (FightScreen.Веер вр : n.веер()) {
+            double угол = (double)(пара ? вр.угол() / 2.0F : вр.угол()) * f;
+            this.предмет(g, вр.значок(), false, 32, n.рукX(), n.рукY(), cx, cy + сдв, кт, угол, false, тень, ал);
+         }
+
+         this.предмет(g, n.значок(), n.объём(), n.поле(), n.рукX(), n.рукY(), cx, cy + сдв, кт, своё * f, false, тень, 1.0);
+
+         for (FightScreen.Веер вр : n.веер()) {
+            double угол = (double)(пара ? вр.угол() / 2.0F : вр.угол()) * f;
+            this.предмет(g, вр.значок(), false, 32, n.рукX(), n.рукY(), cx, cy, к, угол, тёмный, 0.0, ал);
+            if (свет > 0.0) {
+               this.предмет(g, вр.значок(), false, 32, n.рукX(), n.рукY(), cx, cy, к, угол, false, 0.0, ал * свет);
+            }
+         }
+
+         this.предмет(g, n.значок(), n.объём(), n.поле(), n.рукX(), n.рукY(), cx, cy, к, своё * f, тёмный, 0.0, 1.0);
+         if (свет > 0.0) {
+            this.предмет(g, n.значок(), n.объём(), n.поле(), n.рукX(), n.рукY(), cx, cy, к, своё * f, false, 0.0, свет);
+         }
+      }
+   }
+
+   private void замок(class_332 g, FightScreen.Узел n, double тз) {
+      if (this.вид(n) == FightScreen.Вид.НЕТ) {
+         double dx = 0.0;
+         double dy = 0.0;
+         if (this.отпир != null && тз >= 0.0) {
+            for (FightScreen.Ломается л : this.отпир.ломаются) {
+               if (л.n() == n) {
+                  if (тз >= л.t() + 250.0) {
+                     return;
+                  }
+
+                  if (тз >= л.t()) {
+                     double τ = тз - л.t();
+                     dx = 0.8 * Math.sin(τ / 40.0 * 2.0 * 3.141592653589793);
+                     dy = 0.3 * Math.sin(τ / 33.0 * 2.0 * 3.141592653589793);
+                  }
+               }
+            }
+         }
+
+         class_4587 pose = g.method_51448();
+         pose.method_22903();
+         pose.method_22904((double)(n.cx() - 5.0F) + dx, (double)(n.cy() - 7.0F) + dy, 0.0);
+         цвет(0.0, 0.0, 0.0, 0.7);
+         спрайт(g, ЗАМОК, 1, 1, 10, 14);
+         сброситьЦвет();
+         спрайт(g, ЗАМОК, 0, 0, 10, 14);
+         pose.method_22909();
+      }
+   }
+
+   private double тусклость(int ст, double тз) {
+      int k = 0;
+      boolean сОтпиром = false;
+
+      for (int с = 1; с < ст; с++) {
+         if (this.закрыта(с)) {
+            k++;
+            if (this.отпир != null && this.отпир.с == с) {
+               сОтпиром = true;
+            }
+         }
+      }
+
+      if (k == 0) {
+         return 0.0;
+      } else if (сОтпиром && тз >= 0.0) {
+         double p = плавно(зажать((тз - 750.0) / 400.0, 0.0, 1.0));
+         return ТЕМНЕЕ[k] + (ТЕМНЕЕ[k - 1] - ТЕМНЕЕ[k]) * p;
+      } else {
+         return ТЕМНЕЕ[k];
+      }
+   }
+
+   private void завеса(class_332 g, double t, double тз, double X, double Y, double w, double h) {
+      boolean открыто = Double.isInfinite(t);
+      double x0 = 9.0;
+      double y0 = 9.0;
+      double x1 = 361.0;
+      double y1 = 235.0;
+      if (!открыто) {
+         x0 = Math.max(x0, X + 9.0);
+         x1 = Math.max(x0, Math.min(x1, X + w - 9.0));
+         y0 = Math.max(y0, Y + 9.0);
+         y1 = Math.max(y0, Math.min(y1, Y + h - 9.0));
+      }
+
+      this.ножницы(g, x0, y0, x1, y1);
+
+      for (int i = 1; i < 5; i++) {
+         double тс = this.тусклость(i + 1, тз);
+         if (!(тс <= 0.0)) {
+            double а = открыто ? 1.0 : плавно(зажать((t - 330.0 - (double)i * 70.0) / 180.0, 0.0, 1.0));
+            if (!(а <= 0.0)) {
+               int xa = 1 + i * 70;
+               int xb = i == 4 ? 352 : 1 + (i + 1) * 70;
+               g.method_25294(9 + xa, 49, 9 + xb, 235, сАльфой(-16251382, тс));
+            }
+         }
+      }
+
+      this.стенки(g, t, тз);
+      this.безНожниц(g);
+      this.замкиСтенок(g, t, тз);
+   }
+
+   private void стенки(class_332 g, double t, double тз) {
+      boolean открыто = Double.isInfinite(t);
+      int поднята = 65;
+      int вц = (int)Math.ceil(19.5) * 12;
+
+      for (int с = 1; с <= 4; с++) {
+         double а = открыто ? 1.0 : плавно(зажать((t - 330.0 - (double)с * 70.0) / 180.0, 0.0, 1.0));
+         if (!(а <= 0.0)) {
+            double конец = this.закрыта(с) ? 235.0 : (double)поднята;
+            if (this.отпир != null && тз >= 0.0 && this.отпир.с == с) {
+               конец = 235.0 - (double)(235 - поднята) * цепьХод((тз - 530.0) / 900.0);
+            }
+
+            double вид = конец - 49.0;
+            if (!(вид <= 0.0)) {
+               int шов = 10 + с * 70;
+               double ys = 49.0 - ((double)вц - вид) % 12.0;
+
+               for (int тень = 1; тень >= 0; тень--) {
+                  this.ножницы(g, (double)(шов - 3 + тень), (double)(49 + тень), (double)(шов + 3 + тень), (double)(49 + тень) + вид);
+                  if (тень == 1) {
+                     цвет(0.0, 0.0, 0.0, 0.5 * а);
+                  } else {
+                     цвет(1.0, 1.0, 1.0, а);
+                  }
+
+                  for (double y = ys; y < 49.0 + вид; y += 12.0) {
+                     картинка(g, ЦЕПЬ, (double)(шов - 3 + тень), y + (double)тень, 6.0, 12.0, 0, 0, 6, 12, 6, 12);
+                  }
+
+                  сброситьЦвет();
+                  this.безНожниц(g);
+               }
+            }
+         }
+      }
+   }
+
+   private void замкиСтенок(class_332 g, double t, double тз) {
+      boolean открыто = Double.isInfinite(t);
+      double сер = 142.0;
+      class_4587 pose = g.method_51448();
+
+      for (int с = 1; с <= 4; с++) {
+         boolean отпир = this.отпир != null && тз >= 0.0 && this.отпир.с == с;
+         if ((this.закрыта(с) || отпир) && (!отпир || !(тз >= 450.0))) {
+            double q = открыто ? 1.0 : (t - началоКружка(с + 1, 0)) / 600.0;
+            double м = q <= 0.0 ? 0.0 : (q >= 1.0 ? 1.0 : упруго(q, 1.25, 0.8));
+            if (Math.abs(м - 1.0) < 0.005) {
+               м = 1.0;
+            }
+
+            if (!(м <= 0.001)) {
+               double dx = 0.0;
+               double dy = 0.0;
+               if (отпир) {
+                  double сила = 1.5 * Math.min(1.0, 0.35 + тз / 450.0);
+                  dx = сила * Math.sin(тз / 45.0 * 2.0 * 3.141592653589793);
+                  dy = 0.35 * сила * Math.sin(тз / 37.0 * 2.0 * 3.141592653589793);
+               }
+
+               String число = String.valueOf(отпир ? 0 : осталось(с));
+               pose.method_22903();
+               pose.method_22904((double)(10 + с * 70) + dx, сер + dy, 0.0);
+               pose.method_22905((float)м, (float)м, 1.0F);
+               pose.method_46416(-10.0F, -14.0F, 0.0F);
+               pose.method_22903();
+               pose.method_22905(2.0F, 2.0F, 1.0F);
+               цвет(0.0, 0.0, 0.0, 0.48999999999999994);
+               спрайт(g, ЗАМОК, 1, 1, 10, 14);
+               сброситьЦвет();
+               спрайт(g, ЗАМОК, 0, 0, 10, 14);
+               pose.method_22909();
+               this.обвести(g, число, (double)Math.round(10.0 - (double)(this.field_22793.method_1727(число) - 1) / 2.0), 17.0, -1, 1.0);
+               pose.method_22909();
+            }
+         }
+      }
+   }
+
+   private void осколкиЗамка(class_332 g, double тз) {
+      if (this.отпир != null) {
+         double T = 0.9;
+         this.ножницы(g, 9.0, 9.0, 361.0, 235.0);
+         if (this.отпир.с > 0) {
+            this.груда(g, ОСКОЛКИ_СТЕНОК.get(this.отпир.с - 1), (double)(10 + this.отпир.с * 70), 142.0, (тз - 450.0) / 1000.0, 4, T);
+         }
+
+         for (int j = 0; j < this.отпир.ломаются.size(); j++) {
+            FightScreen.Ломается л = this.отпир.ломаются.get(j);
+            this.груда(g, ОСКОЛКИ_УЗЛА.get(j % ОСКОЛКИ_УЗЛА.size()), (double)л.n().cx(), (double)л.n().cy(), (тз - л.t() - 250.0) / 1000.0, 2, T);
+         }
+
+         this.безНожниц(g);
+      }
+   }
+
+   private void груда(class_332 g, List<FightScreen.Осколок> куски, double x0, double y0, double τ, int кус, double T) {
+      if (!(τ < 0.0) && !(τ > T)) {
+         double а = τ < T * 0.66 ? 1.0 : Math.max(0.0, 1.0 - (τ - T * 0.66) / (T * 0.34));
+         class_4587 pose = g.method_51448();
+         цвет(1.0, 1.0, 1.0, а);
+
+         for (FightScreen.Осколок о : куски) {
+            double x = this.пкс(x0 + о.x0() + о.vx() * τ);
+            double y = this.пкс(y0 + о.y0() + о.vy() * τ + 450.0 * τ * τ);
+            if (кус == 4) {
+               картинка(g, ЗАМОК_НОЛЬ, x, y, 4.0, 4.0, о.u(), о.v(), 4, 4, 20, 28);
+            } else {
+               pose.method_22903();
+               pose.method_22904(x, y, 0.0);
+               смешать();
+               g.method_52708(ЗАМОК, 10, 14, о.u(), о.v(), 0, 0, 2, 2);
+               pose.method_22909();
+            }
+         }
+
+         сброситьЦвет();
+      }
+   }
+
+   private void взятиеКадр(class_332 g, FightScreen.Узел n, long now) {
+      double т = (double)(now - this.взятие.t0);
+      double s = т < 70.0 ? 1.0 + 0.16 * (1.0 - Math.pow(1.0 - т / 70.0, 2.0)) : 1.0 + качание((т - 70.0) / 1000.0, 0.16, 9.0, 24.1660973353061);
+      if (Math.abs(s - 1.0) < 0.004) {
+         s = 1.0;
+      }
+
+      double бел = т < 260.0 ? 0.9 * Math.pow(1.0 - т / 260.0, 2.0) : 0.0;
+      double f = this.ход(n).v;
+      int р = рост(f);
+      float cx = n.cx();
+      float cy = n.cy();
+      class_4587 pose = g.method_51448();
+      pose.method_22903();
+      pose.method_46416(cx, cy, 0.0F);
+      pose.method_22905((float)s, (float)s, 1.0F);
+      pose.method_46416(-cx, -cy, 0.0F);
+      спрайт(g, ТЕНЬ_КРУЖКА, (int)cx - 26, (int)cy - 24, 52, 52);
+      спрайт(g, this.кольцо(n, р, false), (int)cx - 24, (int)cy - 24, 48, 48);
+      if (бел > 0.0) {
+         цвет(1.0, 1.0, 1.0, бел);
+         спрайт(g, this.кольцо(n, р, true), (int)cx - 24, (int)cy - 24, 48, 48);
+         сброситьЦвет();
+      }
+
+      this.инструменты(g, n, f);
+      pose.method_22909();
+      this.ножницы(g, 9.0, 9.0, 361.0, 235.0);
+
+      for (FightScreen.Искра и : this.взятие.искры) {
+         if (!(т > и.жизнь())) {
+            double τ = т / 1000.0;
+            double q = т / и.жизнь();
+            double x = this.пкс((double)cx + и.x0() + и.vx() * τ);
+            double y = this.пкс((double)cy + и.y0() + и.vy() * τ + 450.0 * τ * τ);
+            double а = q < 0.7 ? 1.0 : Math.max(0.0, 1.0 - (q - 0.7) / 0.3);
+            заливка(g, x, y, x + (double)и.р(), y + (double)и.р(), сАльфой(и.цв(), а));
+         }
+      }
+
+      this.безНожниц(g);
+   }
+
+   private List<String> перенос(String текст) {
+      List<String> вышло = new ArrayList<>();
+      String т = "";
+
+      for (String слово : текст.split(" ")) {
+         String н = т.isEmpty() ? слово : т + " " + слово;
+         if (!т.isEmpty() && this.field_22793.method_1727(н) > 190) {
+            вышло.add(т);
+            т = слово;
+         } else {
+            т = н;
+         }
+      }
+
+      if (!т.isEmpty()) {
+         вышло.add(т);
+      }
+
+      return вышло;
+   }
+
+   private List<FightScreen.Строка> строки(FightScreen.Узел n) {
+      List<FightScreen.Строка> стр = new ArrayList<>();
+      стр.add(new FightScreen.Строка(n.имя(), 16777215));
+
+      for (String s : this.перенос(n.шутка())) {
+         стр.add(new FightScreen.Строка(s, 11184810));
+      }
+
+      for (String s : this.перенос(n.даёт())) {
+         стр.add(new FightScreen.Строка(s, 5636095));
+      }
+
+      FightScreen.Вид в = this.вид(n);
+      if (в != FightScreen.Вид.ЕСТЬ && (this.взятие == null || this.взятие.n != n)) {
+         if (в == FightScreen.Вид.МОЖНО) {
+            FightScreen.Строка s = new FightScreen.Строка("Can be taken \u2014 costs a point", 16755200);
+            s.хвост = "of yours";
+            s.хвост2 = ". Bend over.";
+            стр.add(s);
+         } else {
+            if (this.заСтенкой(n.ст())) {
+               стр.add(new FightScreen.Строка("Unlocks later", 9079434));
+            }
+
+            FightScreen.Узел п = предыдущий(n);
+            if (п != null && !FightProgress.взят(п.id())) {
+               стр.add(new FightScreen.Строка("Requires skill: \u00ab" + п.имя() + "\u00bb", 9079434));
+            }
+         }
+      } else {
+         стр.add(new FightScreen.Строка("Taken", 5635925));
+      }
+
+      return стр;
+   }
+
+   private int ширина(FightScreen.Строка s) {
+      int w = this.field_22793.method_1727(s.t);
+      if (s.хвост != null && s.шире > 0.0) {
+         w += (int)Math.round((double)(4 + this.field_22793.method_1727(s.хвост)) * s.шире);
+      }
+
+      if (s.хвост2 != null && s.шире2 > 0.0) {
+         w += (int)Math.round((double)(this.field_22793.method_1727(s.хвост2) + 4 + КАРТИНКА_Ш) * s.шире2);
+      }
+
+      return w;
+   }
+
+   private void подсказка(class_332 g, FightScreen.Узел n, long now, float справа) {
+      List<FightScreen.Строка> строки = this.строки(n);
+      double τ = this.подсказкаС < 0L ? -1.0 : (double)(now - this.подсказкаС) - 6000.0;
+
+      for (FightScreen.Строка s : строки) {
+         if (s.хвост != null) {
+            s.шире = зажать(τ / 300.0, 0.0, 1.0);
+            s.хвостА = плавно(зажать((τ - 300.0) / 2500.0, 0.0, 1.0));
+            double τ2 = τ - 7800.0;
+            s.шире2 = зажать(τ2 / 300.0, 0.0, 1.0);
+            s.хвост2А = плавно(зажать((τ2 - 300.0) / 2500.0, 0.0, 1.0));
+         }
+      }
+
+      int w = 0;
+
+      for (FightScreen.Строка sx : строки) {
+         w = Math.max(w, this.ширина(sx));
+      }
+
+      int h = строки.size() == 1 ? 8 : строки.size() * 10;
+      int cx = (int)n.cx();
+      int cy = (int)n.cy();
+      int ay = cy - 12;
+      boolean вправо = (float)(cx + 12 + w + 8) <= справа;
+      int ox = вправо ? cx + 12 : cx - 12;
+      int x = вправо ? ox + 4 : ox - w - 4;
+      int y = ay - h - 4;
+      double p = Math.min(1.0, (double)(now - this.подсказкаС) / 160.0);
+      double м = Math.max(0.0, сПерелётом(p));
+      if (!(м <= 0.01)) {
+         class_4587 pose = g.method_51448();
+         pose.method_22903();
+         pose.method_46416((float)ox, (float)ay, 700.0F);
+         pose.method_22905((float)м, (float)м, 1.0F);
+         pose.method_46416((float)(-ox), (float)(-ay), 0.0F);
+         class_8002.method_47946(g, x, y, w, h, 0);
+         int yy = y;
+
+         for (int i = 0; i < строки.size(); i++) {
+            FightScreen.Строка sx = строки.get(i);
+            int c = 0xFF000000 | sx.c;
+            this.текст(g, sx.t, (double)x, (double)yy, c, true);
+            if (sx.хвост != null) {
+               this.текст(g, sx.хвост, (double)(x + this.field_22793.method_1727(sx.t) + 4), (double)yy, сАльфой(c, sx.хвостА), true);
+            }
+
+            if (sx.хвост2 != null && sx.хвост2А > 0.0) {
+               int x2 = x + this.field_22793.method_1727(sx.t) + 4 + this.field_22793.method_1727(sx.хвост);
+               this.текст(g, sx.хвост2, (double)x2, (double)yy, сАльфой(c, sx.хвост2А), true);
+               цвет(1.0, 1.0, 1.0, sx.хвост2А);
+               картинка(
+                  g, ТРОЛЛЬ, (double)(x2 + this.field_22793.method_1727(sx.хвост2) + 4), (double)(yy + 4) - 6.0, (double)КАРТИНКА_Ш, 12.0, 0, 0, 68, 64, 68, 64
+               );
+               сброситьЦвет();
+            }
+
+            yy += 10 + (i == 0 ? 2 : 0);
+         }
+
+         pose.method_22909();
+      }
+   }
+
+   static {
+      for (int i = 0; i < 4; i++) {
+         ОСКОЛКИ_СТЕНОК.add(осколки(4, (long)(7 + 13 * i)));
+         ОСКОЛКИ_УЗЛА.add(осколки(2, (long)(101 + 17 * i)));
+      }
+
+      КАРТИНКА_Ш = Math.round(12.75F);
+   }
+
+   @Environment(EnvType.CLIENT)
+   static record Веер(String значок, float угол) {
+   }
+
+   @Environment(EnvType.CLIENT)
+   private static final class Взятие {
+      final FightScreen.Узел n;
+      final long t0;
+      boolean вспыхнул;
+      final Set<String> было = new HashSet<>();
+      final List<FightScreen.Искра> искры;
+
+      Взятие(FightScreen.Узел n, long t0) {
+         this.n = n;
+         this.t0 = t0;
+         this.искры = FightScreen.искры(n);
+      }
+   }
+
+   @Environment(EnvType.CLIENT)
+   static enum Вид {
+      ЕСТЬ,
+      МОЖНО,
+      НЕТ;
+
+      private Вид() {
+      }
+   }
+
+   @Environment(EnvType.CLIENT)
+   private static record Искра(double x0, double y0, double vx, double vy, double жизнь, int р, int цв) {
+   }
+
+   @Environment(EnvType.CLIENT)
+   private static record Ломается(FightScreen.Узел n, double t) {
+   }
+
+   @Environment(EnvType.CLIENT)
+   private static record Осколок(int u, int v, double x0, double y0, double vx, double vy) {
+   }
+
+   @Environment(EnvType.CLIENT)
+   private static final class Отпир {
+      final int с;
+      final List<FightScreen.Ломается> ломаются;
+      long t0 = -1L;
+      final Set<String> было = new HashSet<>();
+
+      Отпир(int с, List<FightScreen.Ломается> ломаются) {
+         this.с = с;
+         this.ломаются = ломаются;
+      }
+   }
+
+   @Environment(EnvType.CLIENT)
+   private static record Связь(FightScreen.Узел a, FightScreen.Узел b, List<int[]> точки) {
+   }
+
+   @Environment(EnvType.CLIENT)
+   static final class Случай {
+      double сл;
+
+      Случай(double зерно) {
+         this.сл = зерно;
+      }
+
+      double next() {
+         this.сл = (this.сл * 1.103515245E9 + 12345.0) % 2.147483648E9;
+         return this.сл / 2.147483648E9;
+      }
+   }
+
+   @Environment(EnvType.CLIENT)
+   static final class Строка {
+      final String t;
+      final int c;
+      String хвост;
+      String хвост2;
+      double шире;
+      double хвостА;
+      double шире2;
+      double хвост2А;
+
+      Строка(String t, int c) {
+         this.t = t;
+         this.c = c;
+      }
+   }
+
+   @Environment(EnvType.CLIENT)
+   static record Узел(
+      String id,
+      int ряд,
+      int ст,
+      String значок,
+      boolean объём,
+      int sx,
+      int sy,
+      float рукX,
+      float рукY,
+      List<FightScreen.Веер> веер,
+      int поле,
+      String нужен,
+      String имя,
+      String шутка,
+      String даёт
+   ) {
+      float cx() {
+         return (float)(10 + this.ст * 70) - 35.0F;
+      }
+
+      float cy() {
+         return 72.0F + (float)(this.ряд * 46);
+      }
+   }
+
+   @Environment(EnvType.CLIENT)
+   private static final class Ход {
+      int цель;
+      double от;
+      double v;
+      long t0;
+      boolean идёт;
+
+      private Ход() {
+      }
+   }
+}

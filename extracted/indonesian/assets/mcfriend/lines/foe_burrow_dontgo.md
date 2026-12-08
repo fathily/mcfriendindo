@@ -1,0 +1,17 @@
+# Из норы: не уходи
+взгляд грусть
+1. Hei, jangan pergi! [взгляд грусть] [тебе]
+2. Kamu mau ke mana? Aku di sini! [взгляд грусть] [тебе]
+3. Hei! Terus aku?! [взгляд обида] [тебе]
+4. Kembali! [взгляд грусть] [тебе]
+5. Tunggu aku! [взгляд испуг] [тебе]
+6. Jangan tinggalin aku! [взгляд испуг] [тебе]
+7. Kamu nggak lihat aku?! [взгляд обида] [тебе]
+8. Aku kan duduk di sini! [взгляд обида] [тебе]
+9. Kamu nggak dengar?! [взгляд недовольный] [тебе]
+10. Hei! Aku di sini, tahu! [взгляд недовольный] [тебе]
+11. Nah, dia pergi... [взгляд грусть] [тебе]
+12. Sudah kuduga... [взгляд обида] [тебе]
+13. Lewat begitu aja. Makasih. [взгляд обида] [тебе]
+14. Ya sudah. Aku keluar sendiri. Nanti. [взгляд обида] [тебе]
+15. Ada orang di sini?.. [взгляд грусть] [тебе]
