@@ -6,12 +6,13 @@ name: Build MCFriend Indonesia Gen Z JAR
 #
 # Urutan:
 #   1. ekstrak mcfriend-indonesian-1.0.0.jar ke work/build/tree
-#   2. timpa dengan teks Indonesia yang sudah di-commit di extracted/indonesian
-#      (inilah yang membuat terjemahan tidak hilang walau workflow decompile
-#      dijalankan ulang)
-#   3. patch literal Rusia yang hardcoded di dalam .class
-#   4. repack jadi MCFriend-Indonesia-GenZ-1.0.0.jar
-#   5. validasi arsip, metadata, placeholder, dan sisa huruf Kiril
+#   2. timpa dengan teks dari extracted/indonesian
+#   3. timpa LAGI dengan translations/resource_overrides/indonesian sebagai
+#      overlay permanen. Folder ini tidak disentuh workflow decompile, jadi
+#      terjemahan metadata/lang tidak hilang walau extracted/ dibuat ulang
+#   4. patch literal Rusia yang hardcoded di dalam .class
+#   5. repack jadi MCFriend-Indonesia-GenZ-1.0.0.jar
+#   6. validasi arsip, metadata, placeholder, dan sisa huruf Kiril
 
 on:
   workflow_dispatch:
@@ -58,12 +59,18 @@ jobs:
       - name: Overlay committed Indonesian text resources
         run: |
           set -euo pipefail
-          if [ ! -d extracted/indonesian ]; then
-            echo "FATAL: extracted/indonesian tidak ada. Jalankan workflow decompile dulu." >&2
+          if [ -d extracted/indonesian ]; then
+            cp -a extracted/indonesian/. work/build/tree/
+            echo "[overlay] extracted/indonesian ditimpakan"
+          else
+            echo "[overlay] extracted/indonesian tidak ada, lanjut pakai override permanen"
+          fi
+          if [ ! -d translations/resource_overrides/indonesian ]; then
+            echo "FATAL: translations/resource_overrides/indonesian tidak ada." >&2
             exit 1
           fi
-          cp -a extracted/indonesian/. work/build/tree/
-          echo "[overlay] teks Indonesia yang sudah di-commit berhasil ditimpakan"
+          cp -a translations/resource_overrides/indonesian/. work/build/tree/
+          echo "[overlay] override permanen ditimpakan paling akhir"
 
       - name: Guard - 465 dialog harus tetap ada
         run: |
@@ -115,6 +122,7 @@ jobs:
           print('version :', d.get('version'))
           print('depends :', d.get('depends'))
           assert d.get('id') == 'mcfriend'
+          assert d.get('name') == 'Borya'
           assert d['depends']['minecraft'].startswith('~1.21')
           PY
           echo '--- lang JSON valid dan placeholder utuh ---'
@@ -131,6 +139,7 @@ jobs:
                       if isinstance(v, str) and '%' in v and not ph.search(v):
                           print('  CEK placeholder:', k, repr(v)); bad += 1
           print('temuan placeholder mencurigakan:', bad)
+          assert bad == 0
           PY
           echo '--- sisa huruf Kiril di resource teks ---'
           python3 - <<'PY'
