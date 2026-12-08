@@ -81,21 +81,21 @@ jobs:
           print('batch-3 literals: OK')
           PY
 
-      - name: Extract Indonesian source JAR
+      - name: Extract original working source JAR
         run: |
           set -euo pipefail
           rm -rf work/build dist
           mkdir -p work/build/tree dist
           cd work/build/tree
-          unzip -qo "$GITHUB_WORKSPACE/mcfriend-indonesian-1.0.0.jar"
+          unzip -qo "$GITHUB_WORKSPACE/mcfriend-1.0.0.jar"
           FILES=$(find . -type f | wc -l)
           CLASSES=$(find . -name '*.class' | wc -l)
           DIALOGS=$(find assets/mcfriend/lines -name '*.md' 2>/dev/null | wc -l || true)
-          echo "[extract] files=${FILES} classes=${CLASSES} dialogs=${DIALOGS}"
+          echo "[extract] base=original files=${FILES} classes=${CLASSES} dialogs=${DIALOGS}"
           test "$CLASSES" -eq 747
           test "$DIALOGS" -ge 465
 
-      - name: Overlay committed Indonesian resources
+      - name: Overlay committed Indonesian resources onto original classes
         run: |
           set -euo pipefail
           if [ -d extracted/indonesian ]; then
