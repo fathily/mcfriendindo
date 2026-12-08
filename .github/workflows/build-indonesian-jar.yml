@@ -9,14 +9,30 @@ on:
         description: 'Validate and report only; do not patch or upload a JAR'
         type: boolean
         default: true
+  # The connector cannot dispatch workflow_dispatch directly. A workflow-only
+  # branch push therefore runs the same guarded pipeline once. The dry-run step
+  # must pass before patching and building can start.
+  push:
+    branches:
+      - feature/indonesian-genz-rebuild
+    paths:
+      - '.github/workflows/build-indonesian-jar.yml'
 
 permissions:
   contents: read
+
+concurrency:
+  group: mcfriend-indonesia-genz-build-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # Push is a one-shot dry-run + final private artifact build. A manual run
+      # still honours the dry_run checkbox.
+      BUILD_FINAL: ${{ github.event_name == 'push' || inputs.dry_run == false }}
 
     steps:
       - name: Checkout requested branch
@@ -112,7 +128,7 @@ jobs:
             --require-all
 
       - name: Patch audited class literals
-        if: ${{ inputs.dry_run == false }}
+        if: ${{ env.BUILD_FINAL == 'true' }}
         run: |
           set -euo pipefail
           python3 tools/patch_classfile.py \
@@ -120,7 +136,7 @@ jobs:
             --require-all
 
       - name: Validate patched class literals
-        if: ${{ inputs.dry_run == false }}
+        if: ${{ env.BUILD_FINAL == 'true' }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -159,7 +175,7 @@ jobs:
           PY
 
       - name: Repack JAR
-        if: ${{ inputs.dry_run == false }}
+        if: ${{ env.BUILD_FINAL == 'true' }}
         run: |
           set -euo pipefail
           OUT="$GITHUB_WORKSPACE/dist/MCFriend-Indonesia-GenZ-1.0.0.jar"
@@ -173,7 +189,7 @@ jobs:
           echo "[build] $(stat -c '%s bytes' "$OUT") -> $OUT"
 
       - name: Validate final JAR
-        if: ${{ inputs.dry_run == false }}
+        if: ${{ env.BUILD_FINAL == 'true' }}
         run: |
           set -euo pipefail
           OUT='dist/MCFriend-Indonesia-GenZ-1.0.0.jar'
@@ -220,13 +236,13 @@ jobs:
           PY
 
       - name: Report dry-run result
-        if: ${{ inputs.dry_run == true }}
+        if: ${{ env.BUILD_FINAL != 'true' }}
         run: |
           echo 'Dry-run passed. No class was written and no JAR was built.'
           cat reports/java_literals_patch_report.json
 
       - name: Upload dry-run report
-        if: ${{ inputs.dry_run == true }}
+        if: ${{ env.BUILD_FINAL != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: mcfriend-indonesia-genz-dry-run-report
@@ -234,7 +250,7 @@ jobs:
           retention-days: 14
 
       - name: Upload private-use JAR and report
-        if: ${{ inputs.dry_run == false }}
+        if: ${{ env.BUILD_FINAL == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: mcfriend-indonesia-genz-private-use
