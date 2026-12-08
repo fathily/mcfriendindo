@@ -1,1 +1,1 @@
-Сборка для ребят: /боря очнись работает без читов (debug/BoryaCommand).
+Build buat pemain: perintah bangunkan Borya bisa dipakai tanpa cheat (debug/BoryaCommand).
