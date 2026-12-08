@@ -1,0 +1,162 @@
+name: Build MCFriend Indonesia Gen Z JAR
+
+# Alur ini TIDAK menghapus folder extracted/ atau decompiled/, dan tidak
+# melakukan commit apa pun. Hasilnya hanya artifact, supaya pekerjaan AI lain
+# di branch yang sama tidak pernah tertimpa.
+#
+# Urutan:
+#   1. ekstrak mcfriend-indonesian-1.0.0.jar ke work/build/tree
+#   2. timpa dengan teks Indonesia yang sudah di-commit di extracted/indonesian
+#      (inilah yang membuat terjemahan tidak hilang walau workflow decompile
+#      dijalankan ulang)
+#   3. patch literal Rusia yang hardcoded di dalam .class
+#   4. repack jadi MCFriend-Indonesia-GenZ-1.0.0.jar
+#   5. validasi arsip, metadata, placeholder, dan sisa huruf Kiril
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Hanya laporan, tanpa menulis ulang .class'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip zip
+          python3 -m pip install --quiet jawa
+
+      - name: Extract Indonesian JAR
+        run: |
+          set -euo pipefail
+          rm -rf work/build
+          mkdir -p work/build/tree
+          cd work/build/tree
+          unzip -qo "$GITHUB_WORKSPACE/mcfriend-indonesian-1.0.0.jar"
+          echo "[extract] file: $(find . -type f | wc -l)"
+          echo "[extract] class: $(find . -name '*.class' | wc -l)"
+          echo "[extract] dialog .md: $(find . -name '*.md' | wc -l)"
+
+      - name: Overlay committed Indonesian text resources
+        run: |
+          set -euo pipefail
+          if [ ! -d extracted/indonesian ]; then
+            echo "FATAL: extracted/indonesian tidak ada. Jalankan workflow decompile dulu." >&2
+            exit 1
+          fi
+          cp -a extracted/indonesian/. work/build/tree/
+          echo "[overlay] teks Indonesia yang sudah di-commit berhasil ditimpakan"
+
+      - name: Guard - 465 dialog harus tetap ada
+        run: |
+          set -euo pipefail
+          COUNT=$(find work/build/tree/assets/mcfriend/lines -name '*.md' 2>/dev/null | wc -l || echo 0)
+          echo "[guard] dialog .md ditemukan: ${COUNT}"
+          if [ "${COUNT}" -lt 465 ]; then
+            echo "FATAL: dialog kurang dari 465, build dihentikan." >&2
+            exit 1
+          fi
+
+      - name: Patch hardcoded Java literals
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 tools/patch_java_literals.py --tree work/build/tree --dry-run
+          else
+            python3 tools/patch_java_literals.py --tree work/build/tree
+          fi
+
+      - name: Repack JAR
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          OUT="$GITHUB_WORKSPACE/dist/MCFriend-Indonesia-GenZ-1.0.0.jar"
+          rm -f "$OUT"
+          cd work/build/tree
+          if [ -f META-INF/MANIFEST.MF ]; then
+            zip -q -X "$OUT" META-INF/MANIFEST.MF
+            zip -q -X -r "$OUT" . -x 'META-INF/MANIFEST.MF'
+          else
+            zip -q -X -r "$OUT" .
+          fi
+          echo "[build] $(ls -lh "$OUT" | awk '{print $5}') -> $OUT"
+
+      - name: Validate archive and metadata
+        run: |
+          set -euo pipefail
+          OUT="dist/MCFriend-Indonesia-GenZ-1.0.0.jar"
+          echo '--- integritas zip ---'
+          unzip -tq "$OUT"
+          echo '--- fabric.mod.json ---'
+          unzip -p "$OUT" fabric.mod.json > /tmp/fmj.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/fmj.json'))
+          print('id      :', d.get('id'))
+          print('name    :', d.get('name'))
+          print('version :', d.get('version'))
+          print('depends :', d.get('depends'))
+          assert d.get('id') == 'mcfriend'
+          assert d['depends']['minecraft'].startswith('~1.21')
+          PY
+          echo '--- lang JSON valid dan placeholder utuh ---'
+          python3 - <<'PY'
+          import json, re, zipfile
+          z = zipfile.ZipFile('dist/MCFriend-Indonesia-GenZ-1.0.0.jar')
+          ph = re.compile(r'%(?:\d+\$)?[sdf]')
+          bad = 0
+          for n in z.namelist():
+              if n.startswith('assets/mcfriend/lang/') and n.endswith('.json'):
+                  d = json.loads(z.read(n).decode('utf-8'))
+                  print(n, len(d), 'kunci')
+                  for k, v in d.items():
+                      if isinstance(v, str) and '%' in v and not ph.search(v):
+                          print('  CEK placeholder:', k, repr(v)); bad += 1
+          print('temuan placeholder mencurigakan:', bad)
+          PY
+          echo '--- sisa huruf Kiril di resource teks ---'
+          python3 - <<'PY'
+          import re, zipfile
+          z = zipfile.ZipFile('dist/MCFriend-Indonesia-GenZ-1.0.0.jar')
+          cyr = re.compile('[\u0400-\u04FF]')
+          exts = ('.json', '.json5', '.properties', '.toml', '.txt', '.md', '.xml', '.yml', '.yaml')
+          total = 0
+          for n in z.namelist():
+              if n.endswith(exts):
+                  try:
+                      t = z.read(n).decode('utf-8')
+                  except UnicodeDecodeError:
+                      continue
+                  c = len(cyr.findall(t))
+                  if c:
+                      total += c
+                      print(f'{c:6d}  {n}')
+          print('total karakter Kiril di resource teks:', total)
+          PY
+
+      - name: Upload JAR and reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcfriend-indonesia-genz
+          path: |
+            dist/MCFriend-Indonesia-GenZ-1.0.0.jar
+            reports/patched_java_literals.json
+          retention-days: 14
