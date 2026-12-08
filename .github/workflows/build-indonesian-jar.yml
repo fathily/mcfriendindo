@@ -1,26 +1,14 @@
 name: Build MCFriend Indonesia Gen Z JAR
 
-# Alur ini TIDAK menghapus folder extracted/ atau decompiled/, dan tidak
-# melakukan commit apa pun. Hasilnya hanya artifact, supaya pekerjaan AI lain
-# di branch yang sama tidak pernah tertimpa.
-#
-# Urutan:
-#   1. ekstrak mcfriend-indonesian-1.0.0.jar ke work/build/tree
-#   2. timpa dengan teks dari extracted/indonesian
-#   3. timpa LAGI dengan translations/resource_overrides/indonesian sebagai
-#      overlay permanen. Folder ini tidak disentuh workflow decompile, jadi
-#      terjemahan metadata/lang tidak hilang walau extracted/ dibuat ulang
-#   4. patch literal Rusia yang hardcoded di dalam .class
-#   5. repack jadi MCFriend-Indonesia-GenZ-1.0.0.jar
-#   6. validasi arsip, metadata, placeholder, dan sisa huruf Kiril
-
+# Build is intentionally artifact-only: it never commits generated files and
+# never modifies extracted/, decompiled/, or the 465 committed dialogue files.
 on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Hanya laporan, tanpa menulis ulang .class'
+        description: 'Validate and report only; do not patch or upload a JAR'
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -31,7 +19,7 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: Checkout
+      - name: Checkout requested branch
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -39,64 +27,142 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install tools
+      - name: Install archive tools
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq unzip zip
-          python3 -m pip install --quiet jawa
 
-      - name: Extract Indonesian JAR
+      - name: Validate translation configuration
         run: |
           set -euo pipefail
-          rm -rf work/build
-          mkdir -p work/build/tree
+          python3 -m py_compile tools/patch_classfile.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          literals = json.loads(Path('translations/java_literals.json').read_text(encoding='utf-8'))
+          scope = json.loads(Path('translations/java_literals_scope.json').read_text(encoding='utf-8'))
+          entries = literals.get('entries', [])
+          prefixes = scope.get('class_prefixes', [])
+          assert entries, 'java_literals.json entries kosong'
+          assert prefixes, 'java_literals_scope.json class_prefixes kosong'
+          expected = {
+              'в руке': 'di tangan',
+              'броня': 'armor',
+              'Откроется позже': 'Nanti kebuka',
+          }
+          actual = {e.get('source'): e.get('target') for e in entries}
+          for source, target in expected.items():
+              assert actual.get(source) == target, f'batch-3 literal salah/hilang: {source!r}'
+          assert 'net/donila/friend/client/BoryaBagScreen' in prefixes
+          assert 'net/donila/friend/client/skills/SkillsScreen' in prefixes
+          print('configured entries:', len(entries))
+          print('scope prefixes:', len(prefixes))
+          print('batch-3 literals: OK')
+          PY
+
+      - name: Extract Indonesian source JAR
+        run: |
+          set -euo pipefail
+          rm -rf work/build dist
+          mkdir -p work/build/tree dist
           cd work/build/tree
           unzip -qo "$GITHUB_WORKSPACE/mcfriend-indonesian-1.0.0.jar"
-          echo "[extract] file: $(find . -type f | wc -l)"
-          echo "[extract] class: $(find . -name '*.class' | wc -l)"
-          echo "[extract] dialog .md: $(find . -name '*.md' | wc -l)"
+          FILES=$(find . -type f | wc -l)
+          CLASSES=$(find . -name '*.class' | wc -l)
+          DIALOGS=$(find assets/mcfriend/lines -name '*.md' 2>/dev/null | wc -l || true)
+          echo "[extract] files=${FILES} classes=${CLASSES} dialogs=${DIALOGS}"
+          test "$CLASSES" -eq 747
+          test "$DIALOGS" -ge 465
 
-      - name: Overlay committed Indonesian text resources
+      - name: Overlay committed Indonesian resources
         run: |
           set -euo pipefail
           if [ -d extracted/indonesian ]; then
             cp -a extracted/indonesian/. work/build/tree/
-            echo "[overlay] extracted/indonesian ditimpakan"
-          else
-            echo "[overlay] extracted/indonesian tidak ada, lanjut pakai override permanen"
+            echo '[overlay] extracted/indonesian applied'
           fi
-          if [ ! -d translations/resource_overrides/indonesian ]; then
-            echo "FATAL: translations/resource_overrides/indonesian tidak ada." >&2
-            exit 1
-          fi
+          test -d translations/resource_overrides/indonesian
           cp -a translations/resource_overrides/indonesian/. work/build/tree/
-          echo "[overlay] override permanen ditimpakan paling akhir"
+          echo '[overlay] permanent override applied last'
 
-      - name: Guard - 465 dialog harus tetap ada
+      - name: Guard dialogue and localization resources
         run: |
           set -euo pipefail
-          COUNT=$(find work/build/tree/assets/mcfriend/lines -name '*.md' 2>/dev/null | wc -l || echo 0)
-          echo "[guard] dialog .md ditemukan: ${COUNT}"
-          if [ "${COUNT}" -lt 465 ]; then
-            echo "FATAL: dialog kurang dari 465, build dihentikan." >&2
-            exit 1
-          fi
+          COUNT=$(find work/build/tree/assets/mcfriend/lines -name '*.md' | wc -l)
+          echo "[guard] dialogue files=${COUNT}"
+          test "$COUNT" -ge 465
+          test -f work/build/tree/assets/mcfriend/lang/id_id.json
+          test -f work/build/tree/fabric.mod.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ('id_id.json', 'en_us.json', 'ru_ru.json'):
+              path = Path('work/build/tree/assets/mcfriend/lang') / name
+              data = json.loads(path.read_text(encoding='utf-8'))
+              assert isinstance(data, dict) and data, f'{name} kosong/tidak valid'
+              print(name, len(data), 'keys')
+          PY
 
-      - name: Patch hardcoded Java literals
+      - name: Dry-run audited class literal patch
         run: |
           set -euo pipefail
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python3 tools/patch_java_literals.py --tree work/build/tree --dry-run
-          else
-            python3 tools/patch_java_literals.py --tree work/build/tree
-          fi
+          python3 tools/patch_classfile.py \
+            --tree work/build/tree \
+            --dry-run \
+            --require-all
+
+      - name: Patch audited class literals
+        if: ${{ inputs.dry_run == false }}
+        run: |
+          set -euo pipefail
+          python3 tools/patch_classfile.py \
+            --tree work/build/tree \
+            --require-all
+
+      - name: Validate patched class literals
+        if: ${{ inputs.dry_run == false }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import importlib.util
+          import json
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('patch_classfile', 'tools/patch_classfile.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          tree = Path('work/build/tree')
+          checks = {
+              'net/donila/friend/client/BoryaBagScreen.class': {
+                  'di tangan', 'armor'
+              },
+              'net/donila/friend/client/skills/SkillsScreen.class': {
+                  'Nanti kebuka'
+              },
+          }
+          for relative, expected in checks.items():
+              path = tree / relative
+              _, entries = module.parse_constant_pool(path.read_bytes())
+              values = {
+                  str(entries[i]['value'])
+                  for i in module.string_utf8_indexes(entries)
+                  if entries[i] is not None
+              }
+              missing = expected - values
+              assert not missing, f'{relative}: target literal hilang: {missing}'
+              print(relative, 'OK:', ', '.join(sorted(expected)))
+          report = json.loads(Path('reports/java_literals_patch_report.json').read_text(encoding='utf-8'))
+          assert not report['missing_entries']
+          assert not report['errors']
+          assert report['replacement_occurrences'] > 0
+          print('patched occurrences:', report['replacement_occurrences'])
+          print('matched unique sources:', report['matched_unique_sources'])
+          PY
 
       - name: Repack JAR
+        if: ${{ inputs.dry_run == false }}
         run: |
           set -euo pipefail
-          mkdir -p dist
           OUT="$GITHUB_WORKSPACE/dist/MCFriend-Indonesia-GenZ-1.0.0.jar"
-          rm -f "$OUT"
           cd work/build/tree
           if [ -f META-INF/MANIFEST.MF ]; then
             zip -q -X "$OUT" META-INF/MANIFEST.MF
@@ -104,68 +170,75 @@ jobs:
           else
             zip -q -X -r "$OUT" .
           fi
-          echo "[build] $(ls -lh "$OUT" | awk '{print $5}') -> $OUT"
+          echo "[build] $(stat -c '%s bytes' "$OUT") -> $OUT"
 
-      - name: Validate archive and metadata
+      - name: Validate final JAR
+        if: ${{ inputs.dry_run == false }}
         run: |
           set -euo pipefail
-          OUT="dist/MCFriend-Indonesia-GenZ-1.0.0.jar"
-          echo '--- integritas zip ---'
+          OUT='dist/MCFriend-Indonesia-GenZ-1.0.0.jar'
           unzip -tq "$OUT"
-          echo '--- fabric.mod.json ---'
-          unzip -p "$OUT" fabric.mod.json > /tmp/fmj.json
           python3 - <<'PY'
           import json
-          d = json.load(open('/tmp/fmj.json'))
-          print('id      :', d.get('id'))
-          print('name    :', d.get('name'))
-          print('version :', d.get('version'))
-          print('depends :', d.get('depends'))
-          assert d.get('id') == 'mcfriend'
-          assert d.get('name') == 'Borya'
-          assert d['depends']['minecraft'].startswith('~1.21')
-          PY
-          echo '--- lang JSON valid dan placeholder utuh ---'
-          python3 - <<'PY'
-          import json, re, zipfile
-          z = zipfile.ZipFile('dist/MCFriend-Indonesia-GenZ-1.0.0.jar')
-          ph = re.compile(r'%(?:\d+\$)?[sdf]')
-          bad = 0
-          for n in z.namelist():
-              if n.startswith('assets/mcfriend/lang/') and n.endswith('.json'):
-                  d = json.loads(z.read(n).decode('utf-8'))
-                  print(n, len(d), 'kunci')
-                  for k, v in d.items():
-                      if isinstance(v, str) and '%' in v and not ph.search(v):
-                          print('  CEK placeholder:', k, repr(v)); bad += 1
-          print('temuan placeholder mencurigakan:', bad)
-          assert bad == 0
-          PY
-          echo '--- sisa huruf Kiril di resource teks ---'
-          python3 - <<'PY'
-          import re, zipfile
-          z = zipfile.ZipFile('dist/MCFriend-Indonesia-GenZ-1.0.0.jar')
-          cyr = re.compile('[\u0400-\u04FF]')
-          exts = ('.json', '.json5', '.properties', '.toml', '.txt', '.md', '.xml', '.yml', '.yaml')
-          total = 0
-          for n in z.namelist():
-              if n.endswith(exts):
-                  try:
-                      t = z.read(n).decode('utf-8')
-                  except UnicodeDecodeError:
-                      continue
-                  c = len(cyr.findall(t))
-                  if c:
-                      total += c
-                      print(f'{c:6d}  {n}')
-          print('total karakter Kiril di resource teks:', total)
+          import re
+          import zipfile
+          from pathlib import Path
+          out = Path('dist/MCFriend-Indonesia-GenZ-1.0.0.jar')
+          with zipfile.ZipFile(out) as z:
+              names = set(z.namelist())
+              assert 'fabric.mod.json' in names
+              assert 'assets/mcfriend/lang/id_id.json' in names
+              dialogs = [n for n in names if n.startswith('assets/mcfriend/lines/') and n.endswith('.md')]
+              classes = [n for n in names if n.endswith('.class')]
+              assert len(dialogs) >= 465, len(dialogs)
+              assert len(classes) == 747, len(classes)
+              metadata = json.loads(z.read('fabric.mod.json').decode('utf-8'))
+              assert metadata.get('id') == 'mcfriend'
+              assert metadata.get('name') == 'Borya'
+              assert metadata.get('version') == '1.0.0'
+              assert metadata['depends']['minecraft'] == '~1.21.1'
+              assert metadata['depends']['java'] == '>=21'
+              lang_names = [
+                  'assets/mcfriend/lang/id_id.json',
+                  'assets/mcfriend/lang/en_us.json',
+                  'assets/mcfriend/lang/ru_ru.json',
+              ]
+              langs = {n: json.loads(z.read(n).decode('utf-8')) for n in lang_names}
+              base_keys = set(langs[lang_names[0]])
+              assert base_keys
+              for name, data in langs.items():
+                  assert set(data) == base_keys, f'key locale beda: {name}'
+              placeholder = re.compile(r'%(?:\d+\$)?[sdf]')
+              for key in base_keys:
+                  signatures = [placeholder.findall(langs[name][key]) for name in lang_names]
+                  assert signatures[1:] == signatures[:-1], f'placeholder beda pada {key}: {signatures}'
+              print('JAR entries:', len(names))
+              print('classes:', len(classes))
+              print('dialogues:', len(dialogs))
+              print('lang keys:', len(base_keys))
+              print('metadata:', metadata['id'], metadata['version'], metadata['depends'])
           PY
 
-      - name: Upload JAR and reports
+      - name: Report dry-run result
+        if: ${{ inputs.dry_run == true }}
+        run: |
+          echo 'Dry-run passed. No class was written and no JAR was built.'
+          cat reports/java_literals_patch_report.json
+
+      - name: Upload dry-run report
+        if: ${{ inputs.dry_run == true }}
         uses: actions/upload-artifact@v4
         with:
-          name: mcfriend-indonesia-genz
+          name: mcfriend-indonesia-genz-dry-run-report
+          path: reports/java_literals_patch_report.json
+          retention-days: 14
+
+      - name: Upload private-use JAR and report
+        if: ${{ inputs.dry_run == false }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcfriend-indonesia-genz-private-use
           path: |
             dist/MCFriend-Indonesia-GenZ-1.0.0.jar
-            reports/patched_java_literals.json
+            reports/java_literals_patch_report.json
           retention-days: 14
