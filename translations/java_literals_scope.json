@@ -4,6 +4,7 @@
   "class_prefixes": [
     "net/donila/friend/client/BoryaBagScreen",
     "net/donila/friend/client/skills/Branches",
+    "net/donila/friend/client/skills/BranchScreen",
     "net/donila/friend/client/skills/SkillBranches",
     "net/donila/friend/client/skills/SkillsScreen",
     "net/donila/friend/client/wheel/WheelScreen",
