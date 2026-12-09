@@ -1,6 +1,8 @@
 {
-  "_about": "Cyrillic string literals in audited-scope classes that are proven to be internal logic keys (never rendered to the player). The anti-Russian gate ignores exactly these strings.",
-  "_why": "Argumen pertama Map.entry di ДелоСтрокой.ДЕЛА adalah Task.name() key dan dibaca lewat ДЕЛА.get(дело.name()). Wheel juga memakai beberapa key yang sama untuk switched()/equals(). Mengubahnya memutus lookup dan logika. Argumen kedua adalah display value dan tetap diterjemahkan.",
+  "_about": "Cyrillic string literals in audited-scope classes that are proven to be internal logic keys or server log lines (never rendered to the player). The anti-Russian gate ignores exactly these strings.",
+  "_why_task_ids": "Argumen pertama Map.entry di ДелоСтрокой.ДЕЛА adalah Task.name() key dan dibaca lewat ДЕЛА.get(дело.name()). Wheel juga memakai beberapa key yang sama untuk switched()/equals(). Mengubahnya memutus lookup dan logika.",
+  "_why_logger": "String yang dipanggil sebagai McFriend.LOGGER.info(...) di Wheel mencetak ke konsol server Minecraft, bukan ke GUI pemain. Classifier audit sekarang melaporkan log_messages=0 karena deteksi bytecode SLF4J belum mengenali field LOGGER lewat getstatic; dicatat di sini dengan konteks bukti.",
+  "_why_branches_i": "Recipe 'и\u0001' di Branches adalah penghubung dua nama material ('kayu и batu' -> 'kayu dan batu'). Target sudah diatur lewat recipe lain, sumbernya dibiarkan agar struktur concat tetap utuh.",
   "_verified_from": [
     "decompiled/indonesian/net/donila/friend/okno/ДелоСтрокой.java",
     "decompiled/indonesian/net/donila/friend/wheel/Wheel.java"
@@ -55,6 +57,32 @@
     "делает шлем",
     "делает щит",
     "берёт блоки из сундука",
-    "кладёт лишние блоки в сундук"
+    "кладёт лишние блоки в сундук",
+    "просит вернуть",
+    "подбирает своё у печки",
+    "забирает свою печку",
+    "делает нагрудник",
+    "и\u0001",
+    "Боря: колесо — «Добудь дерева», а он злится: не пойду",
+    "Боря: колесо — «Добудь дерева», а сил нет: пока не отдохнёт, кнопка серая",
+    "Боря: колесо — «Добудь дерева», а на улице дождь: до конца дождя кнопка серая",
+    "Боря: колесо — «Добудь дерева»{}",
+    "Боря: колесо — «Иди за мной» посреди «Найди еды»: отдам, что добыл, и пойду",
+    "Боря: колесо — «Сходи в шахту» в дождь: подожду и пойду сам, когда кончится",
+    "Боря: колесо — «Иди домой»",
+    "Боря: своя шахта осталась далеко ({} бл, вход {}): выкопаю новую",
+    "Боря: колесо — «Сходи в шахту»: норма {} блоков руды, своя шахта {}",
+    "Боря: колесо — «{}»",
+    "Боря: колесо — «Добудь дерева», а рядом злой: сейчас опасно",
+    "Боря: колесо — «Найди еды», а на улице дождь: не пойду, до конца дождя кнопка серая",
+    "Боря: колесо — «Найди еды», а сил нет: пока не отдохнёт, кнопка серая",
+    "Боря: колесо — «Найди еды»",
+    "Боря: колесо — «{}» уже нельзя",
+    "Боря: колесо — «Иди за мной», а ты в шахте и навыка шахты нет: не полезу",
+    "Боря: колесо — «Иди за мной», а он злится: не пойду",
+    "Боря: колесо — «Иди за мной», а сил нет: не пойду, пока не отдохну",
+    "Боря: колесо — «Иди за мной» посреди похода в шахту: поднимусь, отдам, что накопал, и пойду ({} из {})",
+    "Боря: колесо — «Иди за мной» посреди дров: отдам, что успел, и пойду ({}/{})",
+    "Боря: колесо — «Найди еды», а он злится: не пойду"
   ]
 }

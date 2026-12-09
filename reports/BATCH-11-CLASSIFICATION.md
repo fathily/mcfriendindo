@@ -2,7 +2,7 @@
 
 ## Ringkasan
 
-Audit source membuktikan bahwa literal Rusia pada `ДелоСтрокой` dan `Wheel` tidak boleh diperlakukan sama. Internal key untuk `Task.name()`, lookup `Map`, `switched()`, dan pemeriksaan logika dipertahankan persis. Hanya display value yang tampil di GUI Borya yang dipatch.
+Audit source membuktikan bahwa literal Rusia pada `ДелоСтрокой` dan `Wheel` tidak boleh diperlakukan sama. Internal key untuk `Task.name()`, lookup `Map`, `switched()`, dan pemeriksaan logika dipertahankan persis. Pesan `McFriend.LOGGER.info(...)` di `Wheel` juga di-allowlist karena dicetak ke konsol server, bukan ke GUI pemain. Hanya display value yang tampil di GUI Borya yang dipatch.
 
 ## Source yang diperiksa
 
@@ -11,38 +11,30 @@ Audit source membuktikan bahwa literal Rusia pada `ДелоСтрокой` dan `
 
 ## Klasifikasi ДелоСтрокой
 
-`ДелоСтрокой.ДЕЛА` memakai pola:
+`ДЕЛА` memakai pola `Map.entry("internal task key", вещь("Display", item))`. Argumen pertama dibaca `ДЕЛА.get(дело.name())`. Mengubahnya memutus lookup. Argumen kedua dikirim sebagai status Borya dan diterjemahkan ke Indonesia Gen-Z.
 
-```java
-Map.entry("internal task key", вещь("Display value", item))
-```
+- Internal task key (54 entri) masuk `russian_audit_allowlist.json`.
+- Display value baru (21 entri) ditambahkan ke `java_literals_extra.json`.
+- Display value lama yang sudah ada di `java_literals.json` tidak diduplikasi.
 
-Argumen pertama dibaca lewat `ДЕЛА.get(дело.name())`. Mengubahnya akan memutus lookup. Argumen kedua dikirim sebagai teks status dan harus diterjemahkan.
+## Klasifikasi Wheel
 
-Batch ini mempertahankan 50 internal key exact-match dalam `russian_audit_allowlist.json` dan menambahkan 17 display value yang sebelumnya belum ada ke `java_literals_extra.json`. Display value yang sudah ada di `java_literals.json` tidak diduplikasi.
+- ID short (`иди`, `не_ходи`, `домой`, `дрова_*`, dll.) sudah otomatis `key_like` oleh classifier.
+- ID dengan spasi (`ходить за мной`) di-allowlist exact match.
+- Alasan tombol mati dan label roda yang player-facing diterjemahkan.
+- Pesan `McFriend.LOGGER.info("Боря: колесо — ...")` di-allowlist dengan konteks di JSON. Classifier `audit_russian.py` saat ini masih melaporkan `log_messages=0`, jadi tanpa allowlist pesan ini salah divonis player text.
 
-## Audit Wheel
-
-Source `Wheel.java` diperiksa berdasarkan pemakaian:
-
-- String pada argumen kedua `new WheelShow.Ответ(...)`, alasan tombol mati, nama folder roda, dan `ПРОСЬБЫ_РАНО` adalah player-facing.
-- ID seperti `иди`, `не_ходи`, `домой`, `дрова_*`, `верстак_*`, `еда_нет`, dan `это_тебе` adalah routing/protocol key dan tidak diterjemahkan.
-- `ходить за мной` dipakai oleh `боря.switched(...)` dan harus tetap sama dengan task key.
-- Kalimat `McFriend.LOGGER.info("Боря: колесо — ...")` adalah log server. Classifier audit harus menandainya sebagai `log_message`, bukan player text.
-
-## File yang diubah
+## File yang disentuh
 
 - `translations/java_literals_extra.json`
 - `translations/russian_audit_allowlist.json`
 - `reports/BATCH-11-CLASSIFICATION.md`
 
-## Validasi
+Tidak ada perubahan pada dialog `.md`, identifier, method, field, scope, atau workflow.
 
-Commit ini memicu workflow `Full JAR Russian Text Audit`. Status final, jumlah temuan tersisa, dan artifact dicatat setelah run selesai. Tidak ada dialog `.md`, identifier, method, field, atau workflow yang diubah.
+## Yang belum ditangani
 
-## Batasan
-
-- Audit gate memindai 747 class dan semua resource, tetapi build hanya gagal pada player text dalam class yang sudah masuk scope audit.
-- Temuan manual di class luar scope tetap harus diperiksa bertahap.
+- SkillsScreen format routing strings (`\u0001|тёмный`, `пр_\u0001`, dll.) menunggu audit source `SkillsScreen.java`.
+- ID pendek `не надо`, `где хочешь`, `за мной`, `дерево:\u0001` menunggu konfirmasi apakah routing WheelPick atau label UI.
 - Tes langsung Minecraft Fabric 1.21.1 belum dilakukan.
-- Artifact hanya untuk penggunaan pribadi dan tidak dipublikasikan sebagai Release.
+- Artifact tetap untuk penggunaan pribadi, bukan Release.
