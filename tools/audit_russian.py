@@ -79,10 +79,6 @@ def load_patcher():
     return module
 
 
-# --------------------------------------------------------------------------
-# Minimal, self-contained class-file reader for use analysis.
-# --------------------------------------------------------------------------
-
 class ClassInfo:
     def __init__(self, data: bytes):
         self.data = data
@@ -92,7 +88,6 @@ class ClassInfo:
         self.bootstrap: list[tuple[int, list[int]]] = []
         self._parse()
 
-    def _u1(self, o): return self.data[o]
     def _u2(self, o): return struct.unpack_from(">H", self.data, o)[0]
     def _u4(self, o): return struct.unpack_from(">I", self.data, o)[0]
 
@@ -133,9 +128,9 @@ class ClassInfo:
             else:
                 raise ValueError(f"unknown cp tag {tag}")
             i += 1
-        o += 6  # access, this, super
-        o += 2 + 2 * self._u2(o)  # interfaces
-        for _ in range(self._u2(o)):  # fields
+        o += 6
+        o += 2 + 2 * self._u2(o)
+        for _ in range(self._u2(o)):
             o += 2
             o += 6
             n_attr = self._u2(o - 2)
@@ -187,28 +182,27 @@ class ClassInfo:
 
 
 def instructions(code: bytes):
-    """Yield (pc, opcode, operand_index_or_None) for every instruction."""
     pc = 0
     n = len(code)
     while pc < n:
         op = code[pc]
         idx = None
-        if op in (0x12,):
+        if op == 0x12:
             idx = code[pc + 1]; size = 2
         elif op in (0x13, 0x14, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6, 0xB7, 0xB8,
                     0xBB, 0xBD, 0xC0, 0xC1):
             idx = struct.unpack_from(">H", code, pc + 1)[0]; size = 3
         elif op in (0xB9, 0xBA):
             idx = struct.unpack_from(">H", code, pc + 1)[0]; size = 5
-        elif op == 0xAA:  # tableswitch
+        elif op == 0xAA:
             p = (pc + 4) & ~3
             low, high = struct.unpack_from(">ii", code, p + 4)
             size = (p + 12 + 4 * (high - low + 1)) - pc
-        elif op == 0xAB:  # lookupswitch
+        elif op == 0xAB:
             p = (pc + 4) & ~3
             npairs = struct.unpack_from(">i", code, p + 4)[0]
             size = (p + 8 + 8 * npairs) - pc
-        elif op == 0xC4:  # wide
+        elif op == 0xC4:
             size = 6 if code[pc + 1] == 0x84 else 4
         elif op == 0xC5:
             size = 4
@@ -226,7 +220,6 @@ def instructions(code: bytes):
 
 
 def logger_only_strings(info: ClassInfo) -> set[int]:
-    """CONSTANT_String indexes whose every use is a Logger call argument."""
     uses: dict[int, list[bool]] = {}
 
     def add(sidx, is_log):
@@ -236,7 +229,7 @@ def logger_only_strings(info: ClassInfo) -> set[int]:
         add(sidx, False)
     for code in info.code_blocks:
         insns = list(instructions(code))
-        for k, (pc, op, idx) in enumerate(insns):
+        for k, (_, op, idx) in enumerate(insns):
             if op in (0x12, 0x13) and idx is not None:
                 e = info.cp[idx]
                 if not e or e[0] != "String":
@@ -265,8 +258,6 @@ def logger_only_strings(info: ClassInfo) -> set[int]:
     return {s for s, flags in uses.items() if flags and all(flags)}
 
 
-# --------------------------------------------------------------------------
-
 def normalize_prefix(value: str) -> str:
     stem = str(value).strip().strip("/")
     if stem.endswith(".class"):
@@ -294,7 +285,6 @@ def classify(value: str) -> str:
 
 
 def class_literals(module, data: bytes) -> list[tuple[str, bool]]:
-    """(value, logger_only) for Cyrillic-bearing real string literals."""
     _, entries = module.parse_constant_pool(data)
     try:
         info = ClassInfo(data)
@@ -304,9 +294,8 @@ def class_literals(module, data: bytes) -> list[tuple[str, bool]]:
             e[1] for i, e in enumerate(info.cp)
             if e and e[0] == "String" and i not in log_strings
         }
-        # A Utf8 shared by a log String and a non-log String is not log-only.
         log_utf8 -= non_log_utf8
-    except Exception:  # noqa: BLE001 - analysis failure => conservative
+    except Exception:
         log_utf8 = set()
     literals: list[tuple[str, bool]] = []
     for i in module.string_utf8_indexes(entries):
@@ -330,7 +319,7 @@ def audit_classes(tree: Path, module, prefixes: list[str]):
         scoped = in_scope(stem, prefixes)
         try:
             literals = class_literals(module, path.read_bytes())
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             findings.append({"origin": "class", "file": relative, "scoped": scoped,
                              "category": "parse_error", "text": str(exc)})
             continue
@@ -472,13 +461,13 @@ def main() -> int:
 
 def write_markdown(summary: dict, prefixes: list[str]) -> None:
     findings = summary["findings"]
-    L = ["# MCFriend - Full JAR Russian Text Audit", ""]
-    L.append("Dibuat otomatis oleh `tools/audit_russian.py` dari tree build final "
-             "(`mcfriend-indonesian-1.0.0.jar` + overlay + patch class). Untuk class, hanya "
-             "Utf8 yang dirujuk `CONSTANT_String` yang dihitung, jadi nama class/method/field "
-             "Cyrillic tidak ikut terhitung. Pesan log (`org/slf4j/Logger`) dideteksi dari "
-             "bytecode dan dipisah karena hanya masuk `latest.log`, tidak tampil ke pemain.")
-    L += ["", "## Ringkasan", "", "| Pemeriksaan | Hasil |", "|---|---|"]
+    lines = ["# MCFriend - Full JAR Russian Text Audit", ""]
+    lines.append("Dibuat otomatis oleh `tools/audit_russian.py` dari tree build final "
+                 "(`mcfriend-indonesian-1.0.0.jar` + overlay + patch class). Untuk class, hanya "
+                 "Utf8 yang dirujuk `CONSTANT_String` yang dihitung, jadi nama class/method/field "
+                 "Cyrillic tidak ikut terhitung. Pesan log (`org/slf4j/Logger`) dideteksi dari "
+                 "bytecode dan dipisah karena hanya masuk `latest.log`, tidak tampil ke pemain.")
+    lines += ["", "## Ringkasan", "", "| Pemeriksaan | Hasil |", "|---|---|"]
     rows = [
         ("Total class diperiksa", "classes_scanned"),
         ("Total resource teks diperiksa", "resources_scanned"),
@@ -496,42 +485,43 @@ def write_markdown(summary: dict, prefixes: list[str]) -> None:
         ("Internal literal di-allowlist", "allowlisted_internal"),
     ]
     for label, key in rows:
-        L.append(f"| {label} | {summary[key]} |")
-    L += ["", "## Scope yang sudah diaudit manual", ""]
-    L += [f"- `{p}`" for p in prefixes]
-    L += ["", "## Sisa player_text Rusia DI DALAM scope (menggagalkan gate)", ""]
+        lines.append(f"| {label} | {summary[key]} |")
+    lines += ["", "## Scope yang sudah diaudit manual", ""]
+    lines += [f"- `{p}`" for p in prefixes]
+    lines += ["", "## Sisa player_text Rusia DI DALAM scope (menggagalkan gate)", ""]
     remaining = summary.get("remaining_in_scope", [])
     if not remaining:
-        L.append("Tidak ada. Seluruh class yang sudah diaudit bersih dari teks Rusia.")
+        lines.append("Tidak ada. Seluruh class yang sudah diaudit bersih dari teks Rusia.")
     else:
-        L += ["| Class | Teks |", "|---|---|"]
+        lines += ["| Class | Teks |", "|---|---|"]
         for item in remaining:
-            L.append(f"| `{item['file']}` | {item['text'].replace('|', '\\|')[:120]} |")
-    L += ["", "## Player-text Rusia di luar scope (butuh audit manual berikutnya)", ""]
+            escaped = item["text"].replace("|", "\\|")[:120]
+            lines.append(f"| `{item['file']}` | {escaped} |")
+    lines += ["", "## Player-text Rusia di luar scope (butuh audit manual berikutnya)", ""]
     outscope = [f for f in findings if f["origin"] == "class" and not f["scoped"]
                 and f["category"] == "player_text"]
     if not outscope:
-        L.append("Tidak ada.")
+        lines.append("Tidak ada.")
     else:
         by_file: dict[str, int] = {}
         for f in outscope:
             by_file[f["file"]] = by_file.get(f["file"], 0) + 1
-        L += ["| Class | Jumlah |", "|---|---|"]
+        lines += ["| Class | Jumlah |", "|---|---|"]
         for fname, n in sorted(by_file.items(), key=lambda kv: -kv[1]):
-            L.append(f"| `{fname}` | {n} |")
-    L += ["", "## Resource dengan Cyrillic (player_text)", ""]
+            lines.append(f"| `{fname}` | {n} |")
+    lines += ["", "## Resource dengan Cyrillic (player_text)", ""]
     res = [f for f in findings if f["origin"] == "resource" and f["category"] == "player_text"]
     if not res:
-        L.append("Tidak ada.")
+        lines.append("Tidak ada.")
     else:
         by_res: dict[str, int] = {}
         for f in res:
             by_res[f["file"]] = by_res.get(f["file"], 0) + 1
-        L += ["| File | Jumlah baris |", "|---|---|"]
+        lines += ["| File | Jumlah baris |", "|---|---|"]
         for fname, n in sorted(by_res.items(), key=lambda kv: -kv[1])[:60]:
-            L.append(f"| `{fname}` | {n} |")
-    L.append("")
-    REPORT_MD.write_text("\n".join(L) + "\n", encoding="utf-8")
+            lines.append(f"| `{fname}` | {n} |")
+    lines.append("")
+    REPORT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
