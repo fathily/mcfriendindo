@@ -1,11 +1,11 @@
 {
   "_about": "Entri literal tambahan yang bentuk byte-nya sudah dipastikan dari source decompile, dipisah dari translations/java_literals.json supaya tidak menimpa entri yang sedang dikerjakan AI lain. Schema sama persis dengan java_literals.json: entries[] = { source, target, where, kind, classes }. Dibaca dan digabung oleh tools/patch_classfile.py.",
-  "_verifikasi": "net/donila/friend/client/okno/ОкноБориScreen.далью(): return \"в \" + n + (одном ? \" блоке\" : \" блоках\") + \" от тебя\". Satu ekspresi concat -> SATU recipe makeConcatWithConstants dengan DUA argumen dinamis (long n + hasil ternary String), jadi konstanta recipe-nya 'в \u0001\u0001 от тебя' (dua \u0001), BUKAN dua recipe satu-placeholder. Dua cabang ternary ' блоке'/' блоках' adalah CONSTANT_String terpisah. Jumlah placeholder pada target dijaga tetap dua agar invokedynamic tidak rusak.",
+  "_verifikasi": "net/donila/friend/client/okno/ОкноБориScreen.далью(): return \"в \" + n + (одном ? \" блоке\" : \" блоках\") + \" от тебя\". Satu ekspresi concat -> SATU recipe makeConcatWithConstants dengan DUA argumen dinamis (long n + hasil ternary String), jadi konstanta recipe-nya 'в \\u0001\\u0001 от тебя' (dua \\u0001), BUKAN dua recipe satu-placeholder. Dua cabang ternary ' блоке'/' блоках' adalah CONSTANT_String terpisah. Jumlah placeholder pada target dijaga tetap dua agar invokedynamic tidak rusak.",
   "_hasil": "Untuk n>=1 tampil '<n> blok dari lu' (mis. '5 blok dari lu'); untuk <1 blok tetap pakai entri 'рядом с тобой' -> 'deket lu' yang sudah ada di java_literals.json.",
   "entries": [
     {
-      "source": "в  от тебя",
-      "target": " dari lu",
+      "source": "в \u0001\u0001 от тебя",
+      "target": "\u0001\u0001 dari lu",
       "where": "client/okno/ОкноБориScreen.далью() recipe jarak Borya",
       "kind": "recipe concat dinamis (2 placeholder: angka + satuan)",
       "classes": [
