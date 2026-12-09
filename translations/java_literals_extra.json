@@ -1,34 +1,154 @@
 {
-  "_about": "Entri literal tambahan yang bentuk byte-nya sudah dipastikan dari source decompile, dipisah dari translations/java_literals.json supaya tidak menimpa entri yang sedang dikerjakan AI lain. Schema sama persis dengan java_literals.json: entries[] = { source, target, where, kind, classes }. Dibaca dan digabung oleh tools/patch_classfile.py.",
-  "_verifikasi": "net/donila/friend/client/okno/ОкноБориScreen.далью(): return \"в \" + n + (одном ? \" блоке\" : \" блоках\") + \" от тебя\". Satu ekspresi concat -> SATU recipe makeConcatWithConstants dengan DUA argumen dinamis (long n + hasil ternary String), jadi konstanta recipe-nya 'в \\u0001\\u0001 от тебя' (dua \\u0001), BUKAN dua recipe satu-placeholder. Dua cabang ternary ' блоке'/' блоках' adalah CONSTANT_String terpisah. Jumlah placeholder pada target dijaga tetap dua agar invokedynamic tidak rusak.",
-  "_hasil": "Untuk n>=1 tampil '<n> blok dari lu' (mis. '5 blok dari lu'); untuk <1 blok tetap pakai entri 'рядом с тобой' -> 'deket lu' yang sudah ada di java_literals.json.",
+  "_about": "Entri literal tambahan yang bentuk byte-nya sudah dipastikan dari source decompile. Schema sama dengan java_literals.json dan dibaca oleh tools/patch_classfile.py.",
+  "_batch_10": "Fix recipe jarak dinamis Borya. Dua placeholder dipertahankan agar invokedynamic tidak rusak.",
+  "_batch_11": "Display value tambahan dari argumen kedua Map.entry(...) di ДелоСтрокой.ДЕЛА. Internal Task.name() key pada argumen pertama tidak diterjemahkan dan didokumentasikan di russian_audit_allowlist.json.",
   "entries": [
     {
       "source": "в \u0001\u0001 от тебя",
       "target": "\u0001\u0001 dari lu",
       "where": "client/okno/ОкноБориScreen.далью() recipe jarak Borya",
       "kind": "recipe concat dinamis (2 placeholder: angka + satuan)",
-      "classes": [
-        "net/donila/friend/client/okno/ОкноБориScreen"
-      ]
+      "classes": ["net/donila/friend/client/okno/ОкноБориScreen"]
     },
     {
       "source": " блоке",
       "target": " blok",
       "where": "client/okno/ОкноБориScreen.далью() cabang ternary tunggal",
       "kind": "satuan jarak",
-      "classes": [
-        "net/donila/friend/client/okno/ОкноБориScreen"
-      ]
+      "classes": ["net/donila/friend/client/okno/ОкноБориScreen"]
     },
     {
       "source": " блоках",
       "target": " blok",
       "where": "client/okno/ОкноБориScreen.далью() cabang ternary jamak",
       "kind": "satuan jarak",
-      "classes": [
-        "net/donila/friend/client/okno/ОкноБориScreen"
-      ]
+      "classes": ["net/donila/friend/client/okno/ОкноБориScreen"]
+    },
+    {
+      "source": "Ставит печку",
+      "target": "Lagi masang furnace",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Плавит железо",
+      "target": "Lagi ngelelehin besi",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Выполняет приказ",
+      "target": "Lagi jalanin perintah",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Без сознания",
+      "target": "Lagi pingsan",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Собирает саженцы",
+      "target": "Lagi ngumpulin bibit pohon",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Кладёт саженцы в сундук",
+      "target": "Naro bibit pohon di chest",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Берёт саженцы из сундука",
+      "target": "Ngambil bibit pohon dari chest",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Сажает рощу",
+      "target": "Lagi nanem pohon",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Идёт домой",
+      "target": "Lagi pulang ke rumah",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Ждёт тебя у входа",
+      "target": "Lagi nungguin lu di pintu masuk",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "В своей шахте",
+      "target": "Lagi di tambangnya",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "В обмороке",
+      "target": "Lagi pingsan",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Делает поножи",
+      "target": "Lagi bikin celana armor",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Делает ботинки",
+      "target": "Lagi bikin sepatu armor",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Делает шлем",
+      "target": "Lagi bikin helm",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Делает щит",
+      "target": "Lagi bikin perisai",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Берёт блоки из сундука",
+      "target": "Ngambil blok dari chest",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
+    },
+    {
+      "source": "Кладёт лишние блоки в сундук",
+      "target": "Naro blok sisanya di chest",
+      "where": "okno/ДелоСтрокой.ДЕЛА display value",
+      "kind": "status Borya",
+      "classes": ["net/donila/friend/okno/ДелоСтрокой"]
     }
   ]
 }

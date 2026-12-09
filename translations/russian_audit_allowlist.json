@@ -1,13 +1,10 @@
 {
-  "_about": "Cyrillic string literals in audited-scope classes that are proven to be internal logic keys (never rendered to the player). The anti-Russian gate in tools/audit_russian.py ignores exactly these strings. Add an entry only after reading the decompiled source and recording where it is used.",
-  "_format": "internal_literals: list of exact literal strings. Each must be documented in reports/FULL-RUSSIAN-AUDIT.md with class + reason.",
-  "_why_these_are_not_player_text": "tools/audit_russian.py classifies a literal as key_like only when it has no spaces. Every id below DOES contain a space, so it fell through to player_text even though it is a lookup key. Proof is in the decompiled source: net/donila/friend/okno/ДелоСтрокой.ДЕЛА is Map.ofEntries(Map.entry(<id>, вещь(<Display>, item)) ...) and is read with ДЕЛА.get(дело.name()); net/donila/friend/wheel/Wheel calls боря.switched(\"ходить за мной\") with the same id. Only the SECOND argument (capitalised) reaches the Borya window, and those display values are translated through translations/java_literals.json. Replacing an id would break the activity lookup and the follow/stop logic, so ids are allowlisted instead of patched.",
-  "_capitalisation_rule": "lowercase = internal Task id (allowlist), Capitalised = display value (must be translated). Case differs, so the two never collide in this exact-match allowlist.",
+  "_about": "Cyrillic string literals in audited-scope classes that are proven to be internal logic keys (never rendered to the player). The anti-Russian gate ignores exactly these strings.",
+  "_why": "Argumen pertama Map.entry di ДелоСтрокой.ДЕЛА adalah Task.name() key dan dibaca lewat ДЕЛА.get(дело.name()). Wheel juga memakai beberapa key yang sama untuk switched()/equals(). Mengubahnya memutus lookup dan logika. Argumen kedua adalah display value dan tetap diterjemahkan.",
   "_verified_from": [
     "decompiled/indonesian/net/donila/friend/okno/ДелоСтрокой.java",
     "decompiled/indonesian/net/donila/friend/wheel/Wheel.java"
   ],
-  "_not_allowlisted_on_purpose": "Space-free ids (иди, не_ходи, домой, кровать, разбудить, дерево, еды, провожу, шахта_пошли, отдай_руду, в_шахту, верстак_покажу, снаряжение_пока, еда_нет, это_тебе, дрова_*) are already classified key_like by the audit and need no entry. Wheel display strings such as 'Иди домой', 'Сначала выйдите из шахты' or 'Боря в обмороке' are player text and MUST stay gated.",
   "internal_literals": [
     "ходить за мной",
     "добыть дерево",
@@ -41,6 +38,23 @@
     "берёт железо из сундука",
     "берёт топливо из сундука",
     "просит железо",
-    "ставит печку"
+    "ставит печку",
+    "плавит железо",
+    "выполняет приказ",
+    "без сознания",
+    "собирает саженцы",
+    "кладёт саженцы в сундук",
+    "берёт саженцы из сундука",
+    "сажает рощу",
+    "идёт домой",
+    "ждёт у входа",
+    "в своей шахте",
+    "в обмороке",
+    "делает поножи",
+    "делает ботинки",
+    "делает шлем",
+    "делает щит",
+    "берёт блоки из сундука",
+    "кладёт лишние блоки в сундук"
   ]
 }
