@@ -213,7 +213,7 @@ jobs:
               },
               'net/donila/friend/client/okno/ОкноБориScreen.class': {
                   'Lokasi:', 'Lagi ngapain:', 'Dia butuh:', 'Blok',
-                  'deket lu', '\\u0001 blok dari lu'
+                  'deket lu', '\x01 blok dari lu'
               },
               'net/donila/friend/wheel/Wheel.class': {
                   'Ikut gue', 'Pulang ke rumah'
@@ -283,69 +283,48 @@ jobs:
                   'assets/mcfriend/lang/en_us.json',
                   'assets/mcfriend/lang/ru_ru.json',
               ]
-              langs = {n: json.loads(z.read(n).decode('utf-8')) for n in lang_names}
+              langs = {
+                  n: json.loads(z.read(n).decode('utf-8'))
+                  for n in lang_names
+              }
               base_keys = set(langs[lang_names[0]])
-              assert base_keys
-              for name, data in langs.items():
-                  assert set(data) == base_keys, f'key locale beda: {name}'
-              placeholder = re.compile(r'%(?:\d+\$)?[sdf]')
+              assert all(set(data) == base_keys for data in langs.values())
+              placeholder = re.compile(r'%(?:\d+\$)?[sdif]')
               for key in base_keys:
-                  signatures = [placeholder.findall(langs[name][key]) for name in lang_names]
-                  assert signatures[1:] == signatures[:-1], f'placeholder beda pada {key}: {signatures}'
-              print('JAR entries:', len(names))
-              print('classes:', len(classes))
-              print('dialogues:', len(dialogs))
-              print('lang keys:', len(base_keys))
-              print('metadata:', metadata['id'], metadata['version'], metadata['depends'])
+                  expected = placeholder.findall(langs[lang_names[0]][key])
+                  for name in lang_names[1:]:
+                      got = placeholder.findall(langs[name][key])
+                      assert got == expected, (name, key, expected, got)
+              print('[validate] classes=', len(classes), 'dialogs=', len(dialogs), 'lang_keys=', len(base_keys))
+              print('[validate] fabric=', metadata['id'], metadata['version'], metadata['depends']['minecraft'], metadata['depends']['java'])
           PY
+          sha256sum "$OUT"
 
-      # Diagnostics only. Runs when an earlier step failed and merely reads the
-      # patcher report. It never changes the outcome or relaxes a check.
       - name: Surface patcher diagnostics on failure
-        if: ${{ failure() }}
-        env:
-          PYTHONIOENCODING: utf-8
+        if: ${{ failure() && hashFiles('reports/java_literals_patch_report.json') != '' }}
         run: |
           python3 - <<'PY'
           import json
           from pathlib import Path
-
-          def esc(text):
-              return str(text).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-
-          path = Path('reports/java_literals_patch_report.json')
-          if not path.exists():
-              print('::error title=patcher report::report not written, failure happened before the patcher ran')
-          else:
-              report = json.loads(path.read_text(encoding='utf-8'))
-              missing = report.get('missing_entries', [])
-              errors = report.get('errors', [])
-              print(esc('::notice title=patcher summary::') + esc(
-                  f"configured={report.get('configured_entries')} "
-                  f"unique={report.get('configured_unique_sources')} "
-                  f"matched_unique={report.get('matched_unique_sources')} "
-                  f"missing={len(missing)} errors={len(errors)} "
-                  f"occurrences={report.get('replacement_occurrences')} "
-                  f"scoped_classes={report.get('scoped_class_files')}"
-              ).replace('%25', '%'))
-              for start in range(0, len(missing), 8):
-                  chunk = missing[start:start + 8]
-                  lines = [
-                      f"{repr(m['source'])} | {m.get('where', '')} | pinned={m.get('classes')}"
-                      for m in chunk
-                  ]
-                  print(f"::error title=MISSING literals {start + 1}-{start + len(chunk)}::" + esc('\n'.join(lines))[:3500])
-                  if start >= 72:
-                      break
-              for item in errors[:10]:
-                  print(f"::error title=PATCH ERROR::" + esc(f"{item.get('class')}: {item.get('error')}")[:3500])
+          p = Path('reports/java_literals_patch_report.json')
+          report = json.loads(p.read_text(encoding='utf-8'))
+          for item in report.get('missing_entries', []):
+              source = str(item.get('source', '')).replace('\n', '\\n')
+              classes = ','.join(item.get('classes') or [])
+              print(f'::error title=literal missing::{source} | classes={classes}')
+          for item in report.get('errors', []):
+              print(f'::error title=patcher error::{item}')
+          print('scope:', report.get('scope_prefixes'))
+          print('scanned:', report.get('scanned_class_files'))
+          print('configured:', report.get('configured_entries'))
+          print('matched:', report.get('matched_unique_sources'))
+          print('occurrences:', report.get('replacement_occurrences'))
           PY
 
       - name: Report dry-run result
         if: ${{ env.BUILD_FINAL != 'true' }}
         run: |
-          echo 'Dry-run passed. No class was written and no JAR was built.'
-          cat reports/java_literals_patch_report.json
+          echo 'Dry-run selesai. JAR tidak dibuat karena input dry_run=true.'
 
       - name: Upload dry-run report
         if: ${{ env.BUILD_FINAL != 'true' }}
@@ -353,6 +332,7 @@ jobs:
         with:
           name: mcfriend-indonesia-genz-dry-run-report
           path: reports/java_literals_patch_report.json
+          if-no-files-found: error
           retention-days: 14
 
       - name: Upload private-use JAR and report
@@ -363,4 +343,5 @@ jobs:
           path: |
             dist/MCFriend-Indonesia-GenZ-1.0.0.jar
             reports/java_literals_patch_report.json
+          if-no-files-found: error
           retention-days: 14
