@@ -25,6 +25,7 @@ on:
     paths:
       - '.github/workflows/build-indonesian-jar.yml'
       - 'translations/java_literals.json'
+      - 'translations/java_literals_extra.json'
       - 'translations/java_literals_scope.json'
       - 'translations/java_literals_optional.json'
       - 'tools/patch_classfile.py'
@@ -87,13 +88,38 @@ jobs:
           print('configured entries:', len(entries))
           print('scope prefixes:', len(prefixes))
           print('batch-3 literals: OK')
+
+          # Verified sidecar entries, kept out of the big file so parallel edits
+          # to java_literals.json cannot clobber them.
+          extra_path = Path('translations/java_literals_extra.json')
+          extra_entries = []
+          if extra_path.exists():
+              extra = json.loads(extra_path.read_text(encoding='utf-8'))
+              extra_entries = extra.get('entries', [])
+              assert extra_entries, 'java_literals_extra.json entries kosong'
+              print('extra entries:', len(extra_entries))
+              for item in extra_entries:
+                  print('  extra:', ascii(item.get('source')), '->', ascii(item.get('target')))
+              extra_map = {e.get('source'): e.get('target') for e in extra_entries}
+              # Placeholder count must survive, or invokedynamic breaks.
+              recipe = 'в \u0001\u0001 от тебя'
+              assert extra_map.get(recipe) == '\u0001\u0001 dari lu', 'recipe jarak Borya hilang/berubah'
+              assert extra_map.get(' блоке') == ' blok'
+              assert extra_map.get(' блоках') == ' blok'
+              for source, target in extra_map.items():
+                  assert source.count('\u0001') == target.count('\u0001'), (
+                      f'jumlah placeholder berubah untuk {source!r}'
+                  )
+              print('extra recipe placeholder check: OK')
+
           optional_path = Path('translations/java_literals_optional.json')
           if optional_path.exists():
               optional = json.loads(optional_path.read_text(encoding='utf-8'))
               sources = optional.get('optional_sources', [])
               known = {e.get('source') for e in entries}
+              known |= {e.get('source') for e in extra_entries}
               for src in sources:
-                  assert src in known, f'optional source tidak ada di java_literals.json: {src!r}'
+                  assert src in known, f'optional source tidak dikenal: {src!r}'
               print('optional (unverified) sources:', len(sources))
               for src in sources:
                   print('  optional:', repr(src))
@@ -159,9 +185,8 @@ jobs:
           PY
 
       # Prints every Cyrillic constant still present in ОкноБориScreen. This is
-      # how the real byte shape of the Borya distance concat recipes can be read
-      # without a local checkout, so the two optional entries can eventually be
-      # corrected instead of guessed.
+      # how the real byte shape of the Borya distance concat recipe was read
+      # without a local checkout. Kept as a diagnostic for the next class batch.
       - name: Dump remaining Cyrillic constants of the Borya status window
         run: |
           set -euo pipefail
@@ -241,11 +266,8 @@ jobs:
           module = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(module)
           tree = Path('work/build/tree')
-          # NOTE: '\x01 blok dari lu' is deliberately NOT asserted here. Its two
-          # source recipes are declared optional in java_literals_optional.json
-          # because their byte shape is not confirmed, so the target cannot
-          # appear until those sources are corrected. Every other label of the
-          # Borya status window stays required.
+          # The Borya distance line is now required: '\x01\x01 dari lu' is the
+          # patched two-argument concat recipe, ' blok' is both ternary branches.
           checks = {
               'net/donila/friend/client/BoryaBagScreen.class': {
                   'di tangan', 'armor'
@@ -254,7 +276,8 @@ jobs:
                   'Nanti kebuka'
               },
               'net/donila/friend/client/okno/ОкноБориScreen.class': {
-                  'Lokasi:', 'Lagi ngapain:', 'Dia butuh:', 'Blok', 'deket lu'
+                  'Lokasi:', 'Lagi ngapain:', 'Dia butuh:', 'Blok', 'deket lu',
+                  '\x01\x01 dari lu', ' blok',
               },
               'net/donila/friend/wheel/Wheel.class': {
                   'Ikut gue', 'Pulang ke rumah'
@@ -269,8 +292,21 @@ jobs:
                   if entries[i] is not None
               }
               missing = expected - values
-              assert not missing, f'{relative}: target literal hilang: {missing}'
-              print(relative, 'OK:', ', '.join(sorted(expected)))
+              assert not missing, f'{relative}: target literal hilang: {sorted(ascii(m) for m in missing)}'
+              print(relative, 'OK:', ', '.join(sorted(ascii(e) for e in expected)))
+
+          # No Russian distance wording may survive in that class.
+          path = tree / 'net/donila/friend/client/okno/ОкноБориScreen.class'
+          _, entries = module.parse_constant_pool(path.read_bytes())
+          values = {
+              str(entries[i]['value'])
+              for i in module.string_utf8_indexes(entries)
+              if entries[i] is not None
+          }
+          for dead in ('в \x01\x01 от тебя', ' блоке', ' блоках'):
+              assert dead not in values, f'teks Rusia masih ada: {ascii(dead)}'
+          print('ОкноБориScreen: teks jarak Rusia sudah tidak ada')
+
           report = json.loads(Path('reports/java_literals_patch_report.json').read_text(encoding='utf-8'))
           assert not report['missing_entries']
           assert not report['errors']
