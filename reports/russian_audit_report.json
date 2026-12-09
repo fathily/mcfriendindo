@@ -623,7 +623,7 @@
       "literal": "Что здесь будет — решим.",
       "class": "net/donila/friend/client/skills/BranchScreen",
       "file": "net/donila/friend/client/skills/BranchScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -631,7 +631,7 @@
       "literal": "Взято",
       "class": "net/donila/friend/client/skills/BranchScreen",
       "file": "net/donila/friend/client/skills/BranchScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -639,7 +639,7 @@
       "literal": "Сначала: \u0001",
       "class": "net/donila/friend/client/skills/BranchScreen",
       "file": "net/donila/friend/client/skills/BranchScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -647,7 +647,7 @@
       "literal": "Можно взять — нужно очко",
       "class": "net/donila/friend/client/skills/BranchScreen",
       "file": "net/donila/friend/client/skills/BranchScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -655,7 +655,7 @@
       "literal": "твое",
       "class": "net/donila/friend/client/skills/BranchScreen",
       "file": "net/donila/friend/client/skills/BranchScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -663,7 +663,7 @@
       "literal": ". Нагибайся",
       "class": "net/donila/friend/client/skills/BranchScreen",
       "file": "net/donila/friend/client/skills/BranchScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -671,7 +671,7 @@
       "literal": "Пока очень забаговано",
       "class": "net/donila/friend/client/skills/BranchScreen",
       "file": "net/donila/friend/client/skills/BranchScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -679,7 +679,7 @@
       "literal": "Место в древе — не решено",
       "class": "net/donila/friend/client/skills/BranchScreen",
       "file": "net/donila/friend/client/skills/BranchScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -687,7 +687,7 @@
       "literal": "Очки: \u0001",
       "class": "net/donila/friend/client/skills/BranchScreen",
       "file": "net/donila/friend/client/skills/BranchScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -695,7 +695,7 @@
       "literal": "\u0001 — ступень \u0001",
       "class": "net/donila/friend/client/skills/BranchScreen",
       "file": "net/donila/friend/client/skills/BranchScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },

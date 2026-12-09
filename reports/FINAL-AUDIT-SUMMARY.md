@@ -11,7 +11,7 @@ real data instead of guessed.
 | classes_scanned | 747 |
 | class_cyrillic_literals | 7806 |
 | class_cyrillic_player_text_unresolved | 5345 |
-| class_cyrillic_in_scope | 347 |
+| class_cyrillic_in_scope | 357 |
 | class_english_candidates | 2 |
 | class_unclassified | 5371 |
 | dialogue_files | 465 |
@@ -45,6 +45,14 @@ vocabulary and are excluded here on purpose.
 | `net/donila/friend/client/okno/ОкноБориScreen` | `Ему нужно:` |
 | `net/donila/friend/client/okno/ОкноБориScreen` | `в  от тебя` |
 | `net/donila/friend/client/okno/ОкноБориScreen` | `Где он: ` |
+| `net/donila/friend/client/skills/BranchScreen` | `Что здесь будет — решим.` |
+| `net/donila/friend/client/skills/BranchScreen` | `Сначала: ` |
+| `net/donila/friend/client/skills/BranchScreen` | `Можно взять — нужно очко` |
+| `net/donila/friend/client/skills/BranchScreen` | `. Нагибайся` |
+| `net/donila/friend/client/skills/BranchScreen` | `Пока очень забаговано` |
+| `net/donila/friend/client/skills/BranchScreen` | `Место в древе — не решено` |
+| `net/donila/friend/client/skills/BranchScreen` | `Очки: ` |
+| `net/donila/friend/client/skills/BranchScreen` | ` — ступень ` |
 | `net/donila/friend/client/skills/Branches` | `Пока очень забаговано` |
 | `net/donila/friend/client/skills/Branches` | ` инструменты` |
 | `net/donila/friend/client/skills/Branches` | `Работает  инструментами.` |
@@ -70,14 +78,6 @@ vocabulary and are excluded here on purpose.
 | `net/donila/friend/okno/ДелоСтрокой` | `Кладёт саженцы в сундук` |
 | `net/donila/friend/okno/ДелоСтрокой` | `Берёт саженцы из сундука` |
 | `net/donila/friend/okno/ДелоСтрокой` | `Сажает рощу` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Идёт домой` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Ждёт тебя у входа` |
-| `net/donila/friend/okno/ДелоСтрокой` | `В своей шахте` |
-| `net/donila/friend/okno/ДелоСтрокой` | `В обмороке` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Без сознания` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Выполняет приказ` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Ничего не делает` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Идёт за тобой` |
 
 ## How to read this
 
