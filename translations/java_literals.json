@@ -1298,37 +1298,19 @@
       ]
     },
     {
-      "source": "в ",
-      "target": "",
-      "where": "client/okno/ОкноБориScreen — awalan jarak dinamis",
-      "kind": "teks GUI status Borya",
+      "source": "в \u0001 блоке от тебя",
+      "target": "\u0001 blok dari lu",
+      "where": "client/okno/ОкноБориScreen далью — recipe jarak satu blok",
+      "kind": "recipe concat dinamis",
       "classes": [
         "net/donila/friend/client/okno/ОкноБориScreen"
       ]
     },
     {
-      "source": " блоке",
-      "target": " blok dari lu",
-      "where": "client/okno/ОкноБориScreen — akhiran jarak satu blok",
-      "kind": "teks GUI status Borya",
-      "classes": [
-        "net/donila/friend/client/okno/ОкноБориScreen"
-      ]
-    },
-    {
-      "source": " блоках",
-      "target": " blok dari lu",
-      "where": "client/okno/ОкноБориScreen — akhiran jarak lebih dari satu blok",
-      "kind": "teks GUI status Borya",
-      "classes": [
-        "net/donila/friend/client/okno/ОкноБориScreen"
-      ]
-    },
-    {
-      "source": " от тебя",
-      "target": "",
-      "where": "client/okno/ОкноБориScreen — akhiran jarak dinamis",
-      "kind": "teks GUI status Borya",
+      "source": "в \u0001 блоках от тебя",
+      "target": "\u0001 blok dari lu",
+      "where": "client/okno/ОкноБориScreen далью — recipe jarak beberapa blok",
+      "kind": "recipe concat dinamis",
       "classes": [
         "net/donila/friend/client/okno/ОкноБориScreen"
       ]
