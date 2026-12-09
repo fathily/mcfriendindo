@@ -118,6 +118,7 @@ jobs:
           sentinels = {
               'net/donila/friend/client/skills/SkillsScreen.class': 'Откроется позже',
               'net/donila/friend/client/BoryaBagScreen.class': 'в руке',
+              'net/donila/friend/client/okno/ОкноБориScreen.class': 'Где он:',
               'net/donila/friend/wheel/Wheel.class': 'Иди домой',
           }
           problems = []
@@ -209,6 +210,10 @@ jobs:
               },
               'net/donila/friend/client/skills/SkillsScreen.class': {
                   'Nanti kebuka'
+              },
+              'net/donila/friend/client/okno/ОкноБориScreen.class': {
+                  'Lokasi:', 'Lagi ngapain:', 'Dia butuh:', 'Blok',
+                  'deket lu', '\\u0001 blok dari lu'
               },
               'net/donila/friend/wheel/Wheel.class': {
                   'Ikut gue', 'Pulang ke rumah'
