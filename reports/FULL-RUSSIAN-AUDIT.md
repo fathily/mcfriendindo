@@ -71,16 +71,17 @@ sudah diaudit, dan dicocokkan exact-match terhadap constant pool.
 
 ## Pengecualian teknis (allowlist)
 
-`translations/russian_audit_allowlist.json` berisi 75 literal exact-match yang
+`translations/russian_audit_allowlist.json` berisi **92 literal exact-match** yang
 terbukti bukan teks pemain. Tidak ada yang diterjemahkan.
 
 | Kelompok | Jumlah | Alasan |
 |---|---|---|
 | Task id `ДелоСтрокой.ДЕЛА` | 54 | Argumen pertama `Map.entry`, dibaca `ДЕЛА.get(дело.name())`. Mengubahnya memutus lookup aktivitas. |
 | Routing Wheel | 4 | `за мной` adalah key `Lines.line`; `не надо` dan `где хочешь` adalah nilai jawaban `WheelPick`; `дерево:\u0001` adalah recipe routing folder. |
-| Cache key SkillsScreen | 13 | Key tekstur `SkillArt.текстура` dan recipe kontrol split/warna. Tidak pernah digambar sebagai teks. |
+| Cache key SkillsScreen | 12 | Key tekstur `SkillArt.текстура` dan recipe kontrol split/warna. Tidak pernah digambar sebagai teks. |
 | `McFriend.LOGGER.info` di Wheel | 21 | Log konsol server. `audit_russian.py` masih melaporkan `log_messages=0` karena deteksi SLF4J lewat `getstatic` belum mengenali field `LOGGER`, jadi dicatat di allowlist dengan alasannya. |
 | Recipe `и\u0001` di Branches | 1 | Penghubung dua nama material di dalam concat, bukan kalimat UI. |
+| **Total** | **92** | Exact-match; tidak ada wildcard atau allowlist Cyrillic global. |
 
 ## File yang diubah pada Batch 11
 
