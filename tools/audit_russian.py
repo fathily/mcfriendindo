@@ -15,9 +15,11 @@ Cyrillic identifier for player text.
 Classification
 --------------
 Each candidate Cyrillic string is labelled:
-  - ``dialogue_tag``  -> ``[...]`` / ``{...}`` markers, or placeholder-only text
-  - ``key_like``      -> no spaces and identifier-ish (likely a lookup key)
-  - ``player_text``   -> everything else (treated as player-facing)
+  - ``record_descriptor`` -> ``a;b;c`` component lists emitted by the Record
+    attribute (compiler metadata, never rendered)
+  - ``dialogue_tag``      -> ``[...]`` / ``{...}`` markers, or placeholder-only
+  - ``key_like``          -> no spaces and identifier-ish (likely a lookup key)
+  - ``player_text``       -> everything else (treated as player-facing)
 
 Gate
 ----
@@ -47,15 +49,19 @@ REPORT_JSON = ROOT / "reports" / "russian_audit.json"
 
 CYRILLIC = re.compile(r"[\u0400-\u04FF]")
 PLACEHOLDER_ONLY = re.compile(r"^[\s\u0001%0-9$sdif.,:;!?+\-]*$")
-IDENTIFIER_LIKE = re.compile(r"^[\w.:/$\-\[\]{}#@]+$")
+IDENTIFIER_LIKE = re.compile(r"^[\w.:/$\-\[\]{}#@;]+$")
+# Record attribute component lists: "id;ряд;ст;вид;значок;sx;sy". Compiler
+# metadata, never shown to a player.
+RECORD_DESCRIPTOR = re.compile(r"^\w+(?:;\w+)+$")
 
 TEXT_SUFFIXES = {
     ".json", ".json5", ".toml", ".properties", ".xml", ".yaml", ".yml",
     ".txt", ".md", ".lang", ".mcmeta", ".cfg", ".ini", ".csv",
 }
 SKIP_PARTS = ("META-INF/", "assets/minecraft/")
-# Annotation flood guard.
-MAX_ANNOTATIONS = 40
+# Grouped annotations keep the full remaining list readable in the checks UI.
+GROUP_SIZE = 12
+MAX_GROUPS = 14
 
 
 def load_patcher():
@@ -82,6 +88,8 @@ def classify(value: str) -> str:
     v = value.strip()
     if not v:
         return "dialogue_tag"
+    if RECORD_DESCRIPTOR.match(v):
+        return "record_descriptor"
     if (v.startswith("[") and v.endswith("]")) or (v.startswith("{") and v.endswith("}")):
         return "dialogue_tag"
     if PLACEHOLDER_ONLY.match(v):
@@ -132,6 +140,13 @@ def audit_classes(tree: Path, module, prefixes: list[str]):
     return findings, len(class_files)
 
 
+def cyrillic_lines(raw: str):
+    for line in raw.splitlines():
+        line = line.strip()
+        if line and CYRILLIC.search(line):
+            yield line[:200]
+
+
 def audit_resources(tree: Path):
     findings = []
     files = 0
@@ -148,7 +163,7 @@ def audit_resources(tree: Path):
             raw = path.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
-        for value in sorted({m for m in CYRILLIC_LINES(raw)}):
+        for value in sorted(set(cyrillic_lines(raw))):
             findings.append({
                 "origin": "resource",
                 "file": relative,
@@ -157,13 +172,6 @@ def audit_resources(tree: Path):
                 "text": value,
             })
     return findings, files
-
-
-def CYRILLIC_LINES(raw: str):
-    for line in raw.splitlines():
-        line = line.strip()
-        if line and CYRILLIC.search(line):
-            yield line[:200]
 
 
 def emit(level: str, title: str, message: str) -> None:
@@ -219,11 +227,15 @@ def main() -> int:
         "class_player_text": len(bucket("class", category="player_text")),
         "class_dialogue_tag": len(bucket("class", category="dialogue_tag")),
         "class_key_like": len(bucket("class", category="key_like")),
+        "class_record_descriptor": len(bucket("class", category="record_descriptor")),
         "scope_player_text_remaining": len(scope_player),
         "outscope_player_text": len(outscope_player),
         "resource_cyrillic_lines": len(resource_findings),
         "resource_player_text": len(resource_player),
         "allowlisted_internal": len(allow),
+        "remaining_in_scope": [
+            {"file": f["file"], "text": f["text"]} for f in scope_player
+        ],
         "findings": findings,
     }
 
@@ -233,24 +245,32 @@ def main() -> int:
 
     print(f"[audit] classes={n_classes} resources={n_resources}")
     print(f"[audit] class cyrillic literals: {summary['class_cyrillic_literals']} "
-          f"(player={summary['class_player_text']} tag={summary['class_dialogue_tag']} key={summary['class_key_like']})")
+          f"(player={summary['class_player_text']} tag={summary['class_dialogue_tag']} "
+          f"key={summary['class_key_like']} record={summary['class_record_descriptor']})")
     print(f"[audit] scope player-text remaining (gated): {summary['scope_player_text_remaining']}")
     print(f"[audit] out-of-scope player-text (review): {summary['outscope_player_text']}")
     print(f"[audit] resource cyrillic lines: {summary['resource_cyrillic_lines']} "
           f"(player={summary['resource_player_text']})")
 
+    for item in scope_player:
+        print(f"REMAINING {item['file']} :: {item['text']!r}")
+
     if args.annotate:
         emit("notice", "russian-audit",
              f"classes={n_classes} scope_player_remaining={len(scope_player)} "
-             f"outscope_player={len(outscope_player)} resource_player={len(resource_player)}")
-        shown = 0
-        for f in scope_player + outscope_player + resource_player:
-            if shown >= MAX_ANNOTATIONS:
-                emit("warning", "russian-audit", f"... {len(scope_player)+len(outscope_player)+len(resource_player)-shown} more in reports/russian_audit.json")
-                break
-            level = "error" if f in scope_player else "warning"
-            emit(level, f"cyrillic:{f['category']}", f"{f['file']} :: {ascii(f['text'])}")
-            shown += 1
+             f"outscope_player={len(outscope_player)} resource_player={len(resource_player)} "
+             f"record_descriptors_ignored={summary['class_record_descriptor']}")
+        # Grouped so the complete remaining list fits in a handful of
+        # annotations instead of being truncated at ten.
+        groups = [scope_player[i:i + GROUP_SIZE] for i in range(0, len(scope_player), GROUP_SIZE)]
+        for index, group in enumerate(groups[:MAX_GROUPS], start=1):
+            payload = " || ".join(
+                f"{Path(f['file']).name}:{ascii(f['text'])}" for f in group
+            )
+            emit("error", f"remaining-{index}", payload)
+        if len(groups) > MAX_GROUPS:
+            emit("error", "remaining-overflow",
+                 f"{len(scope_player) - MAX_GROUPS * GROUP_SIZE} more in reports/russian_audit.json")
 
     if args.gate_scope and scope_player:
         print("\nGATE FAILED: audited-scope classes still carry player-facing Russian:", file=sys.stderr)
@@ -264,10 +284,10 @@ def write_markdown(summary: dict, prefixes: list[str]) -> None:
     findings = summary["findings"]
     lines = ["# MCFriend - Full JAR Russian Text Audit", ""]
     lines.append("Dibuat otomatis oleh `tools/audit_russian.py` dari isi tree build "
-                 "(`mcfriend-indonesian-1.0.0.jar` + overlay + patch). Hanya literal "
-                 "yang benar-benar dipakai sebagai string (CONSTANT_String) yang "
-                 "dihitung untuk class, jadi nama class/method/field Cyrillic seperti "
-                 "`ОкноБориScreen` atau `далью` tidak ikut terhitung.")
+                 "(`mcfriend-indonesian-1.0.0.jar` + overlay + patch class). Untuk class, "
+                 "hanya Utf8 yang dirujuk `CONSTANT_String` yang dihitung, jadi nama "
+                 "class/method/field Cyrillic seperti `ОкноБориScreen` atau `далью` tidak "
+                 "pernah ikut terhitung sebagai teks pemain.")
     lines.append("")
     lines.append("## Ringkasan")
     lines.append("")
@@ -279,6 +299,7 @@ def write_markdown(summary: dict, prefixes: list[str]) -> None:
     lines.append(f"| - player_text | {summary['class_player_text']} |")
     lines.append(f"| - dialogue_tag/placeholder | {summary['class_dialogue_tag']} |")
     lines.append(f"| - key_like | {summary['class_key_like']} |")
+    lines.append(f"| - record_descriptor (metadata kompiler) | {summary['class_record_descriptor']} |")
     lines.append(f"| Sisa player_text Rusia di SCOPE (gated) | {summary['scope_player_text_remaining']} |")
     lines.append(f"| player_text Rusia di luar scope (review) | {summary['outscope_player_text']} |")
     lines.append(f"| Baris Cyrillic di resource | {summary['resource_cyrillic_lines']} |")
@@ -290,27 +311,44 @@ def write_markdown(summary: dict, prefixes: list[str]) -> None:
     for p in prefixes:
         lines.append(f"- `{p}`")
     lines.append("")
-    lines.append("## Player-text Rusia di luar scope (butuh audit manual berikutnya)")
+    lines.append("## Sisa player_text Rusia DI DALAM scope (menggagalkan gate)")
     lines.append("")
-    outscope = [f for f in findings if f["origin"] == "class" and not f["scoped"] and f["category"] == "player_text"]
-    if not outscope:
-        lines.append("Tidak ada.")
+    remaining = summary.get("remaining_in_scope", [])
+    if not remaining:
+        lines.append("Tidak ada. Seluruh class yang sudah diaudit bersih dari teks Rusia.")
     else:
         lines.append("| Class | Teks |")
         lines.append("|---|---|")
+        for item in remaining:
+            text = item["text"].replace("|", "\\|")[:120]
+            lines.append(f"| `{item['file']}` | {text} |")
+    lines.append("")
+    lines.append("## Player-text Rusia di luar scope (butuh audit manual berikutnya)")
+    lines.append("")
+    outscope = [
+        f for f in findings
+        if f["origin"] == "class" and not f["scoped"] and f["category"] == "player_text"
+    ]
+    if not outscope:
+        lines.append("Tidak ada.")
+    else:
         by_file: dict[str, int] = {}
         for f in outscope:
             by_file[f["file"]] = by_file.get(f["file"], 0) + 1
-        for f in outscope[:120]:
-            text = f["text"].replace("|", "\\|")[:120]
-            lines.append(f"| `{f['file']}` | {text} |")
-        lines.append("")
         lines.append("### Class di luar scope dengan player-text Rusia terbanyak")
         lines.append("")
         lines.append("| Class | Jumlah |")
         lines.append("|---|---|")
         for fname, n in sorted(by_file.items(), key=lambda kv: -kv[1])[:40]:
             lines.append(f"| `{fname}` | {n} |")
+        lines.append("")
+        lines.append("### Contoh temuan (120 pertama)")
+        lines.append("")
+        lines.append("| Class | Teks |")
+        lines.append("|---|---|")
+        for f in outscope[:120]:
+            text = f["text"].replace("|", "\\|")[:120]
+            lines.append(f"| `{f['file']}` | {text} |")
     lines.append("")
     lines.append("## Resource dengan Cyrillic (player_text)")
     lines.append("")
@@ -318,11 +356,13 @@ def write_markdown(summary: dict, prefixes: list[str]) -> None:
     if not res:
         lines.append("Tidak ada.")
     else:
-        lines.append("| File | Teks |")
+        by_res: dict[str, int] = {}
+        for f in res:
+            by_res[f["file"]] = by_res.get(f["file"], 0) + 1
+        lines.append("| File | Jumlah baris |")
         lines.append("|---|---|")
-        for f in res[:120]:
-            text = f["text"].replace("|", "\\|")[:120]
-            lines.append(f"| `{f['file']}` | {text} |")
+        for fname, n in sorted(by_res.items(), key=lambda kv: -kv[1])[:60]:
+            lines.append(f"| `{fname}` | {n} |")
     lines.append("")
     REPORT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
