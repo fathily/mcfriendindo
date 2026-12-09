@@ -1,0 +1,12 @@
+{
+  "class": "net/donila/friend/task/ИзРощиДомой",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/ИзРощиДомой.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 3,
+  "literals": [
+    "Боря: роща — {}",
+    "Боря: роща — посадил всё, иду домой",
+    "домой не дошёл за 2 минуты"
+  ]
+}

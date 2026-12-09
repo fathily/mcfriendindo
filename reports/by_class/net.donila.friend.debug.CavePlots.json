@@ -1,0 +1,19 @@
+{
+  "class": "net/donila/friend/debug/CavePlots",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/debug/CavePlots.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 10,
+  "literals": [
+    "%s %s %d×%d×%d; вход: %s%s",
+    "; пол \u0001",
+    "большая пещера \u0001 11×7×3, открыта на юг во всю ширину",
+    "в земле",
+    "в камне",
+    "дом наполовину \u0001: сзади вырыто, спереди доски, дверь",
+    "заложен булыжником",
+    "люк сверху",
+    "стена из досок с дверью",
+    "шахта \u0001: ход 1×2 длиной 10, факелы на стене"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "class": "net/donila/friend/task/Survey",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Survey.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 6,
+  "literals": [
+    "Боря: встал лицом к стене ({} бл) — поворачиваюсь на {}°, там открыто на {} бл",
+    "отворачивается от стены",
+    "по сторонам",
+    "под ноги",
+    "через плечо",
+    "через плечо \u0001"
+  ]
+}

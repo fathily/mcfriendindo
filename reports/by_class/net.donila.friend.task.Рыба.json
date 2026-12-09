@@ -1,0 +1,16 @@
+{
+  "class": "net/donila/friend/task/Рыба",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Рыба.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 7,
+  "literals": [
+    "Боря: рыба молча, беда: {}",
+    "Боря: рыба молча, занят: {}",
+    "Боря: рыба на ходу: улыбка, встанете за 10 с — «я в деле»",
+    "Боря: рыба — ответ на просьбу еды, без «я в деле»",
+    "Боря: рыба — сейчас «я в деле»",
+    "Боря: сказал про рыбу — минуту жду рыбу, до тика {}",
+    "сколько дашь рыбы"
+  ]
+}

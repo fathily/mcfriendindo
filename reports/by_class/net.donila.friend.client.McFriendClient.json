@@ -1,0 +1,19 @@
+{
+  "class": "net/donila/friend/client/McFriendClient",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/client/McFriendClient.java",
+  "in_audited_scope": false,
+  "client_package": true,
+  "unresolved_count": 10,
+  "literals": [
+    "[глаза] показ фильтров включён",
+    "[глаза] показ фильтров выключен",
+    "[дом] поставленное игроком",
+    "[дом] примерная зона",
+    "[дом] скрыто",
+    "[маршрут] выключено",
+    "[маршрут] плитки",
+    "[маршрут] плитки с номерами",
+    "[маршруты] показ включён",
+    "[маршруты] показ выключен"
+  ]
+}

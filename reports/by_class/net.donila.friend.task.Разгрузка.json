@@ -1,0 +1,12 @@
+{
+  "class": "net/donila/friend/task/Разгрузка",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Разгрузка.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 3,
+  "literals": [
+    "Боря: инвентарь — лишнего {} мест, несу в сундук {}",
+    "кладёт лишнее в сундук",
+    "сундук \u0001"
+  ]
+}

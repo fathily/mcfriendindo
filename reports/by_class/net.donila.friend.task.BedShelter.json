@@ -1,0 +1,14 @@
+{
+  "class": "net/donila/friend/task/BedShelter",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/BedShelter.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 5,
+  "literals": [
+    "Боря: навес для кровати {} — не дойти: {}",
+    "Боря: навес для кровати — {} (столбов {}, путей {})",
+    "Боря: навеса для кровати нет — {}",
+    "до %d ближних не дойти, столбов %d",
+    "под крышей мест нет до %d бл, столбов %d, путей %d"
+  ]
+}

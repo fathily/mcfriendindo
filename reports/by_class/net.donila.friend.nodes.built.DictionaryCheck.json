@@ -1,0 +1,14 @@
+{
+  "class": "net/donila/friend/nodes/built/DictionaryCheck",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/nodes/built/DictionaryCheck.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 5,
+  "literals": [
+    "7 и больше",
+    "игрок дал",
+    "меньше 3",
+    "от 3 до 5",
+    "от 5 до 7"
+  ]
+}

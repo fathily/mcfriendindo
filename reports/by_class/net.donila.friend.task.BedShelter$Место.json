@@ -1,0 +1,12 @@
+{
+  "class": "net/donila/friend/task/BedShelter$Место",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/BedShelter.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 3,
+  "literals": [
+    " в доме",
+    "%s%s, %.0f бл от старой, встать %s",
+    "на кровать"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "class": "net/donila/friend/nodes/ChestWords$Walk",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/nodes/ChestWords.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 5,
+  "literals": [
+    "Боря: до сундука в {} не дойти",
+    "Боря: к сундуку в {} не подойти так, чтобы достать",
+    "идёт к сундуку",
+    "не дошёл",
+    "не подойти"
+  ]
+}

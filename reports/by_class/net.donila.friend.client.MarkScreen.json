@@ -1,0 +1,10 @@
+{
+  "class": "net/donila/friend/client/MarkScreen",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/client/MarkScreen.java",
+  "in_audited_scope": false,
+  "client_package": true,
+  "unresolved_count": 1,
+  "literals": [
+    "ОТМЕТКА {} | ==== нажал клавишу, {} ===="
+  ]
+}

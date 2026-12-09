@@ -1,0 +1,15 @@
+{
+  "class": "net/donila/friend/task/NothingToDo$Phase",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/NothingToDo.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 6,
+  "literals": [
+    "думает вслух",
+    "идёт осмотреть",
+    "смотрит в ответ",
+    "смотрит на игрока",
+    "смотрит на луну",
+    "смотрит на солнце"
+  ]
+}

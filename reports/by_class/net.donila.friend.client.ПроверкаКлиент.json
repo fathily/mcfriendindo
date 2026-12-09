@@ -1,0 +1,12 @@
+{
+  "class": "net/donila/friend/client/ПроверкаКлиент",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/client/ПроверкаКлиент.java",
+  "in_audited_scope": false,
+  "client_package": true,
+  "unresolved_count": 3,
+  "literals": [
+    "Боря: проверка ухода",
+    "ПРОВЕРКА | мусорный мир «{}» не удалил: {}",
+    "ПРОВЕРКА | мусорный мир «{}» удалён"
+  ]
+}

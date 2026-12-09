@@ -1,0 +1,14 @@
+{
+  "class": "net/donila/friend/client/PlacedRenderer",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/client/PlacedRenderer.java",
+  "in_audited_scope": false,
+  "client_package": true,
+  "unresolved_count": 5,
+  "literals": [
+    "; Боря: «\u0001»",
+    "; обжито %.0f%%",
+    "; стены природные %.0f%%",
+    "[дом] %.0f%%, %s — %s%s",
+    "[дом] зон рядом нет"
+  ]
+}

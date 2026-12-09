@@ -1,0 +1,20 @@
+{
+  "class": "net/donila/friend/face/Trick",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/face/Trick.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 11,
+  "literals": [
+    "Лица: {} не прочитался — {}",
+    "Лица: «{}» — пустое имя или уже есть, пропускаю",
+    "Лица: запись {} не разобрал — {}",
+    "Лица: своих {} из {}",
+    "выходка \u0001",
+    "испуг от удара",
+    "кошачий взгляд",
+    "не испугался",
+    "опустить взгляд",
+    "сильный прищур",
+    "стрельнуть глазами"
+  ]
+}

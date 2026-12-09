@@ -1,0 +1,12 @@
+{
+  "class": "net/donila/friend/task/Инструмент",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Инструмент.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 3,
+  "literals": [
+    "говорит и отдаёт",
+    "говорит про инструмент",
+    "смотрит, что дали"
+  ]
+}

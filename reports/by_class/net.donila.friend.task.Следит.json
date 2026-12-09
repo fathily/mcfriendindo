@@ -1,0 +1,17 @@
+{
+  "class": "net/donila/friend/task/Следит",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Следит.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 8,
+  "literals": [
+    "Боря: {}",
+    "Боря: насмотрелся на тебя за {} с, занимаюсь своим",
+    "Боря: слежу за тобой — {}",
+    "встал: ты больше не строишь",
+    "присел смотреть, как ты строишь",
+    "твой блок",
+    "ты бегаешь рядом",
+    "ты строишь"
+  ]
+}

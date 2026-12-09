@@ -1,0 +1,16 @@
+{
+  "class": "net/donila/friend/task/Разгрузиться",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Разгрузиться.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 7,
+  "literals": [
+    ", потом назад за \u0001",
+    ", с «Иди за мной» — потом догоню",
+    "Боря: инвентарь — иду разгрузиться в сундук {}{}{}",
+    "Боря: инвентарь — назад к {} не дошёл, дело найдёт само",
+    "идёт разгрузиться",
+    "к сундуку \u0001",
+    "назад за вещью"
+  ]
+}

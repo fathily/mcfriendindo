@@ -1,0 +1,20 @@
+{
+  "class": "net/donila/friend/face/FacePanel",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/face/FacePanel.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 11,
+  "literals": [
+    " и в собранную",
+    "peeper.html не нашлась в моде",
+    "skin.html не нашлась в моде",
+    "Глаза, окно на этом компьютере: http://127.0.0.1:{}/",
+    "Глаза, окно с телефона (тот же вайфай): http://{}:{}/",
+    "Глаза: окно не поднялось, свободного порта не нашлось",
+    "Шкура Лупоглазыча переписана из окна: {}",
+    "записано\u0001",
+    "так нельзя",
+    "шкура не нашлась: \u0001",
+    "это не похоже на PNG"
+  ]
+}
