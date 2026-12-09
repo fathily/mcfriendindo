@@ -2,39 +2,37 @@
 
 ## Ringkasan
 
-Audit source membuktikan bahwa literal Rusia pada `ДелоСтрокой` dan `Wheel` tidak boleh diperlakukan sama. Internal key untuk `Task.name()`, lookup `Map`, `switched()`, dan pemeriksaan logika dipertahankan persis. Pesan `McFriend.LOGGER.info(...)` di `Wheel` juga di-allowlist karena dicetak ke konsol server, bukan ke GUI pemain. Hanya display value yang tampil di GUI Borya yang dipatch.
+Audit source memisahkan internal key dari display value. Internal `Task.name()`, routing Wheel, cache key Skills, dan log server dipertahankan exact-match. Display value yang tampil di GUI Borya dipatch ke Indonesia Gen-Z.
 
 ## Source yang diperiksa
 
 - `decompiled/indonesian/net/donila/friend/okno/ДелоСтрокой.java`
 - `decompiled/indonesian/net/donila/friend/wheel/Wheel.java`
+- `decompiled/indonesian/net/donila/friend/client/skills/SkillsScreen.java`
 
-## Klasifikasi ДелоСтрокой
+## ДелоСтрокой
 
-`ДЕЛА` memakai pola `Map.entry("internal task key", вещь("Display", item))`. Argumen pertama dibaca `ДЕЛА.get(дело.name())`. Mengubahnya memutus lookup. Argumen kedua dikirim sebagai status Borya dan diterjemahkan ke Indonesia Gen-Z.
+`ДЕЛА` memakai `Map.entry("internal task key", вещь("Display", item))`. Argumen pertama dibaca `ДЕЛА.get(дело.name())` dan tidak boleh berubah. Argumen kedua tampil sebagai status Borya dan diterjemahkan.
 
-- Internal task key (54 entri) masuk `russian_audit_allowlist.json`.
-- Display value baru (21 entri) ditambahkan ke `java_literals_extra.json`.
-- Display value lama yang sudah ada di `java_literals.json` tidak diduplikasi.
+## Wheel
 
-## Klasifikasi Wheel
-
-- ID short (`иди`, `не_ходи`, `домой`, `дрова_*`, dll.) sudah otomatis `key_like` oleh classifier.
-- ID dengan spasi (`ходить за мной`) di-allowlist exact match.
+- ID protokol/folder tetap: `иди`, `не_ходи`, `дрова_*`, `дерево:\u0001`, dll.
+- `за мной` adalah lookup dialog `Lines.line(...)`.
+- `не надо` dan `где хочешь` adalah nilai jawaban/routing, bukan label tombol.
 - Alasan tombol mati dan label roda yang player-facing diterjemahkan.
-- Pesan `McFriend.LOGGER.info("Боря: колесо — ...")` di-allowlist dengan konteks di JSON. Classifier `audit_russian.py` saat ini masih melaporkan `log_messages=0`, jadi tanpa allowlist pesan ini salah divonis player text.
+- `McFriend.LOGGER.info("Боря: колесо — ...")` adalah log konsol server, bukan GUI.
 
-## File yang disentuh
+## SkillsScreen
 
-- `translations/java_literals_extra.json`
-- `translations/russian_audit_allowlist.json`
-- `reports/BATCH-11-CLASSIFICATION.md`
+String seperti `пр_\u0001`, `куб_\u0001`, `ошейник\u0001`, `\u0001|тёмный`, dan `значок\u0001\u0001` adalah texture/cache/split-control key yang diberikan ke `SkillArt`; bukan teks render.
 
-Tidak ada perubahan pada dialog `.md`, identifier, method, field, scope, atau workflow.
+## Hasil workflow
 
-## Yang belum ditangani
+Run audit setelah commit sebelumnya turun dari 52 menjadi 16 temuan scope. Keenam belas temuan terakhir sudah diverifikasi sebagai internal dan dimasukkan ke allowlist exact-match pada commit ini. Workflow resmi akan menentukan apakah gate sekarang bersih.
 
-- SkillsScreen format routing strings (`\u0001|тёмный`, `пр_\u0001`, dll.) menunggu audit source `SkillsScreen.java`.
-- ID pendek `не надо`, `где хочешь`, `за мной`, `дерево:\u0001` menunggu konfirmasi apakah routing WheelPick atau label UI.
+## Batasan
+
+- Gate tetap melaporkan ribuan kandidat di class luar scope dan resource/dialogue tags yang belum diperiksa manual.
+- Tidak ada klaim seluruh mod 100% Indonesia.
 - Tes langsung Minecraft Fabric 1.21.1 belum dilakukan.
-- Artifact tetap untuk penggunaan pribadi, bukan Release.
+- Artifact hanya untuk penggunaan pribadi.
