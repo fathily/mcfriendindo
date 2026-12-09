@@ -999,7 +999,7 @@
       "literal": "значок;угол",
       "class": "net/donila/friend/client/skills/FightScreen$Веер",
       "file": "net/donila/friend/client/skills/FightScreen$Веер.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "record_descriptor",
       "allowlisted_internal": false
     },
@@ -1007,7 +1007,7 @@
       "literal": "ЕСТЬ",
       "class": "net/donila/friend/client/skills/FightScreen$Вид",
       "file": "net/donila/friend/client/skills/FightScreen$Вид.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1015,7 +1015,7 @@
       "literal": "МОЖНО",
       "class": "net/donila/friend/client/skills/FightScreen$Вид",
       "file": "net/donila/friend/client/skills/FightScreen$Вид.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1023,7 +1023,7 @@
       "literal": "НЕТ",
       "class": "net/donila/friend/client/skills/FightScreen$Вид",
       "file": "net/donila/friend/client/skills/FightScreen$Вид.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1031,7 +1031,7 @@
       "literal": "x0;y0;vx;vy;жизнь;р;цв",
       "class": "net/donila/friend/client/skills/FightScreen$Искра",
       "file": "net/donila/friend/client/skills/FightScreen$Искра.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "record_descriptor",
       "allowlisted_internal": false
     },
@@ -1039,7 +1039,7 @@
       "literal": "a;b;точки",
       "class": "net/donila/friend/client/skills/FightScreen$Связь",
       "file": "net/donila/friend/client/skills/FightScreen$Связь.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "record_descriptor",
       "allowlisted_internal": false
     },
@@ -1047,7 +1047,7 @@
       "literal": "id;ряд;ст;значок;объём;sx;sy;рукX;рукY;веер;поле;нужен;имя;шутка;даёт",
       "class": "net/donila/friend/client/skills/FightScreen$Узел",
       "file": "net/donila/friend/client/skills/FightScreen$Узел.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "record_descriptor",
       "allowlisted_internal": false
     },
@@ -1055,7 +1055,7 @@
       "literal": "табличка",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1063,7 +1063,7 @@
       "literal": "кружки\u0001",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1071,7 +1071,7 @@
       "literal": "Взято",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1079,7 +1079,7 @@
       "literal": "тряска",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1087,7 +1087,7 @@
       "literal": "Можно взять — нужно очко",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1095,7 +1095,7 @@
       "literal": "поломка",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1103,7 +1103,7 @@
       "literal": "Откроется позже",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1111,7 +1111,7 @@
       "literal": "Требуется навык: «\u0001»",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1119,7 +1119,7 @@
       "literal": "цепь",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1127,7 +1127,7 @@
       "literal": "узел-тряска\u0001",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1135,7 +1135,7 @@
       "literal": "узел-ломка\u0001",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1143,7 +1143,7 @@
       "literal": "взял",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1151,7 +1151,7 @@
       "literal": "очко",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1159,7 +1159,7 @@
       "literal": "Бой",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1167,7 +1167,7 @@
       "literal": "м1",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1175,7 +1175,7 @@
       "literal": "Деревянный меч",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1183,7 +1183,7 @@
       "literal": "Боря уже взрослый кот! Пора бы ему научиться пользоваться мечом! Пока игрушечным, но и им можно неплохо так отпинать врага!",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1191,7 +1191,7 @@
       "literal": "Боря научится пользоваться деревянным мечом.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1199,7 +1199,7 @@
       "literal": "м2",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1207,7 +1207,7 @@
       "literal": "Каменный меч",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1215,7 +1215,7 @@
       "literal": "Деревянный был для тренировки. Каменный тяжелее и бьёт больнее. Пора драться по-взрослому!",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1223,7 +1223,7 @@
       "literal": "Боря научится пользоваться каменным мечом.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1231,7 +1231,7 @@
       "literal": "м3",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1239,7 +1239,7 @@
       "literal": "Железный и золотой меч",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1247,7 +1247,7 @@
       "literal": "Настоящее оружие! Железный надёжный, золотой красивый, но быстро ломается. Боря возьмёт тот, что найдётся.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1255,7 +1255,7 @@
       "literal": "Боря научится пользоваться железным и золотым мечом.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1263,7 +1263,7 @@
       "literal": "м4",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1271,7 +1271,7 @@
       "literal": "Алмазный меч",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1279,7 +1279,7 @@
       "literal": "Острый, прочный и очень дорогой! Боря будет начищать его каждый вечер, чтобы блестел.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1287,7 +1287,7 @@
       "literal": "Очки: \u0001",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1295,7 +1295,7 @@
       "literal": "Боря научится пользоваться алмазным мечом.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1303,7 +1303,7 @@
       "literal": "м5",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1311,7 +1311,7 @@
       "literal": "Незеритовый меч",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1319,7 +1319,7 @@
       "literal": "Самый крепкий меч на свете, его не берёт даже лава! Сам Боря такой никогда не скрафтит. Только если ты подаришь.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1327,7 +1327,7 @@
       "literal": "Боря научится пользоваться незеритовым мечом.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1335,7 +1335,7 @@
       "literal": "б1",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1343,7 +1343,7 @@
       "literal": "Кожаная и кольчужная броня",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1351,7 +1351,7 @@
       "literal": "Первая броня Бори! Кожаная мягкая и тёплая, кольчужная звенит при каждом шаге. Уже не так страшно!",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1359,7 +1359,7 @@
       "literal": "Боря научится носить кожаную и кольчужную броню.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1367,7 +1367,7 @@
       "literal": "б2",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1375,7 +1375,7 @@
       "literal": "Железная и золотая броня",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1383,7 +1383,7 @@
       "literal": "Броня как у настоящего воина! Золотая, правда, больше для красоты.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1391,7 +1391,7 @@
       "literal": "Боря научится носить железную и золотую броню.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1399,7 +1399,7 @@
       "literal": "б3",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1407,7 +1407,7 @@
       "literal": "Алмазная броня",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1415,7 +1415,7 @@
       "literal": "Крепкая и красивая! Мобам теперь придётся очень постараться, чтобы Боре было больно.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1423,7 +1423,7 @@
       "literal": "Боря научится носить алмазную броню.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1431,7 +1431,7 @@
       "literal": "б4",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1439,7 +1439,7 @@
       "literal": "твое",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1447,7 +1447,7 @@
       "literal": ". Нагибайся",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1455,7 +1455,7 @@
       "literal": "Незеритовая броня",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1463,7 +1463,7 @@
       "literal": "Самая прочная броня на свете! Сам Боря такую никогда не скрафтит. Только если ты подаришь.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1471,7 +1471,7 @@
       "literal": "Боря научится носить незеритовую броню.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1479,7 +1479,7 @@
       "literal": "лук",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1487,7 +1487,7 @@
       "literal": "Лук",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1495,7 +1495,7 @@
       "literal": "Врага можно бить издалека и не подходить близко! Для Бори это просто мечта.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1503,7 +1503,7 @@
       "literal": "Боря научится стрелять из лука.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1511,7 +1511,7 @@
       "literal": "скелеты",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1519,7 +1519,7 @@
       "literal": "Скелеты",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1527,7 +1527,7 @@
       "literal": "Скелеты целятся всю ночь, а попасть не могут. Боре их даже немного жалко.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1535,7 +1535,7 @@
       "literal": "Боря научится уворачиваться от стрел.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1543,7 +1543,7 @@
       "literal": "крипер",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1551,7 +1551,7 @@
       "literal": "Крипер",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1559,7 +1559,7 @@
       "literal": "Крипера Боря всё ещё боится. Зато придумал свою собственную технику, как победить его и не взорваться! Ну, или подсмотрел у кое-кого.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1567,7 +1567,7 @@
       "literal": "Боря научится побеждать криперов.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1575,7 +1575,7 @@
       "literal": "размах",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1583,7 +1583,7 @@
       "literal": "Размашистый удар",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1591,7 +1591,7 @@
       "literal": "Зачем бить по одному, если можно всех сразу? Зомби, которые пришли толпой, сильно пожалеют!",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1599,7 +1599,7 @@
       "literal": "Боря научится бить с размаху, задевая всех мобов рядом.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1607,7 +1607,7 @@
       "literal": "щит",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1615,7 +1615,7 @@
       "literal": "Щит",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1623,7 +1623,7 @@
       "literal": "Стрелы и удары зомби теперь достаются щиту! А Боря за ним цел и невредим.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1631,7 +1631,7 @@
       "literal": "Боря научится закрываться щитом.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1639,7 +1639,7 @@
       "literal": "прыжок",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1647,7 +1647,7 @@
       "literal": "Удар в прыжке",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1655,7 +1655,7 @@
       "literal": "Секретная техника Бори! Подпрыгнуть, замахнуться и ударить сверху. Только никому не рассказывай!",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1663,7 +1663,7 @@
       "literal": "Боря научится бить в прыжке. Такой удар сильнее обычного.",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1671,7 +1671,7 @@
       "literal": "уголки",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1679,7 +1679,7 @@
       "literal": "значок;угол",
       "class": "net/donila/friend/client/skills/MineScreen$Веер",
       "file": "net/donila/friend/client/skills/MineScreen$Веер.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "record_descriptor",
       "allowlisted_internal": false
     },
@@ -1687,7 +1687,7 @@
       "literal": "ЕСТЬ",
       "class": "net/donila/friend/client/skills/MineScreen$Вид",
       "file": "net/donila/friend/client/skills/MineScreen$Вид.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1695,7 +1695,7 @@
       "literal": "МОЖНО",
       "class": "net/donila/friend/client/skills/MineScreen$Вид",
       "file": "net/donila/friend/client/skills/MineScreen$Вид.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1703,7 +1703,7 @@
       "literal": "НЕТ",
       "class": "net/donila/friend/client/skills/MineScreen$Вид",
       "file": "net/donila/friend/client/skills/MineScreen$Вид.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1711,7 +1711,7 @@
       "literal": "x0;y0;vx;vy;жизнь;р;цв",
       "class": "net/donila/friend/client/skills/MineScreen$Искра",
       "file": "net/donila/friend/client/skills/MineScreen$Искра.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "record_descriptor",
       "allowlisted_internal": false
     },
@@ -1719,7 +1719,7 @@
       "literal": "px;py;цепь;звенья;хватЗа;крюк;кx;кy",
       "class": "net/donila/friend/client/skills/MineScreen$Место",
       "file": "net/donila/friend/client/skills/MineScreen$Место.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "record_descriptor",
       "allowlisted_internal": false
     },
@@ -1727,7 +1727,7 @@
       "literal": "a;b;точки",
       "class": "net/donila/friend/client/skills/MineScreen$Связь",
       "file": "net/donila/friend/client/skills/MineScreen$Связь.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "record_descriptor",
       "allowlisted_internal": false
     },
@@ -1735,7 +1735,7 @@
       "literal": "id;ряд;ст;значок;sx;sy;рукX;рукY;веер;нужен;имя;шутка;даёт",
       "class": "net/donila/friend/client/skills/MineScreen$Узел",
       "file": "net/donila/friend/client/skills/MineScreen$Узел.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "record_descriptor",
       "allowlisted_internal": false
     },
@@ -1743,7 +1743,7 @@
       "literal": "Деревянная кирка",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1751,7 +1751,7 @@
       "literal": "Старая кирка ведьмы так и лежала у Бори без дела. Боря посмотрел, как ты копаешь, и решил попробовать сам!",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1759,7 +1759,7 @@
       "literal": "Боря научится пользоваться деревянной киркой.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1767,7 +1767,7 @@
       "literal": "к2",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1775,7 +1775,7 @@
       "literal": "Каменная и золотая кирка",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1783,7 +1783,7 @@
       "literal": "Каменная кирка крепче старой и берёт уже железо! Золотая копает быстрее всех, но ломается почти сразу.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1791,7 +1791,7 @@
       "literal": "Боря научится пользоваться каменной и золотой киркой.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1799,7 +1799,7 @@
       "literal": "к3",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1807,7 +1807,7 @@
       "literal": "Железная кирка",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1815,7 +1815,7 @@
       "literal": "Настоящая кирка шахтёра! С ней Боре по силам и золото, и алмазы. Главное, не кричать от радости на всю пещеру, когда увидишь эти самые алмазы.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1823,7 +1823,7 @@
       "literal": "Боря научится пользоваться железной киркой.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1831,7 +1831,7 @@
       "literal": "к4",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1839,7 +1839,7 @@
       "literal": "уголки",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1847,7 +1847,7 @@
       "literal": "Алмазная кирка",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1855,7 +1855,7 @@
       "literal": "Кирка из алмазов, чтобы добывать алмазы! Боря так и не понял, как это работает. Но копать ей одно удовольствие.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1863,7 +1863,7 @@
       "literal": "Боря научится пользоваться алмазной киркой.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1871,7 +1871,7 @@
       "literal": "к5",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1879,7 +1879,7 @@
       "literal": "Незеритовая кирка",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1887,7 +1887,7 @@
       "literal": "табличка",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1895,7 +1895,7 @@
       "literal": "Самая крепкая кирка на свете, её не берёт даже лава! Сам Боря такую никогда не скрафтит. Только если ты подаришь.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1903,7 +1903,7 @@
       "literal": "Боря научится пользоваться незеритовой киркой.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1911,7 +1911,7 @@
       "literal": "Сам ходит в шахту",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1919,7 +1919,7 @@
       "literal": "Боря больше не боится темноты! Теперь он сам ходит в шахту, когда ему нужна руда. Или когда ты очень попросишь.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1927,7 +1927,7 @@
       "literal": "кружки\u0001",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1935,7 +1935,7 @@
       "literal": "Боря научится ходить в шахту без тебя, сам или по твоей просьбе.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1943,7 +1943,7 @@
       "literal": "удача1",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1951,7 +1951,7 @@
       "literal": "Удача I",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1959,7 +1959,7 @@
       "literal": "Зачарование «Удача» на Борю почему-то не работает. Но Боря кот, поэтому у него есть своя удача. Не спрашивай, как это работает.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1967,7 +1967,7 @@
       "literal": "Боря научится иногда добывать с блока больше руды.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1975,7 +1975,7 @@
       "literal": "удача2",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1983,7 +1983,7 @@
       "literal": "Удача II",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -1991,7 +1991,7 @@
       "literal": "тряска",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -1999,7 +1999,7 @@
       "literal": "Удача Бори растёт! Руда будто сама просится к нему в лапы.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2007,7 +2007,7 @@
       "literal": "Боря будет чаще добывать с блока больше руды.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2015,7 +2015,7 @@
       "literal": "удача3",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2023,7 +2023,7 @@
       "literal": "поломка",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2031,7 +2031,7 @@
       "literal": "Удача III",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2039,7 +2039,7 @@
       "literal": "Самый везучий кот во всей шахте! Руда у него выпадает двойной так часто, что Боря перестал удивляться.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2047,7 +2047,7 @@
       "literal": "Боря будет ещё чаще добывать с блока больше руды.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2055,7 +2055,7 @@
       "literal": "находки",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2063,7 +2063,7 @@
       "literal": "цепь",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2071,7 +2071,7 @@
       "literal": "Находки",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2079,7 +2079,7 @@
       "literal": "Все коты носят друзьям подарки. Только Боря вместо мышей тащит из шахты кое-что поинтереснее!",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2087,7 +2087,7 @@
       "literal": "узел-тряска\u0001",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2095,7 +2095,7 @@
       "literal": "Боря научится приносить из шахты находки: зачарованные книги, золотые яблоки и пластинки.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2103,7 +2103,7 @@
       "literal": "узел-ломка\u0001",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2111,7 +2111,7 @@
       "literal": "взял",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2119,7 +2119,7 @@
       "literal": "очко",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2127,7 +2127,7 @@
       "literal": "Шахта",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2135,7 +2135,7 @@
       "literal": "сам",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2143,7 +2143,7 @@
       "literal": "Пока очень забаговано",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2151,7 +2151,7 @@
       "literal": "Взято",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2159,7 +2159,7 @@
       "literal": "Откроется сама, в шахте с тобой",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2167,7 +2167,7 @@
       "literal": "Скоро",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2175,7 +2175,7 @@
       "literal": "Можно взять — нужно очко",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2183,7 +2183,7 @@
       "literal": "твое",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2191,7 +2191,7 @@
       "literal": ". Нагибайся",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2199,7 +2199,7 @@
       "literal": "Откроется позже",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2207,7 +2207,7 @@
       "literal": "Требуется навык: «\u0001»",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2215,7 +2215,7 @@
       "literal": "Очки: \u0001",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2223,7 +2223,7 @@
       "literal": "к1",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },

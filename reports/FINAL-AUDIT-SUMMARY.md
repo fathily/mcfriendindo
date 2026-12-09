@@ -11,7 +11,7 @@ real data instead of guessed.
 | classes_scanned | 747 |
 | class_cyrillic_literals | 7806 |
 | class_cyrillic_player_text_unresolved | 5345 |
-| class_cyrillic_in_scope | 357 |
+| class_cyrillic_in_scope | 511 |
 | class_english_candidates | 2 |
 | class_unclassified | 5371 |
 | dialogue_files | 465 |
@@ -61,23 +61,23 @@ vocabulary and are excluded here on purpose.
 | `net/donila/friend/client/skills/Branches` | `Учится драться. Открывает ветку боя.` |
 | `net/donila/friend/client/skills/Branches` | `Ходит с тобой в шахту.` |
 | `net/donila/friend/client/skills/Branches` | `Сам делает себе вещи.` |
-| `net/donila/friend/client/skills/SkillsScreen` | `Откроется позже` |
-| `net/donila/friend/client/wheel/WheelScreen` | `‹ назад` |
-| `net/donila/friend/client/wheel/WheelScreen` | `Выбрано: ` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Просит вернуть своё` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Подбирает своё у печки` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Забирает свою печку` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Делает нагрудник` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Делает поножи` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Делает ботинки` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Делает шлем` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Делает щит` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Берёт блоки из сундука` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Кладёт лишние блоки в сундук` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Собирает саженцы` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Кладёт саженцы в сундук` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Берёт саженцы из сундука` |
-| `net/donila/friend/okno/ДелоСтрокой` | `Сажает рощу` |
+| `net/donila/friend/client/skills/FightScreen` | `кружки` |
+| `net/donila/friend/client/skills/FightScreen` | `Можно взять — нужно очко` |
+| `net/donila/friend/client/skills/FightScreen` | `Откроется позже` |
+| `net/donila/friend/client/skills/FightScreen` | `Требуется навык: «»` |
+| `net/donila/friend/client/skills/FightScreen` | `узел-тряска` |
+| `net/donila/friend/client/skills/FightScreen` | `узел-ломка` |
+| `net/donila/friend/client/skills/FightScreen` | `Деревянный меч` |
+| `net/donila/friend/client/skills/FightScreen` | `Боря уже взрослый кот! Пора бы ему научиться пользоваться мечом! Пока игрушечным, но и им можно неплохо так отпинать врага!` |
+| `net/donila/friend/client/skills/FightScreen` | `Боря научится пользоваться деревянным мечом.` |
+| `net/donila/friend/client/skills/FightScreen` | `Каменный меч` |
+| `net/donila/friend/client/skills/FightScreen` | `Деревянный был для тренировки. Каменный тяжелее и бьёт больнее. Пора драться по-взрослому!` |
+| `net/donila/friend/client/skills/FightScreen` | `Боря научится пользоваться каменным мечом.` |
+| `net/donila/friend/client/skills/FightScreen` | `Железный и золотой меч` |
+| `net/donila/friend/client/skills/FightScreen` | `Настоящее оружие! Железный надёжный, золотой красивый, но быстро ломается. Боря возьмёт тот, что найдётся.` |
+| `net/donila/friend/client/skills/FightScreen` | `Боря научится пользоваться железным и золотым мечом.` |
+| `net/donila/friend/client/skills/FightScreen` | `Алмазный меч` |
+| `net/donila/friend/client/skills/FightScreen` | `Острый, прочный и очень дорогой! Боря будет начищать его каждый вечер, чтобы блестел.` |
 
 ## How to read this
 
