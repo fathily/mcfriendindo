@@ -12,7 +12,9 @@ Safety boundaries:
 - UTF-8 entries used as class/method/field names or descriptors are never touched;
 - dialogue .md files and every non-.class resource are out of scope;
 - duplicate source literals with conflicting targets in the same class are rejected;
-- class files are parsed again after patching before they replace the originals.
+- class files are parsed again after patching before they replace the originals;
+- sources listed in translations/java_literals_optional.json may be missing
+  without failing --require-all; they are still patched if they do appear.
 """
 from __future__ import annotations
 
@@ -26,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TRANSLATIONS = ROOT / "translations" / "java_literals.json"
 SCOPE = ROOT / "translations" / "java_literals_scope.json"
+OPTIONAL = ROOT / "translations" / "java_literals_optional.json"
 REPORT = ROOT / "reports" / "java_literals_patch_report.json"
 
 # tag -> payload size. Tags 5 and 6 consume two constant-pool indexes.
@@ -161,7 +164,7 @@ def matches_prefix(stem: str, prefix: str) -> bool:
     return stem == prefix or stem.startswith(prefix + "$")
 
 
-def load_config() -> tuple[list[dict], list[str]]:
+def load_config() -> tuple[list[dict], list[str], set[str]]:
     raw = json.loads(TRANSLATIONS.read_text(encoding="utf-8"))
     entries = raw.get("entries", [])
     if not isinstance(entries, list) or not entries:
@@ -203,7 +206,25 @@ def load_config() -> tuple[list[dict], list[str]]:
                 raise ValueError(
                     f"entry {item['source']!r} pins class {pinned!r} that is not in java_literals_scope.json"
                 )
-    return cleaned, normalized
+
+    optional_sources: set[str] = set()
+    if OPTIONAL.exists():
+        opt_raw = json.loads(OPTIONAL.read_text(encoding="utf-8"))
+        raw_list = opt_raw.get("optional_sources", [])
+        if not isinstance(raw_list, list):
+            raise ValueError("java_literals_optional.json: optional_sources must be a list")
+        known = {item["source"] for item in cleaned}
+        for src in raw_list:
+            if not isinstance(src, str) or not src:
+                raise ValueError("java_literals_optional.json has an empty source")
+            if src not in known:
+                raise ValueError(
+                    f"java_literals_optional.json lists {src!r} which is not in "
+                    "translations/java_literals.json"
+                )
+            optional_sources.add(src)
+
+    return cleaned, normalized, optional_sources
 
 
 def in_scope(relative: str, prefixes: list[str]) -> bool:
@@ -232,7 +253,7 @@ def main() -> int:
     parser.add_argument("--tree", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--require-all", action="store_true",
-                        help="fail unless every configured source literal is found")
+                        help="fail unless every required source literal is found")
     args = parser.parse_args()
 
     tree = args.tree.resolve()
@@ -240,7 +261,7 @@ def main() -> int:
         print(f"ERROR: class tree not found: {tree}", file=sys.stderr)
         return 2
 
-    entries, prefixes = load_config()
+    entries, prefixes, optional_sources = load_config()
     unique_sources = {item["source"] for item in entries}
     class_files = sorted(tree.rglob("*.class"))
     scoped_files = [p for p in class_files if in_scope(p.relative_to(tree).as_posix(), prefixes)]
@@ -271,17 +292,25 @@ def main() -> int:
         except Exception as exc:
             errors.append({"class": relative, "error": str(exc)})
 
-    missing = [
-        {"source": item["source"], "where": item["where"], "classes": item["classes"]}
-        for item in entries
-        if total[item["source"]] == 0
-    ]
+    missing: list[dict[str, object]] = []
+    optional_missing: list[dict[str, object]] = []
+    for item in entries:
+        if total[item["source"]] != 0:
+            continue
+        bucket = optional_missing if item["source"] in optional_sources else missing
+        bucket.append({
+            "source": item["source"],
+            "where": item["where"],
+            "classes": item["classes"],
+        })
+
     report = {
         "dry_run": args.dry_run,
         "engine": "dependency-free classfile parser",
         "tree": str(tree),
         "configured_entries": len(entries),
         "configured_unique_sources": len(unique_sources),
+        "optional_sources": sorted(optional_sources),
         "scope_prefixes": prefixes,
         "scoped_class_files": len(scoped_files),
         "files_changed": files_changed,
@@ -289,6 +318,7 @@ def main() -> int:
         "matched_unique_sources": sum(1 for source in unique_sources if total[source] > 0),
         "counts_by_source": dict(sorted(total.items())),
         "missing_entries": missing,
+        "optional_missing_entries": optional_missing,
         "errors": errors,
     }
     REPORT.parent.mkdir(parents=True, exist_ok=True)
@@ -298,7 +328,8 @@ def main() -> int:
     print(f"Configured entries: {len(entries)} ({len(unique_sources)} unique sources)")
     print(f"Replacement occurrences: {sum(total.values())}")
     print(f"Matched unique sources: {report['matched_unique_sources']}")
-    print(f"Missing entries: {len(missing)}")
+    print(f"Missing (required) entries: {len(missing)}")
+    print(f"Missing (optional) entries: {len(optional_missing)}")
     print(f"Report: {REPORT}")
 
     if errors:
@@ -309,6 +340,12 @@ def main() -> int:
         for item in missing:
             print(f"MISSING {item['source']!r} ({item.get('where', '?')})", file=sys.stderr)
         return 1
+    if optional_missing:
+        for item in optional_missing:
+            print(
+                f"OPTIONAL MISSING {item['source']!r} ({item.get('where', '?')})",
+                file=sys.stderr,
+            )
     return 0
 
 
