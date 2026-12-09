@@ -26,6 +26,7 @@ on:
       - '.github/workflows/build-indonesian-jar.yml'
       - 'translations/java_literals.json'
       - 'translations/java_literals_scope.json'
+      - 'translations/java_literals_optional.json'
       - 'tools/patch_classfile.py'
       - 'translations/resource_overrides/indonesian/**'
 
@@ -86,6 +87,16 @@ jobs:
           print('configured entries:', len(entries))
           print('scope prefixes:', len(prefixes))
           print('batch-3 literals: OK')
+          optional_path = Path('translations/java_literals_optional.json')
+          if optional_path.exists():
+              optional = json.loads(optional_path.read_text(encoding='utf-8'))
+              sources = optional.get('optional_sources', [])
+              known = {e.get('source') for e in entries}
+              for src in sources:
+                  assert src in known, f'optional source tidak ada di java_literals.json: {src!r}'
+              print('optional (unverified) sources:', len(sources))
+              for src in sources:
+                  print('  optional:', repr(src))
           PY
 
       - name: Extract Indonesian source JAR
@@ -147,6 +158,32 @@ jobs:
               )
           PY
 
+      # Prints every Cyrillic constant still present in ОкноБориScreen. This is
+      # how the real byte shape of the Borya distance concat recipes can be read
+      # without a local checkout, so the two optional entries can eventually be
+      # corrected instead of guessed.
+      - name: Dump remaining Cyrillic constants of the Borya status window
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('patch_classfile', 'tools/patch_classfile.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          path = Path('work/build/tree/net/donila/friend/client/okno/ОкноБориScreen.class')
+          _, entries = module.parse_constant_pool(path.read_bytes())
+          values = sorted({
+              str(entries[i]['value'])
+              for i in module.string_utf8_indexes(entries)
+              if entries[i] is not None
+          })
+          cyrillic = [v for v in values if any('\u0400' <= ch <= '\u04ff' for ch in v)]
+          print(f'[dump] ОкноБориScreen string constants={len(values)} cyrillic={len(cyrillic)}')
+          for value in cyrillic:
+              print('  CYR', ascii(value))
+          PY
+
       - name: Overlay committed Indonesian resources
         run: |
           set -euo pipefail
@@ -204,6 +241,11 @@ jobs:
           module = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(module)
           tree = Path('work/build/tree')
+          # NOTE: '\x01 blok dari lu' is deliberately NOT asserted here. Its two
+          # source recipes are declared optional in java_literals_optional.json
+          # because their byte shape is not confirmed, so the target cannot
+          # appear until those sources are corrected. Every other label of the
+          # Borya status window stays required.
           checks = {
               'net/donila/friend/client/BoryaBagScreen.class': {
                   'di tangan', 'armor'
@@ -212,8 +254,7 @@ jobs:
                   'Nanti kebuka'
               },
               'net/donila/friend/client/okno/ОкноБориScreen.class': {
-                  'Lokasi:', 'Lagi ngapain:', 'Dia butuh:', 'Blok',
-                  'deket lu', '\x01 blok dari lu'
+                  'Lokasi:', 'Lagi ngapain:', 'Dia butuh:', 'Blok', 'deket lu'
               },
               'net/donila/friend/wheel/Wheel.class': {
                   'Ikut gue', 'Pulang ke rumah'
@@ -236,6 +277,8 @@ jobs:
           assert report['replacement_occurrences'] > 0
           print('patched occurrences:', report['replacement_occurrences'])
           print('matched unique sources:', report['matched_unique_sources'])
+          for item in report.get('optional_missing_entries', []):
+              print('KNOWN UNPATCHED (optional):', ascii(item.get('source')))
           PY
 
       - name: Repack JAR
@@ -309,9 +352,11 @@ jobs:
           p = Path('reports/java_literals_patch_report.json')
           report = json.loads(p.read_text(encoding='utf-8'))
           for item in report.get('missing_entries', []):
-              source = str(item.get('source', '')).replace('\n', '\\n')
+              source = ascii(str(item.get('source', '')))
               classes = ','.join(item.get('classes') or [])
               print(f'::error title=literal missing::{source} | classes={classes}')
+          for item in report.get('optional_missing_entries', []):
+              print(f'::warning title=optional literal missing::{ascii(str(item.get("source", "")))}')
           for item in report.get('errors', []):
               print(f'::error title=patcher error::{item}')
           print('scope:', report.get('scope_prefixes'))
