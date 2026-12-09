@@ -1,0 +1,20 @@
+{
+  "_about": "Latin strings that look like English sentences and could reach a player. Language guess is a heuristic and must be confirmed before translating.",
+  "class_literals": [
+    {
+      "literal": "nothing to do",
+      "class": "net/donila/friend/okno/ДелоСтрокой",
+      "file": "net/donila/friend/okno/ДелоСтрокой.class",
+      "in_audited_scope": true,
+      "language_guess": "english_likely"
+    },
+    {
+      "literal": "nothing to do",
+      "class": "net/donila/friend/task/NothingToDo",
+      "file": "net/donila/friend/task/NothingToDo.class",
+      "in_audited_scope": false,
+      "language_guess": "english_likely"
+    }
+  ],
+  "lang_values": []
+}
