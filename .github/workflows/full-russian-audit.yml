@@ -1,0 +1,204 @@
+name: Full JAR Russian Text Audit
+
+# Separate from build-indonesian-jar.yml on purpose: the proven build remains
+# unchanged. This job reconstructs the same final tree, scans all 747 classes
+# and all text resources, gates only confirmed player-text in audited classes,
+# then uploads a private-use artifact plus the complete audit report.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/indonesian-genz-rebuild
+    paths:
+      - '.github/workflows/full-russian-audit.yml'
+      - 'tools/audit_russian.py'
+      - 'tools/patch_classfile.py'
+      - 'translations/java_literals.json'
+      - 'translations/java_literals_extra.json'
+      - 'translations/java_literals_scope.json'
+      - 'translations/java_literals_optional.json'
+      - 'translations/russian_audit_allowlist.json'
+      - 'translations/resource_overrides/indonesian/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcfriend-full-russian-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout requested branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install archive tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip zip
+
+      - name: Validate audit tools
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/patch_classfile.py tools/audit_russian.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for name in (
+              'java_literals.json', 'java_literals_extra.json',
+              'java_literals_scope.json', 'java_literals_optional.json',
+              'russian_audit_allowlist.json',
+          ):
+              path = Path('translations') / name
+              json.loads(path.read_text(encoding='utf-8'))
+              print('[config] valid:', path)
+          PY
+
+      - name: Extract Indonesian source JAR
+        run: |
+          set -euo pipefail
+          rm -rf work/audit dist
+          mkdir -p work/audit/tree dist reports
+          cd work/audit/tree
+          unzip -qo "$GITHUB_WORKSPACE/mcfriend-indonesian-1.0.0.jar"
+          CLASSES=$(find . -name '*.class' | wc -l)
+          DIALOGS=$(find assets/mcfriend/lines -name '*.md' 2>/dev/null | wc -l || true)
+          FILES=$(find . -type f | wc -l)
+          echo "[extract] files=${FILES} classes=${CLASSES} dialogs=${DIALOGS}"
+          test "$CLASSES" -eq 747
+          test "$DIALOGS" -ge 465
+
+      - name: Overlay committed Indonesian resources
+        run: |
+          set -euo pipefail
+          if [ -d extracted/indonesian ]; then
+            cp -a extracted/indonesian/. work/audit/tree/
+            echo '[overlay] extracted/indonesian applied'
+          fi
+          test -d translations/resource_overrides/indonesian
+          cp -a translations/resource_overrides/indonesian/. work/audit/tree/
+          echo '[overlay] permanent override applied last'
+
+      - name: Guard resources before patch
+        run: |
+          set -euo pipefail
+          test "$(find work/audit/tree -name '*.class' | wc -l)" -eq 747
+          test "$(find work/audit/tree/assets/mcfriend/lines -name '*.md' | wc -l)" -ge 465
+          test -f work/audit/tree/assets/mcfriend/lang/id_id.json
+          test -f work/audit/tree/fabric.mod.json
+
+      - name: Dry-run audited class patch
+        run: |
+          set -euo pipefail
+          python3 tools/patch_classfile.py --tree work/audit/tree --dry-run --require-all
+
+      - name: Patch audited class literals
+        run: |
+          set -euo pipefail
+          python3 tools/patch_classfile.py --tree work/audit/tree --require-all
+
+      - name: Preserve Batch 10 Borya distance fix
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('patch_classfile', 'tools/patch_classfile.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          path = Path('work/audit/tree/net/donila/friend/client/okno/ОкноБориScreen.class')
+          _, entries = module.parse_constant_pool(path.read_bytes())
+          values = {
+              str(entries[i]['value'])
+              for i in module.string_utf8_indexes(entries)
+              if entries[i] is not None
+          }
+          for expected in ('\x01\x01 dari lu', ' blok', 'deket lu'):
+              assert expected in values, f'target jarak Borya hilang: {expected!r}'
+          for dead in ('в \x01\x01 от тебя', ' блоке', ' блоках'):
+              assert dead not in values, f'teks jarak Rusia masih ada: {dead!r}'
+          print('[distance] recipe dua-placeholder dan cabang plural: OK')
+          PY
+
+      - name: Full 747-class and resource Russian audit gate
+        run: |
+          set -euo pipefail
+          python3 tools/audit_russian.py \
+            --tree work/audit/tree \
+            --gate-scope \
+            --annotate
+
+      - name: Repack audited JAR
+        run: |
+          set -euo pipefail
+          OUT="$GITHUB_WORKSPACE/dist/MCFriend-Indonesia-GenZ-1.0.0.jar"
+          cd work/audit/tree
+          if [ -f META-INF/MANIFEST.MF ]; then
+            zip -q -X "$OUT" META-INF/MANIFEST.MF
+            zip -q -X -r "$OUT" . -x 'META-INF/MANIFEST.MF'
+          else
+            zip -q -X -r "$OUT" .
+          fi
+          echo "[build] $(stat -c '%s bytes' "$OUT") -> $OUT"
+
+      - name: Validate audited final JAR
+        run: |
+          set -euo pipefail
+          OUT='dist/MCFriend-Indonesia-GenZ-1.0.0.jar'
+          unzip -tq "$OUT"
+          python3 - <<'PY'
+          import json
+          import re
+          import zipfile
+          from pathlib import Path
+          out = Path('dist/MCFriend-Indonesia-GenZ-1.0.0.jar')
+          with zipfile.ZipFile(out) as z:
+              names = set(z.namelist())
+              classes = [n for n in names if n.endswith('.class')]
+              dialogs = [n for n in names if n.startswith('assets/mcfriend/lines/') and n.endswith('.md')]
+              assert len(classes) == 747, len(classes)
+              assert len(dialogs) >= 465, len(dialogs)
+              assert 'fabric.mod.json' in names
+              assert 'assets/mcfriend/lang/id_id.json' in names
+              metadata = json.loads(z.read('fabric.mod.json').decode('utf-8'))
+              assert metadata.get('id') == 'mcfriend'
+              assert metadata.get('name') == 'Borya'
+              assert metadata.get('version') == '1.0.0'
+              assert metadata['depends']['minecraft'] == '~1.21.1'
+              assert metadata['depends']['java'] == '>=21'
+              lang_names = [
+                  'assets/mcfriend/lang/id_id.json',
+                  'assets/mcfriend/lang/en_us.json',
+                  'assets/mcfriend/lang/ru_ru.json',
+              ]
+              langs = {n: json.loads(z.read(n).decode('utf-8')) for n in lang_names}
+              keys = set(langs[lang_names[0]])
+              assert all(set(data) == keys for data in langs.values())
+              placeholder = re.compile(r'%(?:\d+\$)?[sdif]')
+              for key in keys:
+                  expected = placeholder.findall(langs[lang_names[0]][key])
+                  for name in lang_names[1:]:
+                      assert placeholder.findall(langs[name][key]) == expected, (name, key)
+              print('[validate] classes=', len(classes), 'dialogs=', len(dialogs), 'lang_keys=', len(keys))
+          PY
+          sha256sum "$OUT"
+
+      - name: Upload private-use audited JAR and reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcfriend-indonesia-genz-private-use-audited
+          path: |
+            dist/MCFriend-Indonesia-GenZ-1.0.0.jar
+            reports/FULL-RUSSIAN-AUDIT.md
+            reports/russian_audit.json
+            reports/java_literals_patch_report.json
+          if-no-files-found: error
+          retention-days: 14
