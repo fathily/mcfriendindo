@@ -1,10 +1,13 @@
 {
   "_about": "Daftar class yang SUDAH diaudit manual. tools/patch_classfile.py hanya akan menyentuh .class yang path-nya diawali salah satu prefix di bawah. Ini mencegah kata pendek seperti 'Боря', 'Дома', 'Бой', atau 'Спит' ikut terganti di class lain yang mungkin memakainya sebagai kunci logika.",
   "_cara_menambah": "Baca dulu source decompile class tersebut, pastikan literal yang mau diterjemahkan memang tampil ke pemain, baru tambahkan prefix-nya di sini.",
+  "_batch_13": "FightScreen dan MineScreen (skill tree UI): node id ('м1', 'лук', 'шахта', dll.) dan enum/record tetap dipertahankan sebagai internal key. Hanya nama node, lelucon, deskripsi 'belajar apa', dan recipe tooltip yang diterjemahkan.",
   "class_prefixes": [
     "net/donila/friend/client/BoryaBagScreen",
     "net/donila/friend/client/skills/Branches",
     "net/donila/friend/client/skills/BranchScreen",
+    "net/donila/friend/client/skills/FightScreen",
+    "net/donila/friend/client/skills/MineScreen",
     "net/donila/friend/client/skills/SkillBranches",
     "net/donila/friend/client/skills/SkillsScreen",
     "net/donila/friend/client/wheel/WheelScreen",
