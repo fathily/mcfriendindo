@@ -8,6 +8,7 @@
     "net/donila/friend/client/skills/SkillsScreen",
     "net/donila/friend/client/wheel/WheelScreen",
     "net/donila/friend/okno/ДелоСтрокой",
-    "net/donila/friend/wheel/Wheel"
+    "net/donila/friend/wheel/Wheel",
+    "net/donila/friend/client/okno/ОкноБориScreen"
   ]
 }
