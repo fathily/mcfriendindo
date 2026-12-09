@@ -1,0 +1,5 @@
+{
+  "_about": "Cyrillic string literals in audited-scope classes that are proven to be internal logic keys (never rendered to the player). The anti-Russian gate in tools/audit_russian.py ignores exactly these strings. Add an entry only after reading the decompiled source and recording where it is used.",
+  "_format": "internal_literals: list of exact literal strings. Each must be documented in reports/FULL-RUSSIAN-AUDIT.md with class + reason.",
+  "internal_literals": []
+}
