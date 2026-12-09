@@ -21,7 +21,7 @@ on:
       - 'translations/resource_overrides/indonesian/**'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: mcfriend-candidate-audit-${{ github.ref }}
@@ -34,6 +34,8 @@ jobs:
     steps:
       - name: Checkout branch
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -87,6 +89,24 @@ jobs:
               FINAL-AUDIT-SUMMARY.md; do
             test -s "reports/${name}" || { echo "missing report: ${name}" >&2; exit 1; }
           done
+
+      - name: Publish generated reports to branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add \
+            reports/russian_audit_report.json \
+            reports/english_audit_report.json \
+            reports/unclassified_literals.json \
+            reports/dialogue_parser_tokens.json \
+            reports/FINAL-AUDIT-SUMMARY.md
+          if git diff --cached --quiet; then
+            echo '[reports] no generated changes to commit'
+          else
+            git commit -m 'audit: refresh generated candidate reports [skip ci]'
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
 
       - name: Upload candidate reports
         uses: actions/upload-artifact@v4
