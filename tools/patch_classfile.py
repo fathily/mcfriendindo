@@ -8,7 +8,8 @@ rewrites the class file without modifying bytecode or any other structure.
 Safety boundaries:
 - only classes allowed by translations/java_literals_scope.json are scanned;
 - an entry may additionally pin itself to specific classes via "classes";
-- only exact source strings from translations/java_literals.json are replaced;
+- only exact source strings from translations/java_literals.json (and the
+  optional translations/java_literals_extra.json sidecar) are replaced;
 - UTF-8 entries used as class/method/field names or descriptors are never touched;
 - dialogue .md files and every non-.class resource are out of scope;
 - duplicate source literals with conflicting targets in the same class are rejected;
@@ -27,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TRANSLATIONS = ROOT / "translations" / "java_literals.json"
+EXTRA = ROOT / "translations" / "java_literals_extra.json"
 SCOPE = ROOT / "translations" / "java_literals_scope.json"
 OPTIONAL = ROOT / "translations" / "java_literals_optional.json"
 REPORT = ROOT / "reports" / "java_literals_patch_report.json"
@@ -164,25 +166,22 @@ def matches_prefix(stem: str, prefix: str) -> bool:
     return stem == prefix or stem.startswith(prefix + "$")
 
 
-def load_config() -> tuple[list[dict], list[str], set[str]]:
-    raw = json.loads(TRANSLATIONS.read_text(encoding="utf-8"))
-    entries = raw.get("entries", [])
-    if not isinstance(entries, list) or not entries:
-        raise ValueError("translations/java_literals.json has no entries")
-
+def _clean_entries(raw_entries: object, origin: str) -> list[dict]:
+    if not isinstance(raw_entries, list) or not raw_entries:
+        raise ValueError(f"{origin} has no entries")
     cleaned: list[dict] = []
-    for item in entries:
+    for item in raw_entries:
         source = item.get("source")
         target = item.get("target")
         if not isinstance(source, str) or not source:
-            raise ValueError(f"invalid source literal: {source!r}")
+            raise ValueError(f"{origin}: invalid source literal: {source!r}")
         if not isinstance(target, str) or not target:
-            raise ValueError(f"empty/invalid target for {source!r}")
+            raise ValueError(f"{origin}: empty/invalid target for {source!r}")
         pinned = item.get("classes", [])
         if isinstance(pinned, str):
             pinned = [pinned]
         if not isinstance(pinned, list):
-            raise ValueError(f"invalid 'classes' for {source!r}")
+            raise ValueError(f"{origin}: invalid 'classes' for {source!r}")
         cleaned.append({
             "source": source,
             "target": target,
@@ -190,6 +189,20 @@ def load_config() -> tuple[list[dict], list[str], set[str]]:
             "kind": item.get("kind", ""),
             "classes": [normalize_prefix(p) for p in pinned if normalize_prefix(p)],
         })
+    return cleaned
+
+
+def load_config() -> tuple[list[dict], list[str], set[str]]:
+    raw = json.loads(TRANSLATIONS.read_text(encoding="utf-8"))
+    cleaned = _clean_entries(raw.get("entries", []), "translations/java_literals.json")
+
+    # Optional sidecar for verified entries kept out of the big file so parallel
+    # edits to java_literals.json do not collide. Same schema, same checks.
+    if EXTRA.exists():
+        extra_raw = json.loads(EXTRA.read_text(encoding="utf-8"))
+        cleaned += _clean_entries(
+            extra_raw.get("entries", []), "translations/java_literals_extra.json"
+        )
 
     scope_raw = json.loads(SCOPE.read_text(encoding="utf-8"))
     prefixes = scope_raw.get("class_prefixes", [])
@@ -220,7 +233,7 @@ def load_config() -> tuple[list[dict], list[str], set[str]]:
             if src not in known:
                 raise ValueError(
                     f"java_literals_optional.json lists {src!r} which is not in "
-                    "translations/java_literals.json"
+                    "translations/java_literals.json or java_literals_extra.json"
                 )
             optional_sources.add(src)
 
