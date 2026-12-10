@@ -1,9 +1,12 @@
 {
   "_about": "Batch 20 player-facing literals, verified from the complete decompiled call site. Class-pinned; no U+0001 recipes involved.",
-  "_chain": "Task.doing() is player-visible: ОкноБориСостояние.из -> ДелоСтрокой.из builds the status line, and TreeTask.doing returns action.doing() when non-empty. Follow.doing() returns these two constants directly.",
-  "_not_translated": "Follow's 14 'Боря: ...' constants are McFriend.LOGGER.info arguments and stay Russian in latest.log. Follow.name() is not Cyrillic-flagged and is untouched.",
+  "_chain": "Task.doing() is player-visible: ОкноБориСостояние.из -> ДелоСтрокой.из builds the status line, and TreeTask.doing returns action.doing() when non-empty. Follow.doing() returns all four constants directly.",
+  "_scanner_note": "пережидает and рядом were absent from the candidate report because its no-space heuristic labelled them key-like. Complete source review proved they are display values, so they are explicitly patched here.",
+  "_not_translated": "Follow's 14 'Боря: ...' constants are McFriend.LOGGER.info arguments and stay Russian in latest.log. Follow.name() is an internal switch/ДЕЛА key and is untouched.",
   "entries": [
-    {"source":"догоняет тебя","target":"lagi nyusul lu","where":"Follow.doing status in the Borya window","classes":["net/donila/friend/task/Follow"]},
-    {"source":"идёт за тобой","target":"lagi ngikutin lu","where":"Follow.doing status in the Borya window","classes":["net/donila/friend/task/Follow"]}
+    {"source":"пережидает","target":"lagi nunggu bentar","where":"Follow.doing rest status in the Borya window","classes":["net/donila/friend/task/Follow"]},
+    {"source":"догоняет тебя","target":"lagi nyusul lu","where":"Follow.doing catch-up status in the Borya window","classes":["net/donila/friend/task/Follow"]},
+    {"source":"идёт за тобой","target":"lagi ngikutin lu","where":"Follow.doing walking status in the Borya window","classes":["net/donila/friend/task/Follow"]},
+    {"source":"рядом","target":"lagi di deket lu","where":"Follow.doing nearby status in the Borya window","classes":["net/donila/friend/task/Follow"]}
   ]
 }
