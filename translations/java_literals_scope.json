@@ -2,6 +2,7 @@
   "_about": "Daftar class yang SUDAH diaudit manual. tools/patch_classfile.py hanya akan menyentuh .class yang path-nya diawali salah satu prefix di bawah. Ini mencegah kata pendek ikut terganti di class lain yang mungkin memakainya sebagai kunci logika.",
   "_cara_menambah": "Baca source decompile class dan caller-nya, pastikan literal memang tampil ke pemain, baru tambahkan prefix-nya.",
   "_batch_18": "КиркаХозяйки item name/lore, Stamp action bar, TalkCommand chat/test dialogue, dan TalkAction.doing status diaudit dari source lengkap. Parser/routing/logger literals tetap internal.",
+  "_batch_20": "Follow dibaca utuh. Dua return doing() diterjemahkan; 14 literal Боря: lainnya hanya McFriend.LOGGER.info.",
   "class_prefixes": [
     "net/donila/friend/client/BoryaBagScreen",
     "net/donila/friend/client/ChiselRenderer",
@@ -29,6 +30,7 @@
     "net/donila/friend/okno/ОкноБориСервер",
     "net/donila/friend/talk/TalkAction",
     "net/donila/friend/talk/TalkCommand",
+    "net/donila/friend/task/Follow",
     "net/donila/friend/wheel/Wheel",
     "net/donila/friend/client/okno/ОкноБориScreen"
   ]
