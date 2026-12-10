@@ -11,7 +11,7 @@ real data instead of guessed.
 | classes_scanned | 747 |
 | class_cyrillic_literals | 7806 |
 | class_cyrillic_player_text_unresolved | 5294 |
-| class_cyrillic_in_scope | 528 |
+| class_cyrillic_in_scope | 577 |
 | class_english_candidates | 2 |
 | class_unclassified | 5320 |
 | dialogue_files | 465 |
@@ -39,6 +39,10 @@ vocabulary and are excluded here on purpose.
 | Class | Literal |
 |---|---|
 | `net/donila/friend/client/BoryaBagScreen` | `в руке` |
+| `net/donila/friend/client/ChiselRenderer` | `не сломать` |
+| `net/donila/friend/client/ChiselRenderer` | `%.1f тика · %.2f сек` |
+| `net/donila/friend/client/PathDebugRenderer` | `НЕТ ПУТИ` |
+| `net/donila/friend/client/PathDebugRenderer` | `в очереди` |
 | `net/donila/friend/client/PlacedRenderer` | `[дом] %.0f%%, %s — %s%s` |
 | `net/donila/friend/client/PlacedRenderer` | `; стены природные %.0f%%` |
 | `net/donila/friend/client/PlacedRenderer` | `; обжито %.0f%%` |
@@ -74,10 +78,6 @@ vocabulary and are excluded here on purpose.
 | `net/donila/friend/client/skills/FightScreen` | `Боря научится пользоваться деревянным мечом.` |
 | `net/donila/friend/client/skills/FightScreen` | `Каменный меч` |
 | `net/donila/friend/client/skills/FightScreen` | `Деревянный был для тренировки. Каменный тяжелее и бьёт больнее. Пора драться по-взрослому!` |
-| `net/donila/friend/client/skills/FightScreen` | `Боря научится пользоваться каменным мечом.` |
-| `net/donila/friend/client/skills/FightScreen` | `Железный и золотой меч` |
-| `net/donila/friend/client/skills/FightScreen` | `Настоящее оружие! Железный надёжный, золотой красивый, но быстро ломается. Боря возьмёт тот, что найдётся.` |
-| `net/donila/friend/client/skills/FightScreen` | `Боря научится пользоваться железным и золотым мечом.` |
 
 ## How to read this
 

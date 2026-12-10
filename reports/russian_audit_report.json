@@ -63,7 +63,7 @@
       "literal": "не сломать",
       "class": "net/donila/friend/client/ChiselRenderer",
       "file": "net/donila/friend/client/ChiselRenderer.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -71,7 +71,7 @@
       "literal": "%.1f тика · %.2f сек",
       "class": "net/donila/friend/client/ChiselRenderer",
       "file": "net/donila/friend/client/ChiselRenderer.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -199,7 +199,7 @@
       "literal": "НЕТ ПУТИ",
       "class": "net/donila/friend/client/PathDebugRenderer",
       "file": "net/donila/friend/client/PathDebugRenderer.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -207,7 +207,7 @@
       "literal": "ЦЕЛЬ",
       "class": "net/donila/friend/client/PathDebugRenderer",
       "file": "net/donila/friend/client/PathDebugRenderer.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -215,7 +215,7 @@
       "literal": "в очереди",
       "class": "net/donila/friend/client/PathDebugRenderer",
       "file": "net/donila/friend/client/PathDebugRenderer.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2655,7 +2655,7 @@
       "literal": "даль",
       "class": "net/donila/friend/client/КамераПовтора",
       "file": "net/donila/friend/client/КамераПовтора.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2663,7 +2663,7 @@
       "literal": "Камера за Ходоком: вкл, \u0001 бл. Режим наблюдателя: /gamemode spectator",
       "class": "net/donila/friend/client/КамераПовтора",
       "file": "net/donila/friend/client/КамераПовтора.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2671,7 +2671,7 @@
       "literal": "камера",
       "class": "net/donila/friend/client/КамераПовтора",
       "file": "net/donila/friend/client/КамераПовтора.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -2679,7 +2679,7 @@
       "literal": "Камера за Ходоком: выкл",
       "class": "net/donila/friend/client/КамераПовтора",
       "file": "net/donila/friend/client/КамераПовтора.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -2687,7 +2687,7 @@
       "literal": "Камера за Ходоком: вкл, \u0001 бл",
       "class": "net/donila/friend/client/КамераПовтора",
       "file": "net/donila/friend/client/КамераПовтора.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33255,7 +33255,7 @@
       "literal": "записано: %s · %d блоков из %d клеток",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33263,7 +33263,7 @@
       "literal": "начало или цель вне рамки — расширь её",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33271,7 +33271,7 @@
       "literal": "не записалось: \u0001",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33279,7 +33279,7 @@
       "literal": "угол A: \u0001",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33287,7 +33287,7 @@
       "literal": "Рамка: не записалось",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33295,7 +33295,7 @@
       "literal": "[рамка] \u0001",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33303,7 +33303,7 @@
       "literal": "сперва обведи область: два тычка по блокам",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33311,7 +33311,7 @@
       "literal": "%d×%d×%d = %d клеток",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33319,7 +33319,7 @@
       "literal": "сперва проложи маршрут Указкой: шифт-тычок начало, шифт-тычок конец",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33327,7 +33327,7 @@
       "literal": "угол B: %s · коробка %s",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33335,7 +33335,7 @@
       "literal": "коробка великовата: %d клеток, больше %d нельзя",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33343,7 +33343,7 @@
       "literal": "срез-\u0001",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33351,7 +33351,7 @@
       "literal": "Рамка: записан срез {} — {} блоков, коробка {} клеток, начало {}, цель {}",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33359,7 +33359,7 @@
       "literal": "выделение сброшено",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33367,7 +33367,7 @@
       "literal": "Нужны обе точки: ткни в начало, потом в конец",
       "class": "net/donila/friend/item/Gauge",
       "file": "net/donila/friend/item/Gauge.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33375,7 +33375,7 @@
       "literal": "След включён — теперь каждый тик пишется в лог",
       "class": "net/donila/friend/item/Gauge",
       "file": "net/donila/friend/item/Gauge.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33383,7 +33383,7 @@
       "literal": "[мерка] \u0001",
       "class": "net/donila/friend/item/Gauge",
       "file": "net/donila/friend/item/Gauge.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33391,7 +33391,7 @@
       "literal": "След выключен",
       "class": "net/donila/friend/item/Gauge",
       "file": "net/donila/friend/item/Gauge.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33399,7 +33399,7 @@
       "literal": "Финиш: \u0001, длина \u0001 бл. Шифт — поехали",
       "class": "net/donila/friend/item/Gauge",
       "file": "net/donila/friend/item/Gauge.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33407,7 +33407,7 @@
       "literal": "Начинаю заново. Старт: \u0001",
       "class": "net/donila/friend/item/Gauge",
       "file": "net/donila/friend/item/Gauge.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33415,7 +33415,7 @@
       "literal": "Прежний замер прыжка оборван",
       "class": "net/donila/friend/item/Gauge",
       "file": "net/donila/friend/item/Gauge.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33423,7 +33423,7 @@
       "literal": "Нужны обе точки: начало разбега и черта, с которой прыгать",
       "class": "net/donila/friend/item/Gauge",
       "file": "net/donila/friend/item/Gauge.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33431,7 +33431,7 @@
       "literal": "Старт: \u0001. Теперь ткни в конец",
       "class": "net/donila/friend/item/Gauge",
       "file": "net/donila/friend/item/Gauge.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33439,7 +33439,7 @@
       "literal": "Прежний замер оборван",
       "class": "net/donila/friend/item/Gauge",
       "file": "net/donila/friend/item/Gauge.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33447,7 +33447,7 @@
       "literal": "Точка \u0001: \u0001 (шифт — закончить)",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33455,7 +33455,7 @@
       "literal": "ИТОГ РАЗМЕТКИ: прошло {} отрезков из {}, суммарная цена {} тиков",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33463,7 +33463,7 @@
       "literal": "Разметка из \u0001 точек — разбор в логе",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33471,7 +33471,7 @@
       "literal": "=== РАЗМЕТКА ЧЕЛОВЕКА: {} точек ===",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33479,7 +33479,7 @@
       "literal": "ВЫВОД: по частям дорога есть вся. Значит целиком её не находит сам ПОИСК, а не мир.",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33487,7 +33487,7 @@
       "literal": "точка {}: {}",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33495,7 +33495,7 @@
       "literal": "отрезок {} ({} -> {}): {} | {} ходов, цена {}, клеток {}",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33503,7 +33503,7 @@
       "literal": "ВЫВОД: {} отрезков не проходятся и по отдельности. Значит дело в каталоге ходов, а не в поиске.",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33511,7 +33511,7 @@
       "literal": "[разметка] \u0001",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33519,7 +33519,7 @@
       "literal": "Точек уже 16. Заверши шифтом",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33527,7 +33527,7 @@
       "literal": "--- проверка по отрезкам ---",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33535,7 +33535,7 @@
       "literal": "Разметка пуста",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33543,7 +33543,7 @@
       "literal": "Нужно хотя бы две точки",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33855,7 +33855,7 @@
       "literal": "самописец: пишу каждый тик — иди и прыгай",
       "class": "net/donila/friend/item/Recorder",
       "file": "net/donila/friend/item/Recorder.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33863,7 +33863,7 @@
       "literal": "самописец: остановлен, итог в логе",
       "class": "net/donila/friend/item/Recorder",
       "file": "net/donila/friend/item/Recorder.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },

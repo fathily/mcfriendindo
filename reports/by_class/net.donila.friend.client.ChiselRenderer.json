@@ -1,7 +1,7 @@
 {
   "class": "net/donila/friend/client/ChiselRenderer",
   "decompiled_source": "decompiled/indonesian/net/donila/friend/client/ChiselRenderer.java",
-  "in_audited_scope": false,
+  "in_audited_scope": true,
   "client_package": true,
   "unresolved_count": 2,
   "literals": [
