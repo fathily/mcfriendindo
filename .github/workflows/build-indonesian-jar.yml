@@ -26,6 +26,7 @@ on:
       - '.github/workflows/build-indonesian-jar.yml'
       - 'translations/java_literals.json'
       - 'translations/java_literals_extra.json'
+      - 'translations/java_literals_batch*.json'
       - 'translations/java_literals_scope.json'
       - 'translations/java_literals_optional.json'
       - 'tools/patch_classfile.py'
