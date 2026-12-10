@@ -14,7 +14,8 @@
     "decompiled/indonesian/net/donila/friend/item/Marker.java",
     "decompiled/indonesian/net/donila/friend/talk/TalkPanel.java",
     "decompiled/indonesian/net/donila/friend/talk/TalkAction.java",
-    "decompiled/indonesian/net/donila/friend/talk/TalkCommand.java"
+    "decompiled/indonesian/net/donila/friend/talk/TalkCommand.java",
+    "decompiled/indonesian/net/donila/friend/item/Stamp.java"
   ],
   "_reasons": {
     "task_ids": "First Map.entry argument in ДелоСтрокой.ДЕЛА; looked up by Task.name().",
@@ -26,7 +27,8 @@
     "frame_internal": "срез-U+0001 is a generated Cut filename, not rendered. The Рамка:* lines are direct McFriend.LOGGER.info/warn calls; the corresponding player action-bar strings are separate constants and are translated.",
     "marker_log": "Marker.report passes these exact seven strings only to McFriend.LOGGER.info. Marker.say action-bar constants are separate and translated.",
     "talkpanel_internal": "TalkPanel builds a dev-only HTTP panel (gated behind isDevelopmentEnvironment()). The JSON-field fragments feed the alive() JSON response; the Речь:/Внимание: lines are McFriend.LOGGER.info/warn; нечего говорить, страница не нашлась, не тот вид are HTTP response bodies seen only in the debug browser; Вода — у края... is a JSON label value. None reach an in-game Text component.",
-    "talkaction_internal": "TalkAction: the two Боря: «{}» — за брошенным lines and the three giveUp() args (вещь пропала, иду слишком долго, ноги встали...) are McFriend.LOGGER.info only. дал вещь is an answer sentinel compared via .equals. говорить через ЛЛМ is a who.switched(...) routing key (also used by TalkCommand). The doing() status strings are deliberately NOT allowlisted pending a traced caller."
+    "talkaction_internal": "TalkAction: the two Боря: «{}» — за брошенным lines and the three giveUp() args (вещь пропала, иду слишком долго, ноги встали...) are McFriend.LOGGER.info only. дал вещь is an answer sentinel compared via .equals. говорить через ЛЛМ is a who.switched(...) routing key (also used by TalkCommand). The doing() status strings (ждёт ответа, идёт за брошенным, говорит) are player-visible and translated in java_literals_batch18.json, not allowlisted.",
+    "stamp_logger": "Stamp.put passes 'Оттиск: {} — {} блоков в {}' only to McFriend.LOGGER.info(new Object[]{...}). The varargs Object[] call is why the bytecode logger detector misses it. Player action-bar text in Stamp is a separate set of constants, translated in java_literals_batch18.json. Stamp JSON keys (мир, блоки, м, состояние, поиск, старт, цель), the след- filename prefix and the Z:/polygon/следы path are key_like/internal and need no allowlist entry."
   },
   "internal_literals": [
     "ходить за мной", "добыть дерево", "нести кровать", "враг атакует", "вылез из воды", "отдаёт обратно", "поднимает, что ты бросил", "ворчит на тебя", "сказать тебе", "разобрать стройку", "копает себе землю", "рубит себе дерево", "делает топор", "делает кирку", "делает лопату", "делает мотыгу", "делает меч", "идёт за камнем", "копает себе камень", "просит булыжник", "берёт булыжник из сундука", "берёт дерево из сундука", "кладёт дерево в сундук", "берёт инструмент из сундука", "ставит верстак", "забирает свой верстак", "делает себе вещи", "идёт за деревом", "просит дерево", "берёт железо из сундука", "берёт топливо из сундука", "просит железо", "ставит печку", "плавит железо", "выполняет приказ", "без сознания", "собирает саженцы", "кладёт саженцы в сундук", "берёт саженцы из сундука", "сажает рощу", "идёт домой", "ждёт у входа", "в своей шахте", "в обмороке", "делает поножи", "делает ботинки", "делает шлем", "делает щит", "берёт блоки из сундука", "кладёт лишние блоки в сундук", "просит вернуть", "подбирает своё у печки", "забирает свою печку", "делает нагрудник",
@@ -58,6 +60,8 @@
 
     "\",\"группа\":\"", "\",\"зовут\":\"", "\",\"смотреть\":", ",\"встреч\":", ",\"молчит\":", ",\"реплик\":", ",\"сброс\":", "{\"вид\":\"", "Внимание: велено посмотреть на «{}»", "Внимание: встречи с «{}» сброшены", "Вода — у края, плюхнулся, вылез", "Речь, окно на этом компьютере: http://127.0.0.1:{}/", "Речь, окно с телефона (тот же вайфай): http://{}:{}/", "Речь: Боря {} говорит «{}» голосом «{}»", "Речь: из окна пришло «{}»", "Речь: окно не поднялось, свободного порта не нашлось", "не тот вид", "нечего говорить", "страница не нашлась",
 
-    "Боря: «{}» — за брошенным не пошёл: {}", "Боря: «{}» — за брошенным: {}", "вещь пропала", "говорить через ЛЛМ", "дал вещь", "иду слишком долго", "ноги встали, а до вещи не добрались"
+    "Боря: «{}» — за брошенным не пошёл: {}", "Боря: «{}» — за брошенным: {}", "вещь пропала", "говорить через ЛЛМ", "дал вещь", "иду слишком долго", "ноги встали, а до вещи не добрались",
+
+    "Оттиск: {} — {} блоков в {}"
   ]
 }
