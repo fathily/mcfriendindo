@@ -1,0 +1,15 @@
+{
+  "class": "net/donila/friend/task/Sights$Примета",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Sights.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 6,
+  "literals": [
+    "на вещь",
+    "на воду",
+    "на листву",
+    "на руду",
+    "на свет",
+    "на цветок"
+  ]
+}

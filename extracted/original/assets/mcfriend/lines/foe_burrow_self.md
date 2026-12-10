@@ -1,0 +1,17 @@
+# From the burrow: home is close, running by himself
+взгляд радость
+1. Thanks for coming! I'm going home, it's not far. [тебе]
+2. Home isn't far, I'll run there myself! [тебе]
+3. I'm going home! No need to walk me, I'll get there myself. [тебе]
+4. Phew, I'm out! I'll run home. [тебе]
+5. You came for me! Thanks, I'll take it from here. [тебе]
+6. I'm going home while it's quiet! [тебе]
+7. While there are no mean ones around, I'll run home! [тебе]
+8. Thanks! I can run home myself. [тебе]
+9. It's not far, don't walk me! [тебе]
+10. That's it, running home! You take care of yourself too. [тебе]
+11. Thanks for finding me! I'm going home. [тебе]
+12. Enough sitting in a burrow, I'm going home! [тебе]
+13. I'm off home! Thanks for coming! [тебе]
+14. Don't worry, home isn't far. [тебе]
+15. I'm going home! And don't you stay out long either. [тебе]

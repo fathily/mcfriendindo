@@ -1,0 +1,14 @@
+{
+  "class": "net/donila/friend/task/ЗапасДерева",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/ЗапасДерева.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 5,
+  "literals": [
+    "Боря: добыча — деревьев нет, в поход не раньше {}",
+    "Боря: добыча — камня до 64 блоков от дома нет, не ищу до {}",
+    "Боря: добыча — нужно {} (было {})",
+    "Боря: добыча — ты дал {} {}, досок было {}",
+    "Боря: добыча — ты дал камня {} {}, у меня теперь {}"
+  ]
+}

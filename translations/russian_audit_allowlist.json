@@ -1,0 +1,84 @@
+{
+  "_about": "Cyrillic literals proven to be internal logic, routing, texture-cache keys, animation/sound markers, generated file names, dev-only debug overlays, or logger-only lines. Exact-match allowlist only; no wildcard or global Cyrillic bypass.",
+  "_verified_from": [
+    "decompiled/indonesian/net/donila/friend/okno/ДелоСтрокой.java",
+    "decompiled/indonesian/net/donila/friend/wheel/Wheel.java",
+    "decompiled/indonesian/net/donila/friend/client/skills/SkillsScreen.java",
+    "decompiled/indonesian/net/donila/friend/client/McFriendClient.java",
+    "decompiled/indonesian/net/donila/friend/client/Tracer.java",
+    "decompiled/indonesian/net/donila/friend/client/MarkScreen.java",
+    "decompiled/indonesian/net/donila/friend/talk/Bubble.java",
+    "decompiled/indonesian/net/donila/friend/client/FrameMeter.java",
+    "decompiled/indonesian/net/donila/friend/client/WalkerWatch.java",
+    "decompiled/indonesian/net/donila/friend/item/Frame.java",
+    "decompiled/indonesian/net/donila/friend/item/Marker.java",
+    "decompiled/indonesian/net/donila/friend/talk/TalkPanel.java",
+    "decompiled/indonesian/net/donila/friend/talk/TalkAction.java",
+    "decompiled/indonesian/net/donila/friend/talk/TalkCommand.java",
+    "decompiled/indonesian/net/donila/friend/item/Stamp.java",
+    "decompiled/indonesian/net/donila/friend/task/Follow.java"
+  ],
+  "_reasons": {
+    "task_ids": "First Map.entry argument in ДелоСтрокой.ДЕЛА; looked up by Task.name().",
+    "wheel_keys": "WheelPick/protocol/folder/dialogue lookup values, never rendered as labels.",
+    "skills_keys": "SkillArt texture/cache keys and split/color control recipes, never drawn as text.",
+    "skill_markers": "кружки/узел-ломка/узел-тряска + trailing U+0001: FightScreen/MineScreen animation timeline and cache keys from SkillClip, not drawn text.",
+    "logger": "Exact McFriend.LOGGER message constants; server/client console only unless separately used by player UI.",
+    "dev_debug": "McFriendClient toggles gated behind isDevelopmentEnvironment() or dev-only keybinds; never shown in normal play.",
+    "frame_internal": "срез-U+0001 is a generated Cut filename, not rendered. The Рамка:* lines are direct McFriend.LOGGER.info/warn calls; the corresponding player action-bar strings are separate constants and are translated.",
+    "marker_log": "Marker.report passes these exact seven strings only to McFriend.LOGGER.info. Marker.say action-bar constants are separate and translated.",
+    "talkpanel_internal": "TalkPanel builds a dev-only HTTP panel (gated behind isDevelopmentEnvironment()). The JSON-field fragments feed the alive() JSON response; the Речь:/Внимание: lines are McFriend.LOGGER.info/warn; нечего говорить, страница не нашлась, не тот вид are HTTP response bodies seen only in the debug browser; Вода — у края... is a JSON label value. None reach an in-game Text component.",
+    "talkaction_internal": "TalkAction: the two Боря: «{}» — за брошенным lines and the three giveUp() args (вещь пропала, иду слишком долго, ноги встали...) are McFriend.LOGGER.info only. дал вещь is an answer sentinel compared via .equals. говорить через ЛЛМ is a who.switched(...) routing key (also used by TalkCommand). The doing() status strings (ждёт ответа, идёт за брошенным, говорит) are player-visible and translated in java_literals_batch18.json, not allowlisted.",
+    "stamp_logger": "Stamp.put passes 'Оттиск: {} — {} блоков в {}' only to McFriend.LOGGER.info(new Object[]{...}). The varargs Object[] call is why the bytecode logger detector misses it. Player action-bar text in Stamp is a separate set of constants, translated in java_literals_batch18.json. Stamp JSON keys (мир, блоки, м, состояние, поиск, старт, цель), the след- filename prefix and the Z:/polygon/следы path are key_like/internal and need no allowlist entry.",
+    "follow_logger": "Follow: all 14 'Боря: ...' constants are sole arguments of McFriend.LOGGER.info in вперёдВТоннеле(), begin(), tick(), отпустить(), отстал(), onTheWay(), ноги()/aimAt(). Byte-exact text taken from reports/by_class/net.donila.friend.task.Follow.json. The player sees a separate translation key (mcfriend.follow.tired via method_43469) and Remark/Lines dialogue, never these constants. Follow.doing() display strings are translated in java_literals_batch20.json, not allowlisted."
+  },
+  "internal_literals": [
+    "ходить за мной", "добыть дерево", "нести кровать", "враг атакует", "вылез из воды", "отдаёт обратно", "поднимает, что ты бросил", "ворчит на тебя", "сказать тебе", "разобрать стройку", "копает себе землю", "рубит себе дерево", "делает топор", "делает кирку", "делает лопату", "делает мотыгу", "делает меч", "идёт за камнем", "копает себе камень", "просит булыжник", "берёт булыжник из сундука", "берёт дерево из сундука", "кладёт дерево в сундук", "берёт инструмент из сундука", "ставит верстак", "забирает свой верстак", "делает себе вещи", "идёт за деревом", "просит дерево", "берёт железо из сундука", "берёт топливо из сундука", "просит железо", "ставит печку", "плавит железо", "выполняет приказ", "без сознания", "собирает саженцы", "кладёт саженцы в сундук", "берёт саженцы из сундука", "сажает рощу", "идёт домой", "ждёт у входа", "в своей шахте", "в обмороке", "делает поножи", "делает ботинки", "делает шлем", "делает щит", "берёт блоки из сундука", "кладёт лишние блоки в сундук", "просит вернуть", "подбирает своё у печки", "забирает свою печку", "делает нагрудник",
+    "за мной", "не надо", "где хочешь", "дерево:\u0001",
+    "и\u0001", "\u0001|тёмный", "\u0001|белый", "значок\u0001\u0001", "пр_\u0001", "куб_\u0001", "\u0001|т", "з\u0001", "\u0001|к", "к\u0001", "|тёмный", "ошейник\u0001", "ч_\u0001",
+    "кружки\u0001", "узел-ломка\u0001", "узел-тряска\u0001",
+
+    "[глаза] показ фильтров включён", "[глаза] показ фильтров выключен", "[дом] поставленное игроком", "[дом] примерная зона", "[дом] скрыто", "[маршрут] выключено", "[маршрут] плитки", "[маршрут] плитки с номерами", "[маршруты] показ включён", "[маршруты] показ выключен",
+
+    " С ГОЛОВОЙ", " тик        x       y       z   вперёд    вверх  клавиши   состояние            погр  воздух", "%s, воздуха ушло %d", "(предел {} тиков — выключаю сама)", "=== РАЗБОР ПО КУСКАМ ===", "=== СЛЕЖКА ВКЛЮЧЕНА ===", "=== СЛЕЖКА ВЫКЛЮЧЕНА, тиков {} ===", "ПОЛЁТ %d: %d тиков, вперёд %.2f, спустился на %.2f, падал %.2f (урон %d), отрыв %s", "С ПРЫЖКОМ", "без прыжка", "до %.2f", "плыл поверху", "по суше", "полётов не было — с земли не сходил", "режим плаванья ВКЛЮЧАЛСЯ",
+    "ОТМЕТКА {} | ==== нажал клавишу, {} ====",
+    "КАДР ЗАСТРЯЛ: {} мс{}", " — это уже видно невооружённым глазом", "ЗА МИНУТУ: застреваний {}, самое долгое {} мс", "У КЛИЕНТА ЗАМИНКА: шаг {} при обычных {}", "У КЛИЕНТА РЫВОК ВДОГОНКУ: шаг {} при обычных {}", "ЗА МИНУТУ у клиента: рывков {}",
+
+    "срез-\u0001",
+    "Рамка: записан срез {} — {} блоков, коробка {} клеток, начало {}, цель {}",
+    "Рамка: не записалось",
+
+    "=== РАЗМЕТКА ЧЕЛОВЕКА: {} точек ===",
+    "точка {}: {}",
+    "--- проверка по отрезкам ---",
+    "отрезок {} ({} -> {}): {} | {} ходов, цена {}, клеток {}",
+    "ИТОГ РАЗМЕТКИ: прошло {} отрезков из {}, суммарная цена {} тиков",
+    "ВЫВОД: по частям дорога есть вся. Значит целиком её не находит сам ПОИСК, а не мир.",
+    "ВЫВОД: {} отрезков не проходятся и по отдельности. Значит дело в каталоге ходов, а не в поиске.",
+
+    "Боря: колесо — «Добудь дерева», а он злится: не пойду", "Боря: колесо — «Добудь дерева», а сил нет: пока не отдохнёт, кнопка серая", "Боря: колесо — «Добудь дерева», а на улице дождь: до конца дождя кнопка серая", "Боря: колесо — «Добудь дерева»{}", "Боря: колесо — «Иди за мной» посреди «Найди еды»: отдам, что добыл, и пойду", "Боря: колесо — «Сходи в шахту» в дождь: подожду и пойду сам, когда кончится", "Боря: колесо — «Иди домой»", "Боря: своя шахта осталась далеко ({} бл, вход {}): выкопаю новую", "Боря: колесо — «Сходи в шахту»: норма {} блоков руды, своя шахта {}", "Боря: колесо — «{}»", "Боря: колесо — «Добудь дерева», а рядом злой: сейчас опасно", "Боря: колесо — «Найди еды», а на улице дождь: не пойду, до конца дождя кнопка серая", "Боря: колесо — «Найди еды», а сил нет: пока не отдохнёт, кнопка серая", "Боря: колесо — «Найди еды»", "Боря: колесо — «{}» уже нельзя", "Боря: колесо — «Иди за мной», а ты в шахте и навыка шахты нет: не полезу", "Боря: колесо — «Иди за мной», а он злится: не пойду", "Боря: колесо — «Иди за мной», а сил нет: не пойду, пока не отдохну", "Боря: колесо — «Иди за мной» посреди похода в шахту: поднимусь, отдам, что накопал, и пойду ({} из {})", "Боря: колесо — «Иди за мной» посреди дров: отдам, что успел, и пойду ({}/{})", "Боря: колесо — «Найди еды», а он злится: не пойду",
+
+    "Боря: фраза {} — «{}» ({}{}, {})", "Боря: фраза не сказана — отошёл от места на {} бл, а говорить её не дальше {}", "Боря: фраза тебе не сказана — 5 с не видел тебя", "ждёт очереди", "ждёт, пока увидит тебя", "не сказана: дома, тебя рядом нет", "выброшена из очереди (дело кончилось)", "выброшена из очереди (замолчал)", "выброшена, ждала тебя (дело кончилось)", "выброшена, ждала тебя (замолчал)", "оборвана (дело кончилось)", "оборвана (замолчал)", "фраза: \u0001",
+
+    "\",\"группа\":\"", "\",\"зовут\":\"", "\",\"смотреть\":", ",\"встреч\":", ",\"молчит\":", ",\"реплик\":", ",\"сброс\":", "{\"вид\":\"", "Внимание: велено посмотреть на «{}»", "Внимание: встречи с «{}» сброшены", "Вода — у края, плюхнулся, вылез", "Речь, окно на этом компьютере: http://127.0.0.1:{}/", "Речь, окно с телефона (тот же вайфай): http://{}:{}/", "Речь: Боря {} говорит «{}» голосом «{}»", "Речь: из окна пришло «{}»", "Речь: окно не поднялось, свободного порта не нашлось", "не тот вид", "нечего говорить", "страница не нашлась",
+
+    "Боря: «{}» — за брошенным не пошёл: {}", "Боря: «{}» — за брошенным: {}", "вещь пропала", "говорить через ЛЛМ", "дал вещь", "иду слишком долго", "ноги встали, а до вещи не добрались",
+
+    "Оттиск: {} — {} блоков в {}",
+
+    "Боря: в тоннеле встал сбоку, {} — пропускаю тебя",
+    "Боря: в тоннеле ты встал — встал и я",
+    "Боря: в тоннеле ты идёшь на меня — иду к выходу первым, {}",
+    "Боря: в тоннеле ты идёшь на меня — отхожу в сторону, {}, пропущу тебя",
+    "Боря: догоняю тебя — ты в {} бл",
+    "Боря: дороги к тебе нет, через {} с телепорт",
+    "Боря: за тобой не поспеть, пережду (за минуту ближе на {} бл)",
+    "Боря: иду за тобой",
+    "Боря: места у тебя нет — строю столб к тебе, в {}",
+    "Боря: минуту иду за тобой, стал ближе на {} бл — иду дальше",
+    "Боря: под землёй дорога к тебе дольше {} с — как «дороги нет», телепорт",
+    "Боря: ты в другом мире — к тебе не иду",
+    "Боря: ты остановился — «иди за мной» выключилась, живу рядом сам",
+    "Боря: ты убежал — отстал, за тобой больше не иду (ты в {} бл)"
+  ]
+}

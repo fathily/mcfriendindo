@@ -1,0 +1,17 @@
+# Из норы: дом близко, бегу сам
+взгляд радость
+1. Makasih sudah datang! Aku pulang, nggak jauh dari sini. [тебе]
+2. Rumah nggak jauh, aku lari sendiri! [тебе]
+3. Aku pulang! Nggak usah diantar, aku jalan sendiri. [тебе]
+4. Fiuh, sudah keluar! Aku lari pulang. [тебе]
+5. Kamu datang menjemputku! Makasih, selanjutnya aku sendiri. [тебе]
+6. Aku pulang selagi sepi! [тебе]
+7. Selagi nggak ada yang jahat, aku lari pulang! [тебе]
+8. Makasih! Sampai rumah aku bisa lari sendiri. [тебе]
+9. Nggak jauh dari sini, jangan diantar! [тебе]
+10. Sudah, aku lari pulang! Kamu juga jaga diri. [тебе]
+11. Makasih sudah menemukanku! Aku pulang. [тебе]
+12. Cukup duduk di lubang, aku pulang! [тебе]
+13. Aku lari pulang! Makasih sudah datang! [тебе]
+14. Tenang aja, rumah nggak jauh. [тебе]
+15. Aku pulang! Kamu juga jangan lama-lama jalan. [тебе]

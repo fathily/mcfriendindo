@@ -1,0 +1,17 @@
+# Лопата не по силам
+взгляд вопрос
+1. Yang seperti ini aku belum bisa. Nih, kukembalikan. [взгляд вопрос] [тебе]
+2. Gimana cara menggali pakai ini? Pegang dulu. [взгляд вопрос] [тебе]
+3. Aku masih menggali pakai tangan. Nih. [взгляд обычный] [тебе] [деревянная]
+4. Yang kayu aja belum bisa. Nih. [взгляд грусть] [тебе] [деревянная]
+5. Ini sekop? Kukira tongkat apaan. Nih. [взгляд удивление] [тебе] [деревянная]
+6. Yang batu? Berat banget. Nih, kukembalikan. [взгляд удивление] [тебе] [каменная]
+7. Pakai yang batu, kakiku sendiri bisa kena. Nih. [взгляд испуг] [тебе] [каменная]
+8. Besi? Itu buat yang sudah bisa. Nih. [взгляд обычный] [тебе] [железная]
+9. Sekop yang bagus. Tapi penggali dariku masih jelek. Nih. [взгляд грусть] [тебе] [железная]
+10. Emas? Sayang kalau dipakai menggali tanah. Nih. [взгляд прищур] [тебе] [золотая]
+11. Berkilau banget! Aku takut menggoresnya. Nih, kukembalikan. [взгляд испуг] [тебе] [золотая]
+12. Berlian? Buatku menggali pakai itu masih terlalu dini. Nih. [взгляд удивление] [тебе] [алмазная]
+13. Jangan dong! Sekop berlian cuma buat menggali harta karun. Nih. [взгляд удивление] [тебе] [алмазная]
+14. Sekop dari neraka? Aku takut pakai itu. Nih. [взгляд испуг] [тебе] [незеритовая]
+15. Yang begini cuma ahlinya yang bisa pakai. Nih. [взгляд прищур] [тебе] [незеритовая]

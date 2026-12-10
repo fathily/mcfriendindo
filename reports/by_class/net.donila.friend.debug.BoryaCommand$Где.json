@@ -1,0 +1,15 @@
+{
+  "class": "net/donila/friend/debug/BoryaCommand$Где",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/debug/BoryaCommand.java",
+  "in_audited_scope": true,
+  "client_package": false,
+  "unresolved_count": 6,
+  "literals": [
+    "в доме Бори",
+    "за Борей, с дальней от тебя стороны",
+    "за спиной у Бори",
+    "перед Борей",
+    "рядом с тобой",
+    "у тебя за спиной"
+  ]
+}

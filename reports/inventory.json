@@ -1,0 +1,28 @@
+{
+  "original": {
+    ".class": 747,
+    ".md": 465,
+    ".png": 319,
+    ".json": 20,
+    ".ogg": 14,
+    ".mcmeta": 10,
+    ".txt": 2,
+    "(no ext)": 1,
+    ".fsh": 1,
+    ".vsh": 1,
+    ".mf": 1
+  },
+  "indonesian": {
+    ".class": 747,
+    ".md": 465,
+    ".png": 319,
+    ".json": 21,
+    ".ogg": 14,
+    ".mcmeta": 10,
+    ".txt": 2,
+    "(no ext)": 1,
+    ".fsh": 1,
+    ".vsh": 1,
+    ".mf": 1
+  }
+}

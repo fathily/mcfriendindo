@@ -1,0 +1,12 @@
+{
+  "class": "net/donila/friend/debug/TickMeter",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/debug/TickMeter.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 3,
+  "literals": [
+    "НЕ МЫ — игра",
+    "ТИК РАСТЯНУЛСЯ: {} мс (норма {}) | поиск пути {} мс за {} раз | виноват {}",
+    "мы, и это перебор"
+  ]
+}

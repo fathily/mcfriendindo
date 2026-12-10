@@ -1,0 +1,23 @@
+# Кровать стала его
+взгляд радость
+голос спокойно
+1. Punyaku? Beneran punyaku? Makasih! [колесом]
+2. Kasur sendiri! Ini baru mantap. [колесом]
+3. Hore, aku punya kasur! [колесом]
+4. Bagus. Kuambil. [колесом]
+5. Aku bakal tidur di sini. Tiap malam. [колесом]
+6. Akhirnya punya tempat sendiri. [колесом]
+7. Empuk? Nanti malam kucoba. [колесом]
+8. Makasih. Nggak bakal kukasih ke siapa-siapa. Ya, kalau kamu mungkin boleh. [тебе] [колесом]
+9. Kuingat. Ini kasurku. [колесом]
+10. Kasur sendiri itu hampir kayak rumah sendiri. [колесом]
+11. Oh, kasur kedua. Ini buat aku, kan? [сам]
+12. Kasur buat aku? Sudah kuduga. [сам]
+13. Kamu pasang kasur. Kuambil ya. [тебе] [сам]
+14. Dua kasur - satu punyamu, satu punyaku. Adil. [тебе] [сам]
+15. Yang ini punyaku, ya? Iya. Sudah kuputuskan. [сам]
+16. Kasur baru! Ini punyaku! [сам]
+17. Sudah kuduga kamu nggak bakal lupain aku. [тебе] [сам]
+18. Tempat yang bagus. Aku tidur di sini. [сам]
+19. Makasih buat kasurnya. Aku sadar, kok. [тебе] [сам]
+20. Sekarang aku punya tempat tidur. [сам]

@@ -1,0 +1,16 @@
+# Не убежать: щит от крипера
+взгляд испуг
+1. Perisai! Cepat perisai! [взгляд испуг]
+2. Aku berlindung! [взгляд испуг]
+3. Semoga kuat! [взгляд испуг]
+4. Ya ampun! [взгляд испуг]
+5. Nggak bisa kabur! Perisai! [взгляд испуг]
+6. Bertahanlah, perisai! [взгляд настороженный]
+7. Aduh-aduh-aduh, aku berlindung! [взгляд испуг]
+8. Sembunyi di balik perisai! [взгляд испуг]
+9. Nah, aku bertahan! [взгляд настороженный]
+10. Asal jangan kena aku! [взгляд испуг]
+11. Perisai, jangan mengecewakan! [взгляд настороженный]
+12. Nggak ada tempat buat lari! [взгляд испуг]
+13. Ayo, ayo, perisai! [взгляд настороженный]
+14. Sebentar lagi meledak! [взгляд испуг]

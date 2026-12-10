@@ -1,0 +1,11 @@
+{
+  "class": "net/donila/friend/task/КСундуку",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/КСундуку.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 2,
+  "literals": [
+    "Боря: инвентарь — до сундука {} не дошёл",
+    "Боря: инвентарь — положил лишнее в сундук {}: {} шт., лишнего осталось мест {}"
+  ]
+}

@@ -1,0 +1,22 @@
+# Takes on “Get some wood”
+взгляд радость
+голос спокойно
+1. I'll bring it right away! [взгляд обычный] [тебе]
+2. One sec, it'll all be done! [взгляд обычный] [тебе]
+3. Off to chop! [взгляд обычный] [тебе]
+4. Consider it done. [взгляд обычный] [тебе]
+5. Already running. [взгляд обычный] [тебе]
+6. Firewood? I'll be quick. [взгляд обычный] [тебе]
+7. Okay! Back soon. [взгляд обычный] [тебе]
+8. Got it. I'll chop. [взгляд обычный] [тебе]
+9. Yep! I'll bring plenty. [взгляд обычный] [тебе]
+10. With pleasure! [взгляд обычный] [тебе]
+11. Coming-coming. [взгляд обычный] [тебе]
+12. Lumberjack Borya is ready for work. [взгляд радость] [тебе]
+13. One foot here, the other there. [взгляд прищур] [тебе]
+14. Fine, wait with the logs. [взгляд обычный] [тебе]
+15. We'll arrange it right now. [взгляд прищур] [тебе]
+16. Meow-mento! [взгляд прищур] [тебе]
+17. No problem! [взгляд обычный] [тебе]
+18. Aye, chopping! [взгляд обычный] [тебе]
+19. Back soon. [взгляд обычный] [тебе]

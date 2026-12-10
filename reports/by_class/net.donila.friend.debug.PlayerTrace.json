@@ -1,0 +1,19 @@
+{
+  "class": "net/donila/friend/debug/PlayerTrace",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/debug/PlayerTrace.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 10,
+  "literals": [
+    "# запись игрока \u0001, мир \u0001, начало \u0001\n",
+    "Запись включена: \u0001. Выключить — /запись.",
+    "Запись выключена.",
+    "Запись игрока: {}",
+    "Не вышло",
+    "Не вышло завести файл записи: \u0001",
+    "жмёт %d %s",
+    "ломает %d %d %d %d %s",
+    "ставит %d %s | нажал %d %d %d %s | там %s",
+    "т %d %.2f %.2f %.2f %.0f %.0f | вода %s голова %s воздух %d земля %s крадётся %s бежит %s плывёт %s | хп %.1f | %s"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "class": "net/donila/friend/debug/ЛогБеты",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/debug/ЛогБеты.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 10,
+  "literals": [
+    "%s, %.0f %%, середина %.0f %.0f",
+    "Боря %.0f %.0f %.0f, %s, дело «%s»; дом в памяти: %s; показатели:%s; молчит %d с; ты %s",
+    "ВЕРСИЯ | мод {}; сборка для ребят: {}",
+    "МИР | «{}», зерно {}; в нём уже играли {} мин (день {}); {}",
+    "СОСТОЯНИЕ | {}",
+    "в %.0f бл",
+    "не записана (сборка разработки)",
+    "не прочиталась: \u0001",
+    "новый мир",
+    "старый мир"
+  ]
+}

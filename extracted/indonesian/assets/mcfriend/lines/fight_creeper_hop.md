@@ -1,0 +1,16 @@
+# Крипер зашипел: бьёт и отскакивает
+взгляд испуг
+1. Aduh-aduh-aduh! [взгляд испуг]
+2. Pukul terus lari! [взгляд прищур]
+3. Mendesis! Mundur! [взгляд испуг]
+4. Rasain! Terus kabur! [взгляд злость]
+5. Kamu nggak bakal sempat! [взгляд прищур]
+6. Satu! Terus mundur! [взгляд прищур]
+7. Jangan mendesis ke aku! [взгляд злость]
+8. Asal jangan meledak! [взгляд испуг]
+9. Nah, mundur! [взгляд настороженный]
+10. Nih! Aku pergi! [взгляд прищур]
+11. Sssh? Kamu aja yang sssh! [взгляд злость]
+12. Loncat mundur! [взгляд настороженный]
+13. Meledak aja tanpa aku! [взгляд прищур]
+14. Aduh, panas! [взгляд испуг]

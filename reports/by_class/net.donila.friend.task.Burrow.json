@@ -1,0 +1,18 @@
+{
+  "class": "net/donila/friend/task/Burrow",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Burrow.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 9,
+  "literals": [
+    "Боря: закрыться нечем — лежу как есть, {}",
+    "Боря: прячусь — блок встал бы в меня, {}",
+    "Боря: прячусь — в {} не зайти",
+    "Боря: прячусь — до {} не дойти",
+    "Боря: прячусь — до {} не дошёл за {} с",
+    "Боря: спрятался — {}",
+    "в дом, \u0001",
+    "канава у \u0001",
+    "ниша в стене у \u0001"
+  ]
+}

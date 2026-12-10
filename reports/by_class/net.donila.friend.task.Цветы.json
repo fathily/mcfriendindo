@@ -1,0 +1,16 @@
+{
+  "class": "net/donila/friend/task/Цветы",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Цветы.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 7,
+  "literals": [
+    "Боря: цветок {} ждёт фразы",
+    "Боря: цветок {} молча, беда: {}",
+    "Боря: цветок {} молча, лицом: {}",
+    "Боря: цветок {} на ходу: улыбка, встанете за 10 с — фраза",
+    "Боря: цветок, фраза из {}: обычных {} из {}, особые {}",
+    "первый такой",
+    "раз \u0001"
+  ]
+}

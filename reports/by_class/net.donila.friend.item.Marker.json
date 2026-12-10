@@ -1,0 +1,15 @@
+{
+  "class": "net/donila/friend/item/Marker",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/item/Marker.java",
+  "in_audited_scope": true,
+  "client_package": false,
+  "unresolved_count": 6,
+  "literals": [
+    "[разметка] \u0001",
+    "Нужно хотя бы две точки",
+    "Разметка из \u0001 точек — разбор в логе",
+    "Разметка пуста",
+    "Точек уже 16. Заверши шифтом",
+    "Точка \u0001: \u0001 (шифт — закончить)"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "class": "net/donila/friend/diary/When",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/diary/When.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 3,
+  "literals": [
+    "вторая половина дня",
+    "перед рассветом",
+    "почти день"
+  ]
+}

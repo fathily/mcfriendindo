@@ -1,0 +1,15 @@
+# Oh, sorry!
+взгляд испуг
+1. Oh, sorry! [взгляд испуг]
+2. Oops. It wasn't me. [взгляд испуг]
+3. It wasn't me, it was him! [взгляд испуг]
+4. Sorry, mistook you for someone else! [взгляд испуг]
+5. Okay-okay, don't be mad! [взгляд испуг]
+6. I was just passing by, actually. [взгляд не испугался]
+7. I was joking! [взгляд испуг]
+8. Oops. You noticed me. [взгляд удивление]
+9. Oops. You take it from here, okay? [взгляд испуг] [тебе]
+10. Take him back! [взгляд испуг] [тебе]
+11. He's yours! He's yours! [взгляд испуг] [тебе]
+12. Sorry, I'm off! [взгляд испуг] [тебе]
+13. He's coming at me! Help! [взгляд испуг] [тебе]

@@ -1,0 +1,22 @@
+# Берётся за «Добудь дерева»
+взгляд радость
+голос спокойно
+1. Sebentar kubawain! [взгляд обычный] [тебе]
+2. Sebentar lagi beres! [взгляд обычный] [тебе]
+3. Aku pergi menebang! [взгляд обычный] [тебе]
+4. Beres. [взгляд обычный] [тебе]
+5. Aku sudah lari. [взгляд обычный] [тебе]
+6. Kayu bakar? Sekejap. [взгляд обычный] [тебе]
+7. Baik! Sebentar lagi balik. [взгляд обычный] [тебе]
+8. Ngerti. Kutebang. [взгляд обычный] [тебе]
+9. Oke! Kubawain yang banyak. [взгляд обычный] [тебе]
+10. Dengan senang hati! [взгляд обычный] [тебе]
+11. Aku pergi, aku pergi. [взгляд обычный] [тебе]
+12. Penebang Borya siap bekerja. [взгляд радость] [тебе]
+13. Satu kaki di sini, satu lagi di sana. [взгляд прищур] [тебе]
+14. Ya sudah, tunggu dengan batang kayu. [взгляд обычный] [тебе]
+15. Sebentar kuatur. [взгляд прищур] [тебе]
+16. Meong sebentar! [взгляд прищур] [тебе]
+17. Tanpa masalah! [взгляд обычный] [тебе]
+18. Siap menebang! [взгляд обычный] [тебе]
+19. Sebentar lagi aku sampai. [взгляд обычный] [тебе]

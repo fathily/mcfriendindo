@@ -1,0 +1,18 @@
+{
+  "class": "net/donila/friend/task/Shelter",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Shelter.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 9,
+  "literals": [
+    "Боря: укрытие {} в {} — выхода на улицу нет",
+    "Боря: укрытие {} в {} — не дойти: {}",
+    "Боря: укрытие — {} ({}; столбов {}, путей {})",
+    "Боря: укрытия нет — {}",
+    "до %d ближних не дойти, столбов %d",
+    "искал до %d бл, столбов %d, путей %d",
+    "ищет: кольцо %d, путей %d",
+    "не ищет",
+    "укрытия нет — \u0001"
+  ]
+}

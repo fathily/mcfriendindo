@@ -1,0 +1,15 @@
+{
+  "class": "net/donila/friend/task/Pillar",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Pillar.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 6,
+  "literals": [
+    "Боря: столб от зомби — блок {} из {} в {} ({})",
+    "Боря: столб от зомби — блоки кончились на {}",
+    "Боря: столб от зомби — над головой {}",
+    "Боря: столб от зомби — не поставил в {} ({})",
+    "Боря: столб от зомби — стою не на нём, {} блоков осталось",
+    "в прыжке"
+  ]
+}

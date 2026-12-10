@@ -1,0 +1,16 @@
+{
+  "_about": "Source literal di sini tetap ada di translations/java_literals.json dan tetap dipatch kalau ketemu, tapi TIDAK wajib ketemu. Dipakai hanya untuk recipe StringConcatFactory yang bentuk byte-nya belum terverifikasi dari constant pool. Setiap entri wajib punya alasan di _notes.",
+  "_rules": [
+    "Jangan masukkan label biasa ke sini. Label yang sudah terbukti ada harus tetap wajib.",
+    "Setiap source di sini wajib persis sama dengan source di java_literals.json; patcher menolak source yang tidak dikenal.",
+    "Begitu bentuk recipe asli terbaca dari constant pool, perbaiki source di java_literals.json lalu hapus dari daftar ini."
+  ],
+  "optional_sources": [
+    "в \u0001 блоке от тебя",
+    "в \u0001 блоках от тебя"
+  ],
+  "_notes": {
+    "в \u0001 блоке от тебя": "ОкноБориScreen teks jarak Borya. Run 48249003808 (commit 8aa7914): literal missing. Bentuk recipe ditebak dari decompile; kemungkinan javac memisahkan kata 'блоке/блоках' dari recipe. Belum diverifikasi byte-per-byte.",
+    "в \u0001 блоках от тебя": "Sama seperti entri di atas, bentuk jamak."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "class": "net/donila/friend/mind/Settings",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/mind/Settings.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 4,
+  "literals": [
+    "Настройки записаны: {}",
+    "Настройки прочитаны: {}",
+    "Не смог записать настройки: {}",
+    "Не смог прочитать {}, беру значения по умолчанию: {}"
+  ]
+}

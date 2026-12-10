@@ -1,0 +1,11 @@
+{
+  "class": "net/donila/friend/task/Вернуть",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Вернуть.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 2,
+  "literals": [
+    "говорит, что не умеет",
+    "смотрит, что дали"
+  ]
+}

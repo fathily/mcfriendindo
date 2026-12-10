@@ -1,0 +1,15 @@
+{
+  "class": "net/donila/friend/home/HomeMemory",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/home/HomeMemory.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 6,
+  "literals": [
+    "%.0f%%%s, у %s",
+    "%.0f%%, у %s",
+    ", ты тут ночуешь",
+    "дом нашёл",
+    "дом переезд",
+    "дом ступень"
+  ]
+}

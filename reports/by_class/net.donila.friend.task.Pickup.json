@@ -1,0 +1,15 @@
+{
+  "class": "net/donila/friend/task/Pickup",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Pickup.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 6,
+  "literals": [
+    " — ноги не пошли",
+    ", дотягивался",
+    "Боря: дотянулся до {} — жду, когда можно поднять",
+    "Боря: за {} не дошёл за 10 с (до неё {} бл{}), бросаю",
+    "Боря: иду за {}, до неё {} бл{}",
+    "идёт за вещью"
+  ]
+}

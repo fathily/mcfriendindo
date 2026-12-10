@@ -1,0 +1,10 @@
+{
+  "class": "net/donila/friend/place/Watch",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/place/Watch.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 1,
+  "literals": [
+    "Места: {} поставил ящик в {} — теперь он хозяйский"
+  ]
+}

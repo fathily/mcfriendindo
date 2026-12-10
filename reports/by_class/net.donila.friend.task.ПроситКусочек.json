@@ -1,0 +1,13 @@
+{
+  "class": "net/donila/friend/task/ПроситКусочек",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/ПроситКусочек.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 4,
+  "literals": [
+    "Боря: ты ешь, а я голоден и своей еды нет — подхожу, смотрю, прошу кусочек",
+    "подходит к тебе",
+    "просит кусочек",
+    "смотрит, как ты ешь"
+  ]
+}

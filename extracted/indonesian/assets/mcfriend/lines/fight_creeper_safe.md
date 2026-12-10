@@ -1,0 +1,16 @@
+# Крипер рванул, Боря цел
+взгляд радость
+1. [пауза 1] Fiuh, lolos! [взгляд радость]
+2. [пауза 1] Hidup! Aku hidup! [взгляд радость]
+3. [пауза 1] Hampir nggak sempat! [взгляд удивление]
+4. [пауза 1] Wah, dahsyat banget ledakannya! [взгляд удивление]
+5. [пауза 1] Untung aku sempat menjauh. [взгляд обычный]
+6. [пауза 1] Jangan sampai terulang. [взгляд недовольный]
+7. [пауза 1] Aku sama sekali nggak takut. Hampir. [взгляд не испугался]
+8. [пауза 1] Jantungku sampai turun ke tumit. [взгляд испуг]
+9. [пауза 1] Dekat banget tadi. [взгляд настороженный]
+10. [пауза 1] Nggak terkejar! [взгляд прищур]
+11. [пауза 1] Eh, creepernya mana? Oh, sudah. [взгляд вопрос]
+12. [пауза 1] Buluku utuh. Ekornya masih ada. [взгляд радость]
+13. [пауза 1] Ya sudah, creepernya hilang. [взгляд обычный]
+14. [пауза 1] Mundurnya tepat waktu! [взгляд радость]

@@ -1,0 +1,16 @@
+# Крипер рванул, Борю задело
+взгляд испуг
+1. Aduh! Kena! [взгляд испуг]
+2. [пауза 1] Aduh-aduh, sakit! [взгляд испуг]
+3. [пауза 1] Nggak sempat! [взгляд недовольный]
+4. [пауза 1] Ekorku gosong! [взгляд испуг]
+5. [пауза 1] Duh, tepat kena aku. [взгляд грусть]
+6. Aduh-aduh-aduh! [взгляд испуг]
+7. [пауза 1] Buluku berasap! [взгляд испуг]
+8. [пауза 1] Sedikit lagi aku sempat. [взгляд грусть]
+9. [пауза 1] Nah, aku dibakar nih. [взгляд недовольный]
+10. [пауза 1] Duh... aku utuh? Kayaknya utuh. [взгляд вопрос]
+11. [пауза 1] Sakit, tapi masih hidup. [взгляд грусть]
+12. [пауза 1] Kenapa sekeras itu?! [взгляд злость]
+13. [пауза 1] Harusnya aku lari lebih cepat. [взгляд грусть]
+14. [пауза 1] Lain kali aku lari lebih jauh. [взгляд недовольный]

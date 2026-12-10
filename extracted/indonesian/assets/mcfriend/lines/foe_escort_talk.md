@@ -1,0 +1,16 @@
+# Проводы: по дороге
+взгляд настороженный
+1. Gelap banget... [взгляд настороженный]
+2. Untung ada kamu. [взгляд радость] [тебе]
+3. Malam hari semuanya serem. [взгляд испуг]
+4. Kamu nggak bakal pergi, kan? [взгляд грусть] [тебе]
+5. Kamu dengar? Nggak? Ya sudah. [взгляд настороженный] [тебе]
+6. Kayaknya ada orang di sana... [взгляд настороженный]
+7. Siang hari di sini sama sekali nggak serem. [взгляд грусть]
+8. Kamu nggak takut malam-malam? [взгляд вопрос] [тебе]
+9. Aku nggak takut. Aku cuma hati-hati. [взгляд не испугался]
+10. Bintangnya cantik. Tapi lebih baik kalau sudah terang. [взгляд грусть] [ясно] [не под крышей]
+11. Cepat pagi dong. [взгляд грусть]
+12. Sama kamu aku lebih tenang. [взгляд радость] [тебе]
+13. Apa yang bergemerisik itu? [взгляд настороженный]
+14. Enak punya teman. [взгляд радость] [тебе]

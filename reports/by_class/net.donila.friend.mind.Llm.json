@@ -1,0 +1,14 @@
+{
+  "class": "net/donila/friend/mind/Llm",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/mind/Llm.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 5,
+  "literals": [
+    "(пусто)",
+    "модель вернула пустой ответ",
+    "модель ответила кодом \u0001: \u0001",
+    "не достучался до модели: \u0001",
+    "не разобрал ответ модели: \u0001"
+  ]
+}

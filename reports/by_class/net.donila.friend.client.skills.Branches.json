@@ -1,0 +1,17 @@
+{
+  "class": "net/donila/friend/client/skills/Branches",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/client/skills/Branches.java",
+  "in_audited_scope": true,
+  "client_package": true,
+  "unresolved_count": 8,
+  "literals": [
+    "\u0001 инструменты",
+    "Каменные и золотые",
+    "Пока очень забаговано",
+    "Работает \u0001 инструментами.",
+    "Сам делает себе вещи.",
+    "Учится драться. Открывает ветку боя.",
+    "Ходит с тобой в шахту.",
+    "каменными и золотыми"
+  ]
+}

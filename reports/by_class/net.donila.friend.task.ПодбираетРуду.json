@@ -1,0 +1,14 @@
+{
+  "class": "net/donila/friend/task/ПодбираетРуду",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/ПодбираетРуду.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 5,
+  "literals": [
+    "Боря: под землёй — твою руду не достать, оставляю: {}",
+    "Боря: под землёй — ты обронил руду ({}), подберу: {}",
+    "идёт за рудой",
+    "подбирает твою руду",
+    "твоя руда"
+  ]
+}

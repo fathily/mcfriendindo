@@ -1,0 +1,18 @@
+{
+  "class": "net/donila/friend/debug/VillagerInBed",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/debug/VillagerInBed.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 9,
+  "literals": [
+    "Бори рядом нет (или посмотри на кровать)",
+    "Боря: /житель — житель лёг в {} {}",
+    "Житель лёг в кровать Бори. Ночью Боря придёт и прогонит его.",
+    "Житель лёг в эту кровать.",
+    "Кровать Бори занята или её нет",
+    "У Бори нет своей кровати — назначь колесом «Это твоя кровать» или посмотри на кровать",
+    "Эта кровать занята",
+    "кровать Бори",
+    "кровать под прицелом"
+  ]
+}

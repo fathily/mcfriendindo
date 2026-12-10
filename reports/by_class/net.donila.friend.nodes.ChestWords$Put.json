@@ -1,0 +1,11 @@
+{
+  "class": "net/donila/friend/nodes/ChestWords$Put",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/nodes/ChestWords.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 2,
+  "literals": [
+    "Боря: сундук {} полон",
+    "Боря: убрал {} в сундук {}"
+  ]
+}

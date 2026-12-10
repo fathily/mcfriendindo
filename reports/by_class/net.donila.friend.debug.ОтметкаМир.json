@@ -1,0 +1,17 @@
+{
+  "class": "net/donila/friend/debug/ОтметкаМир",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/debug/ОтметкаМир.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 8,
+  "literals": [
+    "Боря %d: %.2f %.2f %.2f, %s, дело «%s»%n",
+    "ОТМЕТКА {} | снимок мира не сохранился: {}",
+    "ОТМЕТКА {} | снимок мира: {} — кусков {}, Борь {}, {} КБ, {} мс",
+    "боря-\u0001.nbt",
+    "куски %s: %d из %d%n",
+    "куски-\u0001.nbt",
+    "отметка %d; мир «%s», зерно %d; игровое время %d, день %d, время дня %d, %s%n",
+    "ты: %.2f %.2f %.2f, %s%n"
+  ]
+}

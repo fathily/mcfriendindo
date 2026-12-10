@@ -1,0 +1,14 @@
+{
+  "class": "net/donila/friend/task/РудуТебе",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/РудуТебе.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 5,
+  "literals": [
+    "Боря: «Отдай мне руду» — до тебя не дошёл, руда пока у меня",
+    "Боря: «Отдай мне руду» — кинул тебе {} шт., себе оставил {}",
+    "Боря: «Отдай мне руду» — несу тебе свою руду: {}",
+    "несёт тебе свою руду",
+    "отдаёт свою руду"
+  ]
+}

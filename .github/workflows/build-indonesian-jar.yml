@@ -1,0 +1,429 @@
+name: Build MCFriend Indonesia Gen Z JAR
+
+# Build is intentionally artifact-only: it never commits generated files and
+# never modifies extracted/, decompiled/, or the 465 committed dialogue files.
+#
+# BASE JAR: mcfriend-indonesian-1.0.0.jar, and that is not interchangeable.
+# Every entry in translations/java_literals.json uses the RUSSIAN literal as its
+# source. Those constants exist only in the Indonesian JAR's classes; the
+# original mcfriend-1.0.0.jar ships the same classes with ENGLISH literals.
+# Swapping the base therefore makes the patcher miss nearly every entry.
+# If the base ever has to change, rewrite java_literals.json first.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate and report only; do not patch or upload a JAR'
+        type: boolean
+        default: false
+  # The connector cannot dispatch workflow_dispatch directly. A guarded branch
+  # push therefore runs the same pipeline: dry-run first, then final private
+  # artifact build only if dry-run succeeds.
+  push:
+    branches:
+      - feature/indonesian-genz-rebuild
+    paths:
+      - '.github/workflows/build-indonesian-jar.yml'
+      - 'translations/java_literals.json'
+      - 'translations/java_literals_extra.json'
+      - 'translations/java_literals_batch*.json'
+      - 'translations/java_literals_scope.json'
+      - 'translations/java_literals_optional.json'
+      - 'tools/patch_classfile.py'
+      - 'translations/resource_overrides/indonesian/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcfriend-indonesia-genz-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Push is a one-shot dry-run + final private artifact build. Manual
+      # workflow_dispatch still honours the dry_run checkbox.
+      BUILD_FINAL: ${{ github.event_name == 'push' || github.event.inputs.dry_run == 'false' }}
+
+    steps:
+      - name: Checkout requested branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install archive tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip zip
+
+      - name: Validate translation configuration
+        run: |
+          set -euo pipefail
+          echo "event=${GITHUB_EVENT_NAME} build_final=${BUILD_FINAL}"
+          python3 -m py_compile tools/patch_classfile.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          literals = json.loads(Path('translations/java_literals.json').read_text(encoding='utf-8'))
+          scope = json.loads(Path('translations/java_literals_scope.json').read_text(encoding='utf-8'))
+          entries = literals.get('entries', [])
+          prefixes = scope.get('class_prefixes', [])
+          assert entries, 'java_literals.json entries kosong'
+          assert prefixes, 'java_literals_scope.json class_prefixes kosong'
+          expected = {
+              'в руке': 'di tangan',
+              'броня': 'armor',
+              'Откроется позже': 'Nanti kebuka',
+          }
+          actual = {e.get('source'): e.get('target') for e in entries}
+          for source, target in expected.items():
+              assert actual.get(source) == target, f'batch-3 literal salah/hilang: {source!r}'
+          assert 'net/donila/friend/client/BoryaBagScreen' in prefixes
+          assert 'net/donila/friend/client/skills/SkillsScreen' in prefixes
+          print('configured entries:', len(entries))
+          print('scope prefixes:', len(prefixes))
+          print('batch-3 literals: OK')
+
+          # Verified sidecar entries, kept out of the big file so parallel edits
+          # to java_literals.json cannot clobber them.
+          extra_path = Path('translations/java_literals_extra.json')
+          extra_entries = []
+          if extra_path.exists():
+              extra = json.loads(extra_path.read_text(encoding='utf-8'))
+              extra_entries = extra.get('entries', [])
+              assert extra_entries, 'java_literals_extra.json entries kosong'
+              print('extra entries:', len(extra_entries))
+              for item in extra_entries:
+                  print('  extra:', ascii(item.get('source')), '->', ascii(item.get('target')))
+              extra_map = {e.get('source'): e.get('target') for e in extra_entries}
+              # Placeholder count must survive, or invokedynamic breaks.
+              recipe = 'в \u0001\u0001 от тебя'
+              assert extra_map.get(recipe) == '\u0001\u0001 dari lu', 'recipe jarak Borya hilang/berubah'
+              assert extra_map.get(' блоке') == ' blok'
+              assert extra_map.get(' блоках') == ' blok'
+              for source, target in extra_map.items():
+                  assert source.count('\u0001') == target.count('\u0001'), (
+                      f'jumlah placeholder berubah untuk {source!r}'
+                  )
+              print('extra recipe placeholder check: OK')
+
+          optional_path = Path('translations/java_literals_optional.json')
+          if optional_path.exists():
+              optional = json.loads(optional_path.read_text(encoding='utf-8'))
+              sources = optional.get('optional_sources', [])
+              known = {e.get('source') for e in entries}
+              known |= {e.get('source') for e in extra_entries}
+              for src in sources:
+                  assert src in known, f'optional source tidak dikenal: {src!r}'
+              print('optional (unverified) sources:', len(sources))
+              for src in sources:
+                  print('  optional:', repr(src))
+          PY
+
+      - name: Extract Indonesian source JAR
+        run: |
+          set -euo pipefail
+          rm -rf work/build dist
+          mkdir -p work/build/tree dist
+          cd work/build/tree
+          unzip -qo "$GITHUB_WORKSPACE/mcfriend-indonesian-1.0.0.jar"
+          FILES=$(find . -type f | wc -l)
+          CLASSES=$(find . -name '*.class' | wc -l)
+          DIALOGS=$(find assets/mcfriend/lines -name '*.md' 2>/dev/null | wc -l || true)
+          echo "[extract] base=indonesian files=${FILES} classes=${CLASSES} dialogs=${DIALOGS}"
+          test "$CLASSES" -eq 747
+          test "$DIALOGS" -ge 465
+
+      # Fails fast and readably if the base JAR is swapped again. The patcher's
+      # --require-all would also fail, but only with a long MISSING list that
+      # hides the real cause.
+      - name: Verify base JAR carries the Russian source literals
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('patch_classfile', 'tools/patch_classfile.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          tree = Path('work/build/tree')
+          sentinels = {
+              'net/donila/friend/client/skills/SkillsScreen.class': 'Откроется позже',
+              'net/donila/friend/client/BoryaBagScreen.class': 'в руке',
+              'net/donila/friend/client/okno/ОкноБориScreen.class': 'Где он:',
+              'net/donila/friend/wheel/Wheel.class': 'Иди домой',
+          }
+          problems = []
+          for relative, needle in sentinels.items():
+              path = tree / relative
+              if not path.exists():
+                  problems.append(f'{relative}: class tidak ada di base JAR')
+                  continue
+              _, entries = module.parse_constant_pool(path.read_bytes())
+              values = {
+                  str(entries[i]['value'])
+                  for i in module.string_utf8_indexes(entries)
+                  if entries[i] is not None
+              }
+              if needle in values:
+                  print(f'{relative}: sentinel OK ({needle!r})')
+              else:
+                  problems.append(f'{relative}: sentinel {needle!r} tidak ditemukan')
+          if problems:
+              detail = '; '.join(problems)
+              print(f'::error title=wrong base JAR::{detail}')
+              raise SystemExit(
+                  'Base JAR tidak cocok dengan translations/java_literals.json. '
+                  'Entri literal memakai teks Rusia yang hanya ada di '
+                  'mcfriend-indonesian-1.0.0.jar. ' + detail
+              )
+          PY
+
+      # Prints every Cyrillic constant still present in ОкноБориScreen. This is
+      # how the real byte shape of the Borya distance concat recipe was read
+      # without a local checkout. Kept as a diagnostic for the next class batch.
+      - name: Dump remaining Cyrillic constants of the Borya status window
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('patch_classfile', 'tools/patch_classfile.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          path = Path('work/build/tree/net/donila/friend/client/okno/ОкноБориScreen.class')
+          _, entries = module.parse_constant_pool(path.read_bytes())
+          values = sorted({
+              str(entries[i]['value'])
+              for i in module.string_utf8_indexes(entries)
+              if entries[i] is not None
+          })
+          cyrillic = [v for v in values if any('\u0400' <= ch <= '\u04ff' for ch in v)]
+          print(f'[dump] ОкноБориScreen string constants={len(values)} cyrillic={len(cyrillic)}')
+          for value in cyrillic:
+              print('  CYR', ascii(value))
+          PY
+
+      - name: Overlay committed Indonesian resources
+        run: |
+          set -euo pipefail
+          if [ -d extracted/indonesian ]; then
+            cp -a extracted/indonesian/. work/build/tree/
+            echo '[overlay] extracted/indonesian applied'
+          fi
+          test -d translations/resource_overrides/indonesian
+          cp -a translations/resource_overrides/indonesian/. work/build/tree/
+          echo '[overlay] permanent override applied last'
+
+      - name: Guard dialogue and localization resources
+        run: |
+          set -euo pipefail
+          COUNT=$(find work/build/tree/assets/mcfriend/lines -name '*.md' | wc -l)
+          echo "[guard] dialogue files=${COUNT}"
+          test "$COUNT" -ge 465
+          test -f work/build/tree/assets/mcfriend/lang/id_id.json
+          test -f work/build/tree/fabric.mod.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ('id_id.json', 'en_us.json', 'ru_ru.json'):
+              path = Path('work/build/tree/assets/mcfriend/lang') / name
+              data = json.loads(path.read_text(encoding='utf-8'))
+              assert isinstance(data, dict) and data, f'{name} kosong/tidak valid'
+              print(name, len(data), 'keys')
+          PY
+
+      - name: Dry-run audited class literal patch
+        run: |
+          set -euo pipefail
+          python3 tools/patch_classfile.py \
+            --tree work/build/tree \
+            --dry-run \
+            --require-all
+
+      - name: Patch audited class literals
+        if: ${{ env.BUILD_FINAL == 'true' }}
+        run: |
+          set -euo pipefail
+          python3 tools/patch_classfile.py \
+            --tree work/build/tree \
+            --require-all
+
+      - name: Validate patched class literals
+        if: ${{ env.BUILD_FINAL == 'true' }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import importlib.util
+          import json
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('patch_classfile', 'tools/patch_classfile.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          tree = Path('work/build/tree')
+          # The Borya distance line is now required: '\x01\x01 dari lu' is the
+          # patched two-argument concat recipe, ' blok' is both ternary branches.
+          checks = {
+              'net/donila/friend/client/BoryaBagScreen.class': {
+                  'di tangan', 'armor'
+              },
+              'net/donila/friend/client/skills/SkillsScreen.class': {
+                  'Nanti kebuka'
+              },
+              'net/donila/friend/client/okno/ОкноБориScreen.class': {
+                  'Lokasi:', 'Lagi ngapain:', 'Dia butuh:', 'Blok', 'deket lu',
+                  '\x01\x01 dari lu', ' blok',
+              },
+              'net/donila/friend/wheel/Wheel.class': {
+                  'Ikut gue', 'Pulang ke rumah'
+              },
+          }
+          for relative, expected in checks.items():
+              path = tree / relative
+              _, entries = module.parse_constant_pool(path.read_bytes())
+              values = {
+                  str(entries[i]['value'])
+                  for i in module.string_utf8_indexes(entries)
+                  if entries[i] is not None
+              }
+              missing = expected - values
+              assert not missing, f'{relative}: target literal hilang: {sorted(ascii(m) for m in missing)}'
+              print(relative, 'OK:', ', '.join(sorted(ascii(e) for e in expected)))
+
+          # No Russian distance wording may survive in that class.
+          path = tree / 'net/donila/friend/client/okno/ОкноБориScreen.class'
+          _, entries = module.parse_constant_pool(path.read_bytes())
+          values = {
+              str(entries[i]['value'])
+              for i in module.string_utf8_indexes(entries)
+              if entries[i] is not None
+          }
+          for dead in ('в \x01\x01 от тебя', ' блоке', ' блоках'):
+              assert dead not in values, f'teks Rusia masih ada: {ascii(dead)}'
+          print('ОкноБориScreen: teks jarak Rusia sudah tidak ada')
+
+          report = json.loads(Path('reports/java_literals_patch_report.json').read_text(encoding='utf-8'))
+          assert not report['missing_entries']
+          assert not report['errors']
+          assert report['replacement_occurrences'] > 0
+          print('patched occurrences:', report['replacement_occurrences'])
+          print('matched unique sources:', report['matched_unique_sources'])
+          for item in report.get('optional_missing_entries', []):
+              print('KNOWN UNPATCHED (optional):', ascii(item.get('source')))
+          PY
+
+      - name: Repack JAR
+        if: ${{ env.BUILD_FINAL == 'true' }}
+        run: |
+          set -euo pipefail
+          OUT="$GITHUB_WORKSPACE/dist/MCFriend-Indonesia-GenZ-1.0.0.jar"
+          cd work/build/tree
+          if [ -f META-INF/MANIFEST.MF ]; then
+            zip -q -X "$OUT" META-INF/MANIFEST.MF
+            zip -q -X -r "$OUT" . -x 'META-INF/MANIFEST.MF'
+          else
+            zip -q -X -r "$OUT" .
+          fi
+          echo "[build] $(stat -c '%s bytes' "$OUT") -> $OUT"
+
+      - name: Validate final JAR
+        if: ${{ env.BUILD_FINAL == 'true' }}
+        run: |
+          set -euo pipefail
+          OUT='dist/MCFriend-Indonesia-GenZ-1.0.0.jar'
+          unzip -tq "$OUT"
+          python3 - <<'PY'
+          import json
+          import re
+          import zipfile
+          from pathlib import Path
+          out = Path('dist/MCFriend-Indonesia-GenZ-1.0.0.jar')
+          with zipfile.ZipFile(out) as z:
+              names = set(z.namelist())
+              assert 'fabric.mod.json' in names
+              assert 'assets/mcfriend/lang/id_id.json' in names
+              dialogs = [n for n in names if n.startswith('assets/mcfriend/lines/') and n.endswith('.md')]
+              classes = [n for n in names if n.endswith('.class')]
+              assert len(dialogs) >= 465, len(dialogs)
+              assert len(classes) == 747, len(classes)
+              metadata = json.loads(z.read('fabric.mod.json').decode('utf-8'))
+              assert metadata.get('id') == 'mcfriend'
+              assert metadata.get('name') == 'Borya'
+              assert metadata.get('version') == '1.0.0'
+              assert metadata['depends']['minecraft'] == '~1.21.1'
+              assert metadata['depends']['java'] == '>=21'
+              lang_names = [
+                  'assets/mcfriend/lang/id_id.json',
+                  'assets/mcfriend/lang/en_us.json',
+                  'assets/mcfriend/lang/ru_ru.json',
+              ]
+              langs = {
+                  n: json.loads(z.read(n).decode('utf-8'))
+                  for n in lang_names
+              }
+              base_keys = set(langs[lang_names[0]])
+              assert all(set(data) == base_keys for data in langs.values())
+              placeholder = re.compile(r'%(?:\d+\$)?[sdif]')
+              for key in base_keys:
+                  expected = placeholder.findall(langs[lang_names[0]][key])
+                  for name in lang_names[1:]:
+                      got = placeholder.findall(langs[name][key])
+                      assert got == expected, (name, key, expected, got)
+              print('[validate] classes=', len(classes), 'dialogs=', len(dialogs), 'lang_keys=', len(base_keys))
+              print('[validate] fabric=', metadata['id'], metadata['version'], metadata['depends']['minecraft'], metadata['depends']['java'])
+          PY
+          sha256sum "$OUT"
+
+      - name: Surface patcher diagnostics on failure
+        if: ${{ failure() && hashFiles('reports/java_literals_patch_report.json') != '' }}
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('reports/java_literals_patch_report.json')
+          report = json.loads(p.read_text(encoding='utf-8'))
+          for item in report.get('missing_entries', []):
+              source = ascii(str(item.get('source', '')))
+              classes = ','.join(item.get('classes') or [])
+              print(f'::error title=literal missing::{source} | classes={classes}')
+          for item in report.get('optional_missing_entries', []):
+              print(f'::warning title=optional literal missing::{ascii(str(item.get("source", "")))}')
+          for item in report.get('errors', []):
+              print(f'::error title=patcher error::{item}')
+          print('scope:', report.get('scope_prefixes'))
+          print('scanned:', report.get('scanned_class_files'))
+          print('configured:', report.get('configured_entries'))
+          print('matched:', report.get('matched_unique_sources'))
+          print('occurrences:', report.get('replacement_occurrences'))
+          PY
+
+      - name: Report dry-run result
+        if: ${{ env.BUILD_FINAL != 'true' }}
+        run: |
+          echo 'Dry-run selesai. JAR tidak dibuat karena input dry_run=true.'
+
+      - name: Upload dry-run report
+        if: ${{ env.BUILD_FINAL != 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcfriend-indonesia-genz-dry-run-report
+          path: reports/java_literals_patch_report.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload private-use JAR and report
+        if: ${{ env.BUILD_FINAL == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcfriend-indonesia-genz-private-use
+          path: |
+            dist/MCFriend-Indonesia-GenZ-1.0.0.jar
+            reports/java_literals_patch_report.json
+          if-no-files-found: error
+          retention-days: 14

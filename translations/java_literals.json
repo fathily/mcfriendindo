@@ -1,0 +1,1319 @@
+{
+  "_about": "Literal string Java yang hardcoded di dalam .class MCFriend dan TERLIHAT oleh pemain. Dipakai oleh tools/patch_classfile.py. Setiap entri di sini sudah diverifikasi dengan membaca source hasil decompile di decompiled/indonesian/, bukan hasil pencarian kata Rusia secara buta.",
+  "_schema": "entries[] = { source, target, where, kind, classes }. 'source' harus cocok PERSIS dengan isi konstanta UTF8 di constant pool. 'classes' membatasi penggantian hanya pada class tersebut; kalau kosong, berlaku untuk seluruh class yang ada di java_literals_scope.json.",
+  "_rules": [
+    "Hanya konstanta UTF8 yang dirujuk CONSTANT_String yang boleh diganti.",
+    "Pencocokan harus full match, bukan substring.",
+    "Identifier, nama method, nama field, descriptor, resource path, dan key Map internal TIDAK boleh diganti.",
+    "Dialog .md (465 file) tidak disentuh sama sekali oleh patcher ini.",
+    "String concat dinamis Java dipatch sebagai recipe CONSTANT_String utuh yang memakai placeholder \\u0001, bukan sebagai potongan substring hasil decompile.",
+    "Kata pendek seperti 'Нет' atau 'Отдай' WAJIB dipin ke class tempat ia diaudit."
+  ],
+  "_jangan_diterjemahkan": {
+    "шахта": "id node skill (Branches.ЗАБАГОВАНЫ), huruf kecil, bukan teks pemain",
+    "добыча": "id node skill, huruf kecil",
+    "бой": "id node skill, huruf kecil",
+    "и1": "id node alat",
+    "папка:": "prefix internal WheelShow, dipakai untuk routing folder roda",
+    "шерсть": "id loot buatan mod di SkillBranches, bukan teks pemain",
+    "сытость": "key Map meter",
+    "энергия": "key Map meter",
+    "nothing to do": "key Map ДелоСтрокой.ДЕЛА, bukan teks yang ditampilkan",
+    "дома / ходить за мной / добыть дерево / Поесть / спать / dst": "semua key Map ДелоСтрокой.ДЕЛА huruf kecil adalah id task, hanya VALUE-nya yang tampil ke pemain",
+    "иди / не_ходи / домой / кровать / разбудить / дерево / еды / провожу / шахта_пошли / отдай_руду / в_шахту / верстак_покажу / снаряжение_пока / еда_нет / это_тебе / дрова_*": "id jawaban roda (Wheel), dikirim lewat WheelPick dan dibandingkan di server. Bukan teks pemain.",
+    "топор / твоё / сундук / сам / дождь / устал": "nilai internal Request.вопрос, дроваОтказ, dan MineProgress. Bukan teks pemain.",
+    "Боря: ... (LOGGER.info)": "string log di konsol server, tidak tampil di UI pemain"
+  },
+  "entries": [
+    {
+      "source": "Боря",
+      "target": "Borya",
+      "where": "client/skills/Branches, client/skills/SkillBranches",
+      "kind": "nama cabang skill",
+      "classes": [
+        "net/donila/friend/client/skills/Branches",
+        "net/donila/friend/client/skills/SkillBranches"
+      ]
+    },
+    {
+      "source": "Шахта",
+      "target": "Nambang",
+      "where": "client/skills/Branches, client/skills/SkillBranches",
+      "kind": "nama cabang skill",
+      "classes": [
+        "net/donila/friend/client/skills/Branches",
+        "net/donila/friend/client/skills/SkillBranches"
+      ]
+    },
+    {
+      "source": "Животноводство",
+      "target": "Beternak",
+      "where": "client/skills/SkillBranches",
+      "kind": "nama cabang skill",
+      "classes": [
+        "net/donila/friend/client/skills/SkillBranches"
+      ]
+    },
+    {
+      "source": "Садовничество",
+      "target": "Berkebun",
+      "where": "client/skills/SkillBranches",
+      "kind": "nama cabang skill",
+      "classes": [
+        "net/donila/friend/client/skills/SkillBranches"
+      ]
+    },
+    {
+      "source": "Бой",
+      "target": "Bertarung",
+      "where": "client/skills/Branches, client/skills/SkillBranches",
+      "kind": "nama cabang skill",
+      "classes": [
+        "net/donila/friend/client/skills/Branches",
+        "net/donila/friend/client/skills/SkillBranches"
+      ]
+    },
+    {
+      "source": "Дружба",
+      "target": "Pertemanan",
+      "where": "client/skills/SkillBranches",
+      "kind": "nama cabang skill",
+      "classes": [
+        "net/donila/friend/client/skills/SkillBranches"
+      ]
+    },
+    {
+      "source": "Добыча",
+      "target": "Bikin sendiri",
+      "where": "client/skills/Branches",
+      "kind": "nama node skill",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Инструменты",
+      "target": "Alat",
+      "where": "client/skills/Branches (label baris)",
+      "kind": "label",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Ловкость",
+      "target": "Kelincahan",
+      "where": "client/skills/Branches (label baris)",
+      "kind": "label",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Выносливость",
+      "target": "Tenaga",
+      "where": "client/skills/Branches (label baris)",
+      "kind": "label",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Мешок",
+      "target": "Tas",
+      "where": "client/skills/Branches (label baris)",
+      "kind": "label",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Пока очень забаговано",
+      "target": "Masih banyak bug-nya",
+      "where": "client/skills/Branches.ЗАБАГОВАНО",
+      "kind": "peringatan",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Деревянные",
+      "target": "Kayu",
+      "where": "client/skills/Branches.МАТЕРИАЛ[0]",
+      "kind": "judul tooltip",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Каменные и золотые",
+      "target": "Batu sama emas",
+      "where": "client/skills/Branches.МАТЕРИАЛ[1]",
+      "kind": "judul tooltip",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Железные",
+      "target": "Besi",
+      "where": "client/skills/Branches.МАТЕРИАЛ[2]",
+      "kind": "judul tooltip",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Алмазные",
+      "target": "Diamond",
+      "where": "client/skills/Branches.МАТЕРИАЛ[3]",
+      "kind": "judul tooltip",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Незеритовые",
+      "target": "Netherite",
+      "where": "client/skills/Branches.МАТЕРИАЛ[4]",
+      "kind": "judul tooltip",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "\u0001 инструменты",
+      "target": "\u0001 (alat)",
+      "where": "client/skills/Branches recipe StringConcatFactory untuk judul tooltip",
+      "kind": "recipe concat dinamis",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "деревянными",
+      "target": "kayu",
+      "where": "client/skills/Branches.ЧЕМ[0]",
+      "kind": "isi deskripsi",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "каменными и золотыми",
+      "target": "batu sama emas",
+      "where": "client/skills/Branches.ЧЕМ[1]",
+      "kind": "isi deskripsi",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "железными",
+      "target": "besi",
+      "where": "client/skills/Branches.ЧЕМ[2]",
+      "kind": "isi deskripsi",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "алмазными",
+      "target": "diamond",
+      "where": "client/skills/Branches.ЧЕМ[3]",
+      "kind": "isi deskripsi",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "незеритовыми",
+      "target": "netherite",
+      "where": "client/skills/Branches.ЧЕМ[4]",
+      "kind": "isi deskripsi",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Работает \u0001 инструментами.",
+      "target": "Bisa pakai alat \u0001.",
+      "where": "client/skills/Branches recipe StringConcatFactory untuk deskripsi tooltip",
+      "kind": "recipe concat dinamis",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Учится драться. Открывает ветку боя.",
+      "target": "Belajar berantem. Buka cabang bertarung.",
+      "where": "client/skills/Branches",
+      "kind": "deskripsi node",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Ходит с тобой в шахту.",
+      "target": "Ikut lu turun ke tambang.",
+      "where": "client/skills/Branches",
+      "kind": "deskripsi node",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "Сам делает себе вещи.",
+      "target": "Bikin barangnya sendiri.",
+      "where": "client/skills/Branches",
+      "kind": "deskripsi node",
+      "classes": [
+        "net/donila/friend/client/skills/Branches"
+      ]
+    },
+    {
+      "source": "‹ назад",
+      "target": "‹ balik",
+      "where": "client/wheel/WheelScreen.НАЗАД_ТЕКСТ",
+      "kind": "tombol roda interaksi",
+      "classes": [
+        "net/donila/friend/client/wheel/WheelScreen"
+      ]
+    },
+    {
+      "source": "Откроется позже",
+      "target": "Nanti kebuka",
+      "where": "client/skills/SkillsScreen label cabang skill terkunci",
+      "kind": "status cabang skill",
+      "classes": [
+        "net/donila/friend/client/skills/SkillsScreen"
+      ]
+    },
+    {
+      "source": "в руке",
+      "target": "di tangan",
+      "where": "client/BoryaBagScreen label slot item yang sedang dipegang",
+      "kind": "label inventory Borya",
+      "classes": [
+        "net/donila/friend/client/BoryaBagScreen"
+      ]
+    },
+    {
+      "source": "броня",
+      "target": "armor",
+      "where": "client/BoryaBagScreen label slot armor",
+      "kind": "label inventory Borya",
+      "classes": [
+        "net/donila/friend/client/BoryaBagScreen"
+      ]
+    },
+    {
+      "source": "Ничего не делает",
+      "target": "Lagi nggak ngapa-ngapain",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Дома",
+      "target": "Lagi di rumah",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Идёт за тобой",
+      "target": "Lagi ngikutin lu",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Рубит дерево для тебя",
+      "target": "Nebang kayu buat lu",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Ищет, что поесть",
+      "target": "Lagi nyari makanan",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Спит",
+      "target": "Lagi tidur",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Несёт кровать",
+      "target": "Lagi bawa kasur",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Дерётся",
+      "target": "Lagi berantem",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Прячется от врага",
+      "target": "Ngumpet dari musuh",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Боится",
+      "target": "Lagi takut",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Испугался грохота",
+      "target": "Kaget denger suara keras",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Прячется от дождя",
+      "target": "Neduh dari hujan",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Вылез из воды",
+      "target": "Baru keluar dari air",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Рассматривает цветок",
+      "target": "Lagi ngeliatin bunga",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Рассматривает подарок",
+      "target": "Lagi ngeliatin hadiah",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Рассматривает рыбу",
+      "target": "Lagi ngeliatin ikan",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Отдаёт тебе вещь",
+      "target": "Balikin barang ke lu",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Подбирает, что ты бросил",
+      "target": "Mungutin barang yang lu buang",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Выбирается из ловушки",
+      "target": "Lagi kabur dari jebakan",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Уступает тебе место",
+      "target": "Ngasih jalan buat lu",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Ворчит на тебя",
+      "target": "Lagi ngomel ke lu",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Хочет тебе что-то сказать",
+      "target": "Ada yang mau dia omongin",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Смотрит издали",
+      "target": "Ngeliatin dari jauh",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Разбирает свою стройку",
+      "target": "Bongkar bangunannya sendiri",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Копает себе землю",
+      "target": "Lagi gali tanah buat dia",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Рубит себе дерево",
+      "target": "Nebang kayu buat dia sendiri",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Делает топор",
+      "target": "Lagi bikin kapak",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Делает кирку",
+      "target": "Lagi bikin beliung",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Делает лопату",
+      "target": "Lagi bikin sekop",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Делает мотыгу",
+      "target": "Lagi bikin cangkul",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Делает меч",
+      "target": "Lagi bikin pedang",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Идёт за камнем",
+      "target": "Lagi nyari batu",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Копает себе камень",
+      "target": "Lagi gali batu",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Просит булыжник",
+      "target": "Minta batu bulat",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Берёт булыжник из сундука",
+      "target": "Ngambil batu bulat dari peti",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Берёт дерево из сундука",
+      "target": "Ngambil kayu dari peti",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Кладёт дерево в сундук",
+      "target": "Naro kayu di peti",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Берёт инструмент из сундука",
+      "target": "Ngambil alat dari peti",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Ставит верстак",
+      "target": "Masang meja kerja",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Забирает свой верстак",
+      "target": "Ngambil lagi meja kerjanya",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Делает себе вещи",
+      "target": "Lagi bikin barang buat dia",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Идёт за деревом",
+      "target": "Lagi nyari kayu",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Просит дерево",
+      "target": "Minta kayu",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Берёт железо из сундука",
+      "target": "Ngambil besi dari peti",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Берёт топливо из сундука",
+      "target": "Ngambil bahan bakar dari peti",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Просит железо",
+      "target": "Minta besi",
+      "where": "okno/ДелоСтрокой",
+      "kind": "status Borya",
+      "classes": [
+        "net/donila/friend/okno/ДелоСтрокой"
+      ]
+    },
+    {
+      "source": "Иди домой",
+      "target": "Pulang ke rumah",
+      "where": "wheel/Wheel.ответы (tombol roda)",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Можешь не ходить за мной",
+      "target": "Nggak usah ngikutin gue",
+      "where": "wheel/Wheel.ответы",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Иди за мной",
+      "target": "Ikut gue",
+      "where": "wheel/Wheel.ответы",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Отдай мне руду",
+      "target": "Kasih bijihnya ke gue",
+      "where": "wheel/Wheel.ответы",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Разбудить Борю",
+      "target": "Bangunin Borya",
+      "where": "wheel/Wheel.ответы",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Это твоя кровать",
+      "target": "Ini kasur lu",
+      "where": "wheel/Wheel.ответы",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Пошли",
+      "target": "Ayo pergi",
+      "where": "wheel/Wheel.ответы (sama dengan teks di id_id.json)",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Нет",
+      "target": "Nggak",
+      "where": "wheel/Wheel.ответы (jawaban tolak)",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Провожу",
+      "target": "Gue anterin",
+      "where": "wheel/Wheel.ответы",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Пока так",
+      "target": "Segini aja dulu",
+      "where": "wheel/Wheel.ответы (jawaban soal armor)",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Пока кулаками",
+      "target": "Pakai tangan dulu",
+      "where": "wheel/Wheel.ответы (jawaban soal senjata)",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Сейчас покажу",
+      "target": "Gue tunjukin sekarang",
+      "where": "wheel/Wheel.ответы (meja kerja)",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Ставь где хочешь",
+      "target": "Taro di mana aja",
+      "where": "wheel/Wheel.ответы (meja kerja)",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Это тебе",
+      "target": "Ini buat lu",
+      "where": "wheel/Wheel.ответы (kasih barang)",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Добудь дерева",
+      "target": "Cari kayu",
+      "where": "wheel/Wheel.дрова",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Не надо",
+      "target": "Nggak usah",
+      "where": "wheel/Wheel.дрова",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Хватит",
+      "target": "Udah cukup",
+      "where": "wheel/Wheel.дрова",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Руби руками",
+      "target": "Tebang pakai tangan",
+      "where": "wheel/Wheel.дрова",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Можно рубить",
+      "target": "Boleh ditebang",
+      "where": "wheel/Wheel.дрова",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Не трогай",
+      "target": "Jangan disentuh",
+      "where": "wheel/Wheel.дрова",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Отдай",
+      "target": "Kasih ke gue",
+      "where": "wheel/Wheel.дрова (isi peti)",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Пусть лежит",
+      "target": "Biarin aja di situ",
+      "where": "wheel/Wheel.дрова (isi peti)",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Сходи в шахту",
+      "target": "Pergi ke tambang",
+      "where": "wheel/Wheel.вШахту",
+      "kind": "tombol roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Попросить…",
+      "target": "Minta tolong…",
+      "where": "wheel/Wheel (nama folder roda)",
+      "kind": "folder roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Попросить…/Добудь дерева",
+      "target": "Minta tolong…/Cari kayu",
+      "where": "wheel/Wheel (path folder roda untuk pilihan jumlah kayu)",
+      "kind": "folder roda",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Сначала выйдите из шахты",
+      "target": "Keluar dulu dari tambang",
+      "where": "wheel/Wheel (alasan tombol mati)",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Сначала вернитесь к дому",
+      "target": "Balik dulu ke rumah",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Боря замурован",
+      "target": "Borya kekurung tembok",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Боря в обмороке",
+      "target": "Borya lagi pingsan",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Боря спит",
+      "target": "Borya lagi tidur",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Боря злится",
+      "target": "Borya lagi bete",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Боря без сил",
+      "target": "Borya nggak ada tenaga",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Боря и так рядом",
+      "target": "Borya udah di deket lu",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Боря устал",
+      "target": "Borya capek",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Боря ранен",
+      "target": "Borya lagi terluka",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Боря и так уже это делает",
+      "target": "Borya emang lagi ngelakuin itu",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "У Бори нет руды",
+      "target": "Borya nggak punya bijih",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "У Бори нет кирки",
+      "target": "Borya nggak punya beliung",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Подойди к нему",
+      "target": "Deketin dia dulu",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Дома нет",
+      "target": "Belum ada rumah",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Кровать не в доме",
+      "target": "Kasurnya nggak ada di rumah",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Она и так его",
+      "target": "Itu emang udah kasur dia",
+      "where": "wheel/Wheel",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Сначала ответь Боре",
+      "target": "Jawab dulu Borya",
+      "where": "wheel/Wheel.ждёшь",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Сначала покажи место",
+      "target": "Tunjukin dulu tempatnya",
+      "where": "wheel/Wheel.ждёшь",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Отстань от Бори, он и так уже это делает",
+      "target": "Udahlah, Borya emang lagi ngerjain itu",
+      "where": "wheel/Wheel.дрова",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Идёт дождь",
+      "target": "Lagi hujan",
+      "where": "wheel/Wheel.дрова",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Мы глубоко в шахте",
+      "target": "Kita lagi jauh di dalam tambang",
+      "where": "wheel/Wheel.ГЛУБОКО_В_ШАХТЕ",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Пойдёт после дождя",
+      "target": "Dia bakal jalan habis hujan",
+      "where": "wheel/Wheel.вШахту",
+      "kind": "alasan tombol mati",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Сначала сам хоть что-нибудь сделай",
+      "target": "Lu kerjain sesuatu dulu dong",
+      "where": "wheel/Wheel.ПРОСЬБЫ_РАНО[0]",
+      "kind": "pesan tolak permintaan awal",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Только пришёл, а уже просишь?",
+      "target": "Baru nyampe udah minta-minta?",
+      "where": "wheel/Wheel.ПРОСЬБЫ_РАНО[1]",
+      "kind": "pesan tolak permintaan awal",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Пару минут поиграй сам",
+      "target": "Main sendiri dulu dua menit",
+      "where": "wheel/Wheel.ПРОСЬБЫ_РАНО[2]",
+      "kind": "pesan tolak permintaan awal",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Начни сам, просьбы подождут",
+      "target": "Mulai sendiri dulu, mintanya nanti",
+      "where": "wheel/Wheel.ПРОСЬБЫ_РАНО[3]",
+      "kind": "pesan tolak permintaan awal",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Боря пока посмотрит, как ты сам",
+      "target": "Borya liatin dulu lu kerja sendiri",
+      "where": "wheel/Wheel.ПРОСЬБЫ_РАНО[4]",
+      "kind": "pesan tolak permintaan awal",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Ты тут главный, вот и начни",
+      "target": "Lu bosnya, ya lu yang mulai",
+      "where": "wheel/Wheel.ПРОСЬБЫ_РАНО[5]",
+      "kind": "pesan tolak permintaan awal",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Руки есть? Вот и начни",
+      "target": "Punya tangan kan? Mulai gih",
+      "where": "wheel/Wheel.ПРОСЬБЫ_РАНО[6]",
+      "kind": "pesan tolak permintaan awal",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Сначала покажи, как ты умеешь",
+      "target": "Tunjukin dulu lu bisa apa",
+      "where": "wheel/Wheel.ПРОСЬБЫ_РАНО[7]",
+      "kind": "pesan tolak permintaan awal",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Сначала докажи, что ты не лентяй",
+      "target": "Buktiin dulu lu nggak mager",
+      "where": "wheel/Wheel.ПРОСЬБЫ_РАНО[8]",
+      "kind": "pesan tolak permintaan awal",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Хоть пару минут без просьб",
+      "target": "Dua menit aja deh tanpa minta-minta",
+      "where": "wheel/Wheel.ПРОСЬБЫ_РАНО[9]",
+      "kind": "pesan tolak permintaan awal",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Сначала ты, потом Боря",
+      "target": "Lu dulu, baru Borya",
+      "where": "wheel/Wheel.ПРОСЬБЫ_РАНО[10]",
+      "kind": "pesan tolak permintaan awal",
+      "classes": [
+        "net/donila/friend/wheel/Wheel"
+      ]
+    },
+    {
+      "source": "Где он:",
+      "target": "Lokasi:",
+      "where": "client/okno/ОкноБориScreen — label lokasi",
+      "kind": "teks GUI status Borya",
+      "classes": [
+        "net/donila/friend/client/okno/ОкноБориScreen"
+      ]
+    },
+    {
+      "source": "Что делает:",
+      "target": "Lagi ngapain:",
+      "where": "client/okno/ОкноБориScreen — label aktivitas",
+      "kind": "teks GUI status Borya",
+      "classes": [
+        "net/donila/friend/client/okno/ОкноБориScreen"
+      ]
+    },
+    {
+      "source": "Ему нужно:",
+      "target": "Dia butuh:",
+      "where": "client/okno/ОкноБориScreen — label kebutuhan",
+      "kind": "teks GUI status Borya",
+      "classes": [
+        "net/donila/friend/client/okno/ОкноБориScreen"
+      ]
+    },
+    {
+      "source": "Блоки",
+      "target": "Blok",
+      "where": "client/okno/ОкноБориScreen — label jumlah blok",
+      "kind": "teks GUI status Borya",
+      "classes": [
+        "net/donila/friend/client/okno/ОкноБориScreen"
+      ]
+    },
+    {
+      "source": "рядом с тобой",
+      "target": "deket lu",
+      "where": "client/okno/ОкноБориScreen — jarak kurang dari satu blok",
+      "kind": "teks GUI status Borya",
+      "classes": [
+        "net/donila/friend/client/okno/ОкноБориScreen"
+      ]
+    },
+    {
+      "source": "в \u0001 блоке от тебя",
+      "target": "\u0001 blok dari lu",
+      "where": "client/okno/ОкноБориScreen далью — recipe jarak satu blok",
+      "kind": "recipe concat dinamis",
+      "classes": [
+        "net/donila/friend/client/okno/ОкноБориScreen"
+      ]
+    },
+    {
+      "source": "в \u0001 блоках от тебя",
+      "target": "\u0001 blok dari lu",
+      "where": "client/okno/ОкноБориScreen далью — recipe jarak beberapa blok",
+      "kind": "recipe concat dinamis",
+      "classes": [
+        "net/donila/friend/client/okno/ОкноБориScreen"
+      ]
+    }
+  ]
+}

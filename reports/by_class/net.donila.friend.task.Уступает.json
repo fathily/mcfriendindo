@@ -1,0 +1,14 @@
+{
+  "class": "net/donila/friend/task/Уступает",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Уступает.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 5,
+  "literals": [
+    "Боря: мешаю строить — {} {}, пятюсь, {}-й раз из {}",
+    "Боря: мешаю строить — пятился {} раз, ухожу подальше",
+    "твой блок",
+    "ты сломал блок",
+    "ты целишься в мою клетку"
+  ]
+}

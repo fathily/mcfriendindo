@@ -1,0 +1,18 @@
+{
+  "class": "net/donila/friend/wood/Trees",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/wood/Trees.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 9,
+  "literals": [
+    "бревно поставил игрок: \u0001",
+    "брёвен больше 400 — не дерево",
+    "в постройке игры",
+    "живой листвы у брёвен \u0001 — не дерево",
+    "к дереву прижат блок игрока: \u0001",
+    "на кроне твоя постройка: \u0001",
+    "не бревно",
+    "рядом улей",
+    "ствол не на земле, живой листвы \u0001 — остатки"
+  ]
+}

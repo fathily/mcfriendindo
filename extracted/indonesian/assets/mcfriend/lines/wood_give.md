@@ -1,0 +1,23 @@
+# Принёс — отдаёт
+взгляд радость
+голос радость
+1. Nih! [взгляд радость] [тебе]
+2. Nih kayumu! [взгляд радость] [тебе]
+3. Kubawain! [взгляд радость] [тебе]
+4. Tangkap! [взгляд радость] [тебе]
+5. Beres. Ambil. [взгляд обычный] [тебе]
+6. Masih segar, baru dari pohon. [взгляд радость] [тебе]
+7. Nih, seperti yang kamu minta. [взгляд обычный] [тебе]
+8. Terima hasil kerjaku. [взгляд прищур] [тебе]
+9. Pengiriman kayu bakar! [взгляд радость] [тебе]
+10. Nih. Batang kayu yang bagus. [взгляд обычный] [тебе]
+11. Nih. Nggak usah makasih. [взгляд прищур] [тебе]
+12. Kayu bakarmu sudah datang. [взгляд радость] [тебе]
+13. Selesai! [взгляд радость] [тебе]
+14. Ambil, selagi segar. [взгляд прищур] [тебе]
+15. Nih. Susah payah membawanya. [взгляд недовольный] [тебе]
+16. Ini buatmu. [взгляд радость] [тебе]
+17. Nih, banyak. [взгляд радость] [тебе]
+18. Sesuai janji! [взгляд радость] [тебе]
+19. Terima! [взгляд радость] [тебе]
+20. Beres. Selanjutnya apa, bos? [взгляд вопрос] [тебе]

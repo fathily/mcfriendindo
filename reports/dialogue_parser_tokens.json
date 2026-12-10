@@ -1,0 +1,3022 @@
+{
+  "_about": "Dialogue parser vocabulary. These tokens drive line selection in talk/Lines and must NOT be translated.",
+  "tag_tokens": {
+    "[тебе]": 3841,
+    "[взгляд радость]": 821,
+    "[взгляд обычный]": 601,
+    "[взгляд испуг]": 425,
+    "[взгляд прищур]": 364,
+    "[взгляд вопрос]": 310,
+    "[взгляд удивление]": 246,
+    "[взгляд недовольный]": 222,
+    "[взгляд грусть]": 201,
+    "[голос спокойно]": 192,
+    "[взгляд настороженный]": 160,
+    "[неуверенный]": 156,
+    "[впервые]": 145,
+    "[смотрит на вещи]": 115,
+    "[взгляд злость]": 113,
+    "[голос ворчит]": 110,
+    "[пауза 1]": 108,
+    "[взгляд обида]": 97,
+    "[зомби]": 88,
+    "[скелет]": 87,
+    "[уверенный]": 82,
+    "[нейтральный]": 81,
+    "[паук]": 72,
+    "[голос вопрос]": 63,
+    "[ведьма]": 61,
+    "[в темноте]": 50,
+    "[крипер]": 41,
+    "[вена]": 40,
+    "[голос радость]": 40,
+    "[много]": 39,
+    "[один злой]": 39,
+    "[разбойник]": 32,
+    "[утопленник]": 30,
+    "[взгляд не испугался]": 25,
+    "[алмаз]": 22,
+    "[взгляд страх]": 22,
+    "[лук]": 22,
+    "[зверь]": 21,
+    "[изумруд]": 21,
+    "[топор]": 21,
+    "[арбалет]": 20,
+    "[кто-то]": 20,
+    "[меч]": 20,
+    "[роща есть]": 20,
+    "[голос злой]": 19,
+    "[броня]": 18,
+    "[охота]": 18,
+    "[уголь]": 18,
+    "[железо]": 17,
+    "[вызыватель]": 16,
+    "[лазурит]": 16,
+    "[золото]": 15,
+    "[много злых]": 15,
+    "[свой в деревне]": 15,
+    "[фантом]": 15,
+    "[выше]": 14,
+    "[эндермен]": 14,
+    "[за преградой]": 13,
+    "[красная пыль]": 13,
+    "[ниже]": 13,
+    "[слизень]": 13,
+    "[железная]": 12,
+    "[алмазная]": 11,
+    "[золотая]": 11,
+    "[кровати нет]": 11,
+    "[незеритовая]": 11,
+    "[без сил]": 10,
+    "[бодрый]": 10,
+    "[в обмороке]": 10,
+    "[дом далеко]": 10,
+    "[колесом]": 10,
+    "[лёг с тобой]": 10,
+    "[пауза 2]": 10,
+    "[первый взгляд]": 10,
+    "[сам]": 10,
+    "[твоя]": 10,
+    "[уставший]": 10,
+    "[энергия 0-3]": 10,
+    "[энергия 3-5]": 10,
+    "[энергия 5-7]": 10,
+    "[энергия 7-9]": 10,
+    "[энергия 9-10]": 10,
+    "[деревня в пустыне]": 9,
+    "[деревня в саванне]": 9,
+    "[деревня в снегах]": 9,
+    "[деревня на равнине]": 9,
+    "[деревянный]": 9,
+    "[заброшенная шахта]": 9,
+    "[иглу]": 9,
+    "[каменный]": 9,
+    "[крепость]": 9,
+    "[ничья]": 9,
+    "[первый такой]": 9,
+    "[пещера]": 9,
+    "[пирамида в пустыне]": 9,
+    "[руины троп]": 9,
+    "[своя]": 9,
+    "[строит сам]": 9,
+    "[хижина ведьмы]": 9,
+    "[храм в джунглях]": 9,
+    "[алмазный]": 8,
+    "[деревянная]": 8,
+    "[дикий]": 8,
+    "[железный]": 8,
+    "[золотой]": 8,
+    "[незеритовый]": 8,
+    "[ручной]": 8,
+    "[щит]": 8,
+    "[разрушенный портал]": 7,
+    "[ты пришёл]": 7,
+    "[вместе]": 6,
+    "[деревня в тайге]": 6,
+    "[каменная]": 6,
+    "[кожаная]": 6,
+    "[кольчужная]": 6,
+    "[на суше]": 6,
+    "[в воде]": 5,
+    "[ещё]": 5,
+    "[зазвенел]": 5,
+    "[зачарованное яблоко]": 5,
+    "[незерит]": 5,
+    "[ранен]": 5,
+    "[тотем]": 5,
+    "[элитры]": 5,
+    "[вода сверху]": 4,
+    "[голос урон]": 4,
+    "[дом]": 4,
+    "[за стеной]": 4,
+    "[лава звук]": 4,
+    "[лава сверху]": 4,
+    "[не под крышей]": 4,
+    "[снова]": 4,
+    "[гравий]": 3,
+    "[общее]": 3,
+    "[раз 1]": 3,
+    "[раз 2]": 3,
+    "[раз 3]": 3,
+    "[рощи нет]": 3,
+    "[стрелы]": 3,
+    "[сухой]": 3,
+    "[есть печка]": 2,
+    "[есть шерсть]": 2,
+    "[железа нет]": 2,
+    "[засвечусь]": 2,
+    "[зелёный]": 2,
+    "[карстовая]": 2,
+    "[мокрый]": 2,
+    "[не в снегу]": 2,
+    "[не дома]": 2,
+    "[не сидит]": 2,
+    "[нет других]": 2,
+    "[один раз]": 2,
+    "[под деревом]": 2,
+    "[под]": 2,
+    "[полнолуние]": 2,
+    "[пышная]": 2,
+    "[пятится]": 2,
+    "[сырое]": 2,
+    "[трезубец]": 2,
+    "[туда]": 2,
+    "[у дома]": 2,
+    "[уже видел]": 2,
+    "[умеет алмазный]": 2,
+    "[ясно]": 2,
+    "[аксолотль]": 1,
+    "[без торговца]": 1,
+    "[близко]": 1,
+    "[в деревне]": 1,
+    "[в снегу]": 1,
+    "[взгляд сильный прищур]": 1,
+    "[встречал торговца]": 1,
+    "[высоко]": 1,
+    "[ел сам]": 1,
+    "[есть укрытие]": 1,
+    "[кулаки]": 1,
+    "[летает]": 1,
+    "[летучая мышь]": 1,
+    "[моргнуть]": 1,
+    "[мурчит]": 1,
+    "[на меня]": 1,
+    "[на рельсы]": 1,
+    "[нарочно]": 1,
+    "[не встречал торговца]": 1,
+    "[не моргает]": 1,
+    "[не под деревом]": 1,
+    "[первой]": 1,
+    "[печка горит]": 1,
+    "[прячется]": 1,
+    "[рядом]": 1,
+    "[сидит]": 1,
+    "[спрут]": 1,
+    "[стриженая]": 1,
+    "[ты под дождём]": 1,
+    "[у реки]": 1,
+    "[храбрится]": 1
+  },
+  "default_token_lines": {
+    "голос спокойно": 144,
+    "взгляд радость": 128,
+    "голос радость": 103,
+    "голос ворчит": 73,
+    "взгляд обычный": 72,
+    "взгляд грусть": 46,
+    "взгляд недовольный": 45,
+    "взгляд вопрос": 26,
+    "взгляд испуг": 26,
+    "голос вопрос": 26,
+    "взгляд удивление": 20,
+    "взгляд обида": 19,
+    "голос злой": 18,
+    "взгляд настороженный": 14,
+    "взгляд злость": 13,
+    "взгляд прищур": 11,
+    "значок вена": 11,
+    "издалека": 6,
+    "голос урон": 5,
+    "голос урон, потом ворчит": 5,
+    "взгляд страх": 4,
+    "взгляд не испугался": 3,
+    "голос испуг": 3,
+    "группа fish": 3,
+    "издалека 24": 3,
+    "боится": 1,
+    "взгляд сильный прищур": 1,
+    "приоритет 10": 1
+  },
+  "headings": [
+    {
+      "file": "assets/mcfriend/lines/alive.md",
+      "line": 1,
+      "text": "Реплики про живое",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/allay.md",
+      "line": 1,
+      "text": "Аллей",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/angry_refuse.md",
+      "line": 1,
+      "text": "Злится — «Иди за мной» не слушает",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/armadillo.md",
+      "line": 1,
+      "text": "Армадилло",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/ask_bed_wanted.md",
+      "line": 1,
+      "text": "У кровати: очень хотел научиться драться",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/ask_fight_night.md",
+      "line": 1,
+      "text": "Сам просится ночью тренироваться драться",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/ask_mine_day.md",
+      "line": 1,
+      "text": "Сам просится в шахту (днём, наверху)",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/ask_mine_day_no.md",
+      "line": 1,
+      "text": "Ответил «Нет» на просьбу в шахту (наверху)",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/ask_mine_day_yes.md",
+      "line": 1,
+      "text": "Ответил «Пошли» на просьбу в шахту (наверху)",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/axolotl.md",
+      "line": 1,
+      "text": "Аксолотль",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bat.md",
+      "line": 1,
+      "text": "Летучая мышь",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_broken.md",
+      "line": 1,
+      "text": "Его кровать сломали",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_carry.md",
+      "line": 1,
+      "text": "Несёт кровать под навес",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_carry_follow.md",
+      "line": 1,
+      "text": "Несёт кровать, а ты зовёшь «Иди за мной»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_changed_here.md",
+      "line": 1,
+      "text": "Дошёл, а кровать уже не его",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_changed_way.md",
+      "line": 1,
+      "text": "Шёл к кровати, а она перестала быть его",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_double.md",
+      "line": 1,
+      "text": "Спим рядом на двойной",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_follow_up.md",
+      "line": 1,
+      "text": "Ты встал и ушёл — Боря встаёт и идёт за тобой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_go.md",
+      "line": 1,
+      "text": "Идёт спать ночью",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_new.md",
+      "line": 1,
+      "text": "Кровать стала его",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_taken.md",
+      "line": 1,
+      "text": "Ты лёг в его кровать",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_unreachable.md",
+      "line": 1,
+      "text": "К кровати не пройти",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_villager.md",
+      "line": 1,
+      "text": "Житель спит в Бориной кровати",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_villager_other.md",
+      "line": 1,
+      "text": "Житель спит в чужой кровати, а Боре спать негде",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_wet.md",
+      "line": 1,
+      "text": "Спит под дождём — навеса нет",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_wet_tired.md",
+      "line": 1,
+      "text": "Нет сил переносить кровать из-под дождя",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bed_yield.md",
+      "line": 1,
+      "text": "Уступил тебе кровать",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/bee.md",
+      "line": 1,
+      "text": "Пчела",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/blocks_ask.md",
+      "line": 1,
+      "text": "Просит землю: копать негде",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/blocks_dig_near.md",
+      "line": 1,
+      "text": "Копает рядом с тобой в походе",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/blocks_go.md",
+      "line": 1,
+      "text": "Уходит копать землю",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/blocks_ran_off.md",
+      "line": 1,
+      "text": "Ты убежал, не дождавшись",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/blocks_spot_moved.md",
+      "line": 1,
+      "text": "Его место оказалось у дома",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/blocks_thanks.md",
+      "line": 1,
+      "text": "Спасибо за кинутые блоки",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/blocks_too_many.md",
+      "line": 1,
+      "text": "У него и так много",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/boom.md",
+      "line": 1,
+      "text": "Взрыв рядом — динамита Боря не видел",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/camel.md",
+      "line": 1,
+      "text": "Верблюд",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/cat.md",
+      "line": 1,
+      "text": "Кот",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/chicken.md",
+      "line": 1,
+      "text": "Курица",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/cod.md",
+      "line": 1,
+      "text": "Треска",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/cow.md",
+      "line": 1,
+      "text": "Корова",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/dolphin.md",
+      "line": 1,
+      "text": "Дельфин",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/donkey.md",
+      "line": 1,
+      "text": "Осёл",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/faint_fall.md",
+      "line": 1,
+      "text": "Падает в обморок",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_arrows_out.md",
+      "line": 1,
+      "text": "Стрелы кончились",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_creeper_hop.md",
+      "line": 1,
+      "text": "Крипер зашипел: бьёт и отскакивает",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_creeper_hurt.md",
+      "line": 1,
+      "text": "Крипер рванул, Борю задело",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_creeper_pit.md",
+      "line": 1,
+      "text": "Не убежать: щит от крипера",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_creeper_safe.md",
+      "line": 1,
+      "text": "Крипер рванул, Боря цел",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_dodge.md",
+      "line": 1,
+      "text": "Увернулся от стрелы",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_gear_ask.md",
+      "line": 1,
+      "text": "Просит меч или броню",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_gear_broke.md",
+      "line": 1,
+      "text": "Сломалось",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_gear_fists.md",
+      "line": 1,
+      "text": "Пока кулаками",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_gear_got.md",
+      "line": 1,
+      "text": "Подобрал меч или броню",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_gear_more.md",
+      "line": 1,
+      "text": "Бросил другое",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_gear_too_good.md",
+      "line": 1,
+      "text": "Не по силам",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_help.md",
+      "line": 1,
+      "text": "Идёт помогать тебе",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_quit.md",
+      "line": 1,
+      "text": "Бросает драку",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_shield_arrow.md",
+      "line": 1,
+      "text": "Стрела в щит",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_sorry.md",
+      "line": 1,
+      "text": "А, извини!",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_start.md",
+      "line": 1,
+      "text": "Перед дракой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fight_won.md",
+      "line": 1,
+      "text": "Победил",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/first_meet.md",
+      "line": 1,
+      "text": "Первая встреча в новом мире",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fish.md",
+      "line": 1,
+      "text": "Рыба",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fish_in.md",
+      "line": 1,
+      "text": "Рыба: я в деле",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_allium.md",
+      "line": 1,
+      "text": "Цветок: лук-батун",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_azure_bluet.md",
+      "line": 1,
+      "text": "Цветок: хаустония серая",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_blue_orchid.md",
+      "line": 1,
+      "text": "Цветок: синяя орхидея",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_cornflower.md",
+      "line": 1,
+      "text": "Цветок: синий василёк",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_dandelion.md",
+      "line": 1,
+      "text": "Цветок: одуванчик",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_lilac.md",
+      "line": 1,
+      "text": "Цветок: сирень",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_lily_of_the_valley.md",
+      "line": 1,
+      "text": "Цветок: ландыш",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_many.md",
+      "line": 1,
+      "text": "Цветок: много разных цветов",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_orange_tulip.md",
+      "line": 1,
+      "text": "Цветок: оранжевый тюльпан",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_oxeye_daisy.md",
+      "line": 1,
+      "text": "Цветок: ромашка",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_peony.md",
+      "line": 1,
+      "text": "Цветок: пион",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_pink_tulip.md",
+      "line": 1,
+      "text": "Цветок: розовый тюльпан",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_pitcher_plant.md",
+      "line": 1,
+      "text": "Цветок: кувшинница",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_poppy.md",
+      "line": 1,
+      "text": "Цветок: мак",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_red_tulip.md",
+      "line": 1,
+      "text": "Цветок: красный тюльпан",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_rose_bush.md",
+      "line": 1,
+      "text": "Цветок: розовый куст",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_sunflower.md",
+      "line": 1,
+      "text": "Цветок: подсолнух",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_torchflower.md",
+      "line": 1,
+      "text": "Цветок: факельник",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_white_tulip.md",
+      "line": 1,
+      "text": "Цветок: белый тюльпан",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/flower_wither_rose.md",
+      "line": 1,
+      "text": "Цветок: визерская роза",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_arrows.md",
+      "line": 1,
+      "text": "Скелет стреляет",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_behind.md",
+      "line": 1,
+      "text": "Прячется у тебя за спиной",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_box.md",
+      "line": 1,
+      "text": "Окапывается",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_burrow.md",
+      "line": 1,
+      "text": "Роет нору",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_burrow_dontgo.md",
+      "line": 1,
+      "text": "Из норы: не уходи",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_burrow_here.md",
+      "line": 1,
+      "text": "Из норы: я тут",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_burrow_out.md",
+      "line": 1,
+      "text": "Вылез к тебе",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_burrow_self.md",
+      "line": 1,
+      "text": "Из норы: дом близко, бегу сам",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_burrow_still.md",
+      "line": 1,
+      "text": "Из норы: он ещё тут",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_cheer.md",
+      "line": 1,
+      "text": "Ты дерёшься, Боря подбадривает",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_creeper.md",
+      "line": 1,
+      "text": "Крипер зашипел",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_escort.md",
+      "line": 1,
+      "text": "Ночью в норе, просит проводить до дома",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_escort_again.md",
+      "line": 1,
+      "text": "Моб помешал: снова просит проводить",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_escort_home.md",
+      "line": 1,
+      "text": "Дошли до дома после проводов",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_escort_left.md",
+      "line": 1,
+      "text": "Ты его бросил и вернулся: снова просит",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_escort_morning.md",
+      "line": 1,
+      "text": "Проводы: наступило утро",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_escort_no.md",
+      "line": 1,
+      "text": "Ответил «Нет»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_escort_self.md",
+      "line": 1,
+      "text": "Проводы: дом рядом, дальше сам",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_escort_talk.md",
+      "line": 1,
+      "text": "Проводы: по дороге",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_escort_wrong.md",
+      "line": 1,
+      "text": "Проводы: ведёшь не к его дому",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_escort_yes.md",
+      "line": 1,
+      "text": "Ответил «Провожу»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_home.md",
+      "line": 1,
+      "text": "Бежит домой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_hurt.md",
+      "line": 1,
+      "text": "Ранен и увидел моба",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_in_house.md",
+      "line": 1,
+      "text": "Моб ворвался в дом",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_no_sleep.md",
+      "line": 1,
+      "text": "Не может лечь, монстры рядом",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_pillar.md",
+      "line": 1,
+      "text": "Сидит на столбе, внизу моб",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_refuse.md",
+      "line": 1,
+      "text": "Просьба колесом, а рядом злой моб",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_safe.md",
+      "line": 1,
+      "text": "Опасность кончилась",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_seen.md",
+      "line": 1,
+      "text": "Заметил злого моба",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_to_you.md",
+      "line": 1,
+      "text": "Бежит к тебе, за ним гонятся",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_warn.md",
+      "line": 1,
+      "text": "Сзади!",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_with_you.md",
+      "line": 1,
+      "text": "Ночью в норе, дома нет: просится с тобой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/foe_with_you_again.md",
+      "line": 1,
+      "text": "Моб помешал: снова просится с тобой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/follow_long_way.md",
+      "line": 1,
+      "text": "Долго шёл к тебе и дошёл",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/follow_me.md",
+      "line": 1,
+      "text": "Ты позвал его с собой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/follow_mine_home.md",
+      "line": 1,
+      "text": "Ты спустился в шахту, дом есть",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/follow_mine_out.md",
+      "line": 1,
+      "text": "Ты вышел из шахты",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/follow_mine_stop.md",
+      "line": 1,
+      "text": "Ты спустился в шахту, дома нет",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/follow_release.md",
+      "line": 1,
+      "text": "«Иди за мной» выключилась сама",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/follow_run_long.md",
+      "line": 1,
+      "text": "Долго бежим вместе",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fox.md",
+      "line": 1,
+      "text": "Лиса",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/frog.md",
+      "line": 1,
+      "text": "Лягушка",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_anywhere.md",
+      "line": 1,
+      "text": "Ты ответил «Ставь где хочешь» (печка)",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_broken.md",
+      "line": 1,
+      "text": "Ты сломал печку, в которой он плавил",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_fuel_taken.md",
+      "line": 1,
+      "text": "Ты забрал топливо: бурчит и подкладывает своё",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_give_fuel.md",
+      "line": 1,
+      "text": "Ты забрал топливо, топить больше нечем: просит вернуть",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_give_ingots.md",
+      "line": 1,
+      "text": "Ты забрал из его печки слитки: просит вернуть",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_give_ore.md",
+      "line": 1,
+      "text": "Ты забрал из его печки руду: просит вернуть",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_placed.md",
+      "line": 1,
+      "text": "Поставил печку",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_refuse.md",
+      "line": 1,
+      "text": "Обижен за печку: не идёт по «Иди за мной»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_returned.md",
+      "line": 1,
+      "text": "Ты вернул забранное из печки: радуется",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_show.md",
+      "line": 1,
+      "text": "Ты ответил «Сейчас покажу» (печка)",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_stone_ask.md",
+      "line": 1,
+      "text": "Просит булыжник на печку",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_stone_few.md",
+      "line": 1,
+      "text": "Спасибо за булыжник на печку, но мало",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_stone_thanks.md",
+      "line": 1,
+      "text": "Спасибо за булыжник на печку",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_wait.md",
+      "line": 1,
+      "text": "Стоит у печки, пока плавится",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_where.md",
+      "line": 1,
+      "text": "Где поставить печку",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/furnace_wood_refuse.md",
+      "line": 1,
+      "text": "Обижен за печку: отказ на «Добудь дерева»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fuse.md",
+      "line": 1,
+      "text": "Динамит поджёг ты — пока горит",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/fuse_after.md",
+      "line": 1,
+      "text": "Динамит поджёг ты — после взрыва",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_axe_better_main.md",
+      "line": 1,
+      "text": "Топор лучше того, что в деле",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_axe_better_spare.md",
+      "line": 1,
+      "text": "Топор лучше запасного",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_axe_spare.md",
+      "line": 1,
+      "text": "Топор про запас",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_axe_thanks.md",
+      "line": 1,
+      "text": "Спасибо за топор",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_axe_third.md",
+      "line": 1,
+      "text": "Третий топор, обратно",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_axe_too_good.md",
+      "line": 1,
+      "text": "Топор не по силам",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_busy.md",
+      "line": 1,
+      "text": "Занят, спасибо",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_full.md",
+      "line": 1,
+      "text": "Инвентарь полон",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_hoe_better_main.md",
+      "line": 1,
+      "text": "Мотыга лучше той, что в деле",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_hoe_better_spare.md",
+      "line": 1,
+      "text": "Мотыга лучше запасной",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_hoe_spare.md",
+      "line": 1,
+      "text": "Мотыга про запас",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_hoe_thanks.md",
+      "line": 1,
+      "text": "Спасибо за мотыгу",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_hoe_third.md",
+      "line": 1,
+      "text": "Третья мотыга, обратно",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_hoe_too_good.md",
+      "line": 1,
+      "text": "Мотыга не по силам",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_many.md",
+      "line": 1,
+      "text": "Дали много разом",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_pickaxe_better_main.md",
+      "line": 1,
+      "text": "Кирка лучше той, что в деле",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_pickaxe_better_spare.md",
+      "line": 1,
+      "text": "Кирка лучше запасной",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_pickaxe_spare.md",
+      "line": 1,
+      "text": "Кирка про запас",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_pickaxe_thanks.md",
+      "line": 1,
+      "text": "Спасибо за кирку",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_pickaxe_third.md",
+      "line": 1,
+      "text": "Третья кирка, обратно",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_pickaxe_too_good.md",
+      "line": 1,
+      "text": "Кирка не по силам",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_rod.md",
+      "line": 1,
+      "text": "Удочка",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_sapling.md",
+      "line": 1,
+      "text": "Ты кинул саженцы, ему их не хватает",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_sapling_many.md",
+      "line": 1,
+      "text": "Ты кинул саженцы, а их и так много",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_shovel_better_main.md",
+      "line": 1,
+      "text": "Лопата лучше той, что в деле",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_shovel_better_spare.md",
+      "line": 1,
+      "text": "Лопата лучше запасной",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_shovel_spare.md",
+      "line": 1,
+      "text": "Лопата про запас",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_shovel_thanks.md",
+      "line": 1,
+      "text": "Спасибо за лопату",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_shovel_third.md",
+      "line": 1,
+      "text": "Третья лопата, обратно",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_valuable.md",
+      "line": 1,
+      "text": "Ценная вещь от тебя",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/gift_worn.md",
+      "line": 1,
+      "text": "Почти сломан",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/glow_squid.md",
+      "line": 1,
+      "text": "Светящийся кальмар",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/go_home.md",
+      "line": 1,
+      "text": "Ты отправил его домой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/go_home_angry.md",
+      "line": 1,
+      "text": "Ты отправил его домой, а он злится",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/go_home_tired.md",
+      "line": 1,
+      "text": "Ты отправил его домой, а он без сил",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/goat.md",
+      "line": 1,
+      "text": "Коза",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/goodnight.md",
+      "line": 1,
+      "text": "Спокойной ночи",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/grove_go.md",
+      "line": 1,
+      "text": "Уходит сажать рощу",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hit_back.md",
+      "line": 1,
+      "text": "Третий удар во сне — даёт сдачи",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hit_back_missed.md",
+      "line": 1,
+      "text": "Сдачи — а не догнал",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/home_almost.md",
+      "line": 1,
+      "text": "Дом: почти дом",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/home_done.md",
+      "line": 1,
+      "text": "Дом: стало домом",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/home_start.md",
+      "line": 1,
+      "text": "Дом: начал обустраиваться",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/horse.md",
+      "line": 1,
+      "text": "Лошадь",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_animal_water.md",
+      "line": 1,
+      "text": "Зверь ушёл в воду, бросает",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_around_empty.md",
+      "line": 1,
+      "text": "Обошёл, зверей нет, просит или идёт к тебе",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_ask.md",
+      "line": 1,
+      "text": "Просит еду",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_back.md",
+      "line": 1,
+      "text": "С кнопкой: поел и вернулся, рядом с тобой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_came_to_you.md",
+      "line": 1,
+      "text": "Дома нет, пришёл к тебе голодный",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_cant_reach_chicken.md",
+      "line": 1,
+      "text": "Не добраться до курицы",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_cant_reach_cow.md",
+      "line": 1,
+      "text": "Не добраться до коровы",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_cant_reach_pig.md",
+      "line": 1,
+      "text": "Не добраться до свиньи",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_cant_reach_sheep.md",
+      "line": 1,
+      "text": "Не добраться до овцы",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_escaped.md",
+      "line": 1,
+      "text": "Зверь убежал, не догнал",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_eat_own.md",
+      "line": 1,
+      "text": "«Найди еды»: сам голоден, съел кусок",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_follow_empty.md",
+      "line": 1,
+      "text": "«Найди еды»: ты позвал «Иди за мной», а он ничего не успел",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_follow_give.md",
+      "line": 1,
+      "text": "«Найди еды»: ты позвал «Иди за мной», отдаёт, что успел",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_found_you.md",
+      "line": 1,
+      "text": "«Найди еды»: ты убежал, нашёл тебя и отдаёт",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_full.md",
+      "line": 1,
+      "text": "«Найди еды»: у тебя полный карман, кладёт рядом",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_give.md",
+      "line": 1,
+      "text": "«Найди еды»: принёс и отдаёт",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_none.md",
+      "line": 1,
+      "text": "«Найди еды»: вернулся ни с чем",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_ok.md",
+      "line": 1,
+      "text": "«Найди еды»: согласился и идёт",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_rain.md",
+      "line": 1,
+      "text": "«Найди еды» в дождь: отказ",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_refuse_furnace.md",
+      "line": 1,
+      "text": "«Найди еды»: обижен за печку, отказ",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_refuse_hit.md",
+      "line": 1,
+      "text": "«Найди еды»: обижен за удары, отказ",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_refuse_loot.md",
+      "line": 1,
+      "text": "«Найди еды»: обижен за добычу, отказ",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_refuse_push.md",
+      "line": 1,
+      "text": "«Найди еды»: обижен, что столкнул в воду, отказ",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_refuse_wall.md",
+      "line": 1,
+      "text": "«Найди еды»: обижен за стену, отказ",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_tired.md",
+      "line": 1,
+      "text": "«Найди еды» без сил: отказ",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_fetch_underground.md",
+      "line": 1,
+      "text": "«Найди еды» под землёй",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_follow_grumble.md",
+      "line": 1,
+      "text": "С кнопкой: бурчит на ходу",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_give_own.md",
+      "line": 1,
+      "text": "Отдаёт тебе свою",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_go.md",
+      "line": 1,
+      "text": "С кнопкой: схожу поесть, догоню",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_go_home.md",
+      "line": 1,
+      "text": "Совсем голоден, тебя нет, идёт домой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_golden_eaten.md",
+      "line": 1,
+      "text": "Съел золотое яблоко от беды",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_golden_given.md",
+      "line": 1,
+      "text": "Ты дал золотое яблоко, бережёт",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_golden_instead.md",
+      "line": 1,
+      "text": "Дал яблоко вместо еды: бережёт и просит обычную",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_got.md",
+      "line": 1,
+      "text": "Добыл",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_hunt.md",
+      "line": 1,
+      "text": "Идёт на охоту",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_hunt_fail.md",
+      "line": 1,
+      "text": "Охота не вышла, просит у тебя",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_lazy_ask.md",
+      "line": 1,
+      "text": "Мог бы сам, но просит, 1 из 10",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_long_waited.md",
+      "line": 1,
+      "text": "Ты пришёл, а он давно голодный",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_meat_water.md",
+      "line": 1,
+      "text": "Мясо упало в воду, бросает через 5 с",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_mine.md",
+      "line": 1,
+      "text": "Ты подобрал его добычу, возмущается",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_mine_no.md",
+      "line": 1,
+      "text": "Не отдал его добычу, обиделся",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_mine_refuse.md",
+      "line": 1,
+      "text": "Обижен за добычу: не идёт по «Иди за мной»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_mine_thanks.md",
+      "line": 1,
+      "text": "Отдал его добычу назад, радуется",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_mine_wood_refuse.md",
+      "line": 1,
+      "text": "Обижен за добычу: отказ на «Добудь дерева»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_never_mind.md",
+      "line": 1,
+      "text": "Ты отказал или промолчал",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_not_food.md",
+      "line": 1,
+      "text": "Дал не еду",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_raw.md",
+      "line": 1,
+      "text": "Ест сырое, печки нет",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_remind.md",
+      "line": 1,
+      "text": "Напоминает",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_spotted.md",
+      "line": 1,
+      "text": "По пути заметил зверя",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_thanks.md",
+      "line": 1,
+      "text": "Ты дал еду, спасибо",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_unasked_plenty.md",
+      "line": 1,
+      "text": "Еда без просьбы: и так много",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_unasked_thanks.md",
+      "line": 1,
+      "text": "Еда без просьбы: спасибо",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_village_house.md",
+      "line": 1,
+      "text": "Забежал в дом жителя за едой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/hunger_you_eat.md",
+      "line": 1,
+      "text": "Ты ешь, он просит кусочек",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/inv_drop.md",
+      "line": 1,
+      "text": "Выкидывает лишнее",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/inv_follow_full.md",
+      "line": 1,
+      "text": "«Иди за мной», забит, дом далеко",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/inv_follow_unload.md",
+      "line": 1,
+      "text": "«Иди за мной», забит, дом ближе 32",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/inv_go_unload.md",
+      "line": 1,
+      "text": "Посреди дела забит, идёт домой разгрузиться",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/iron_ask.md",
+      "line": 1,
+      "text": "Просит железо",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/iron_golem.md",
+      "line": 1,
+      "text": "Железный голем",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/iron_made.md",
+      "line": 1,
+      "text": "Сделал железную вещь",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/iron_thanks.md",
+      "line": 1,
+      "text": "Спасибо за железо после просьбы",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/iron_thanks_unasked.md",
+      "line": 1,
+      "text": "Спасибо за железо без просьбы",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/left_behind.md",
+      "line": 1,
+      "text": "Отстал от тебя",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/lightning.md",
+      "line": 1,
+      "text": "Молния рядом",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/lightning_bed.md",
+      "line": 1,
+      "text": "Молния, сценка 15 — вторая половина",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/lightning_hid.md",
+      "line": 1,
+      "text": "Молния, сценка 12 — вторая половина",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/llama.md",
+      "line": 1,
+      "text": "Лама",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ancient_city_first.md",
+      "line": 1,
+      "text": "Древний город впервые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ask_along.md",
+      "line": 1,
+      "text": "Просится с тобой в шахту",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ask_no.md",
+      "line": 1,
+      "text": "Ответил «Нет»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ask_yes.md",
+      "line": 1,
+      "text": "Ответил «Пошли»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_berries_ask.md",
+      "line": 1,
+      "text": "Ягоды: перед едой, первый раз",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_berries_ate.md",
+      "line": 1,
+      "text": "Ягоды: после еды",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_breeze_first.md",
+      "line": 1,
+      "text": "Бриз впервые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_canyon_first.md",
+      "line": 1,
+      "text": "Каньон впервые, у края",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_canyon_lava.md",
+      "line": 1,
+      "text": "Лава на дне каньона",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_cart_chest.md",
+      "line": 1,
+      "text": "Тележка с сундуком в заброшенной шахте",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_danger_signs.md",
+      "line": 1,
+      "text": "Приметы опасности",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_deep_dark_first.md",
+      "line": 1,
+      "text": "Глубокая тьма впервые, вне города",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_dripstone_first.md",
+      "line": 1,
+      "text": "Карстовая пещера, впервые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_dungeon_after.md",
+      "line": 1,
+      "text": "Темница впервые, после победы",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_dungeon_spawner.md",
+      "line": 1,
+      "text": "Спавнер в темнице",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_end_dragon_won.md",
+      "line": 1,
+      "text": "Ты победил дракона",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_end_portal_open.md",
+      "line": 1,
+      "text": "Портал в Край открылся",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_end_portal_room.md",
+      "line": 1,
+      "text": "Комната с порталом в Край",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_exhausted_home.md",
+      "line": 1,
+      "text": "Без сил в шахте с тобой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_first_coal.md",
+      "line": 1,
+      "text": "Первый свой уголь",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_first_diamond.md",
+      "line": 1,
+      "text": "Первый свой алмаз",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_first_emerald.md",
+      "line": 1,
+      "text": "Первый свой изумруд",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_first_gold.md",
+      "line": 1,
+      "text": "Первое своё золото",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_first_iron.md",
+      "line": 1,
+      "text": "Первое своё железо",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_first_lapis.md",
+      "line": 1,
+      "text": "Первый свой лазурит",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_first_meet_recall.md",
+      "line": 1,
+      "text": "Вспоминает прерванную первую встречу",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_first_redstone.md",
+      "line": 1,
+      "text": "Первая своя красная пыль",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_fossil_first.md",
+      "line": 1,
+      "text": "Окаменелость впервые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_geode_first.md",
+      "line": 1,
+      "text": "Жеода впервые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_geode_play.md",
+      "line": 1,
+      "text": "Жеода, ты стоишь, играет с кристаллами",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_heard_brave.md",
+      "line": 1,
+      "text": "Слышит моба, которого не видно: не боится",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_heard_scared.md",
+      "line": 1,
+      "text": "Слышит моба, которого не видно: тревожно",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_huge_cave_first.md",
+      "line": 1,
+      "text": "Огромная пещера впервые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_library.md",
+      "line": 1,
+      "text": "Библиотека в крепости",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_lush_first.md",
+      "line": 1,
+      "text": "Пышная пещера, впервые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_mineshaft_first.md",
+      "line": 1,
+      "text": "Заброшенная шахта, впервые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_nether_portal_lit.md",
+      "line": 1,
+      "text": "Ты зажёг портал в ад",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_nether_return.md",
+      "line": 1,
+      "text": "Ты вернулся из ада и догнал его",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_old_pickaxe_broke.md",
+      "line": 1,
+      "text": "Кирка хозяйки сломалась",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_old_pickaxe_worn.md",
+      "line": 1,
+      "text": "Кирка хозяйки вот-вот сломается",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ore_cant_pickaxe.md",
+      "line": 1,
+      "text": "Руду не берёт его кирка",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ore_give.md",
+      "line": 1,
+      "text": "Отдаёт руду по кнопке",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ore_keep.md",
+      "line": 1,
+      "text": "Оставил себе руду по «Отдай мне руду»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ore_lava_behind.md",
+      "line": 1,
+      "text": "Чует лаву за рудой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ore_lava_near.md",
+      "line": 1,
+      "text": "Руда есть, но рядом лава",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ore_opened.md",
+      "line": 1,
+      "text": "Ты вскрыл руду",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ore_return.md",
+      "line": 1,
+      "text": "Отдаёт руду, которую подобрал за тобой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ore_seen.md",
+      "line": 1,
+      "text": "Боря сам заметил руду",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_pickaxe_ask.md",
+      "line": 1,
+      "text": "Просит кирку",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_pickaxe_broke.md",
+      "line": 1,
+      "text": "Сломалась кирка",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_pickaxe_learned.md",
+      "line": 1,
+      "text": "Научился копать",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_rails.md",
+      "line": 1,
+      "text": "Рельсы в заброшенной шахте",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_ruined_portal.md",
+      "line": 1,
+      "text": "Разрушенный портал",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_shrieker.md",
+      "line": 1,
+      "text": "Скалковый крикун",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_silverfish.md",
+      "line": 1,
+      "text": "Чешуйница из сломанного камня",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_slime_first.md",
+      "line": 1,
+      "text": "Слизень впервые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_solo_go.md",
+      "line": 1,
+      "text": "«Сходи в шахту»: согласился и пошёл",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_solo_guest.md",
+      "line": 1,
+      "text": "Ты пришёл к нему в его шахту",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_solo_rain.md",
+      "line": 1,
+      "text": "«Сходи в шахту» в дождь: подождёт и пойдёт сам",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_solo_with_you.md",
+      "line": 1,
+      "text": "Ты уходишь из его шахты: идёт с тобой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_spawner_broken.md",
+      "line": 1,
+      "text": "Ты сломал спавнер",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_spawner_spiders.md",
+      "line": 1,
+      "text": "Спавнер пещерных пауков в заброшенной шахте",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_spawner_torch.md",
+      "line": 1,
+      "text": "Из спавнера лезут мобы, поставь факел",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_stronghold_first.md",
+      "line": 1,
+      "text": "Крепость впервые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_tired_stop.md",
+      "line": 1,
+      "text": "Устал посреди жилы",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_trial_first.md",
+      "line": 1,
+      "text": "Испытательные залы впервые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_trial_start.md",
+      "line": 1,
+      "text": "Началось испытание",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_vault_open.md",
+      "line": 1,
+      "text": "Ты открыл хранилище ключом",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_warden.md",
+      "line": 1,
+      "text": "Пришёл Варден",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mine_web_stuck.md",
+      "line": 1,
+      "text": "Застрял в паутине",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/moon.md",
+      "line": 1,
+      "text": "Луна",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mooshroom.md",
+      "line": 1,
+      "text": "Грибная корова",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/morning.md",
+      "line": 1,
+      "text": "Проснулся утром",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/mule.md",
+      "line": 1,
+      "text": "Мул",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/no_bed.md",
+      "line": 1,
+      "text": "Устал, а кровати нет",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/no_home.md",
+      "line": 1,
+      "text": "Устал, а дома нет",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/no_strength.md",
+      "line": 1,
+      "text": "Без сил — бросает всё",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/ocelot.md",
+      "line": 1,
+      "text": "Оцелот",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/on_fire.md",
+      "line": 1,
+      "text": "Горит",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/panda.md",
+      "line": 1,
+      "text": "Панда",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/parrot.md",
+      "line": 1,
+      "text": "Попугай",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/pig.md",
+      "line": 1,
+      "text": "Свинья",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/polar_bear.md",
+      "line": 1,
+      "text": "Белый медведь",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/pufferfish.md",
+      "line": 1,
+      "text": "Иглобрюх",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/push_refuse.md",
+      "line": 1,
+      "text": "Столкнул в воду, он злится: «Иди за мной» не слушает",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/push_water.md",
+      "line": 1,
+      "text": "Ты столкнул его в воду",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/push_wood_refuse.md",
+      "line": 1,
+      "text": "Столкнул в воду, он злится: отказ на «Добудь дерева»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/rabbit.md",
+      "line": 1,
+      "text": "Кролик",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/rain_end.md",
+      "line": 1,
+      "text": "Дождь кончился",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/rain_hid.md",
+      "line": 1,
+      "text": "Спрятался",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/rain_home.md",
+      "line": 1,
+      "text": "Спрятался дома",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/rain_none.md",
+      "line": 1,
+      "text": "Укрытия нет",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/rain_run.md",
+      "line": 1,
+      "text": "Бежит прятаться",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/rain_start.md",
+      "line": 1,
+      "text": "Дождь начался",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/rain_wait.md",
+      "line": 1,
+      "text": "Пережидает",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/refuse_order.md",
+      "line": 1,
+      "text": "Без сил — не пойдёт",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/salmon.md",
+      "line": 1,
+      "text": "Лосось",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sapling_go.md",
+      "line": 1,
+      "text": "Уходит к срубленному дереву за саженцами",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sheep.md",
+      "line": 1,
+      "text": "Овца",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/shovel_too_good.md",
+      "line": 1,
+      "text": "Лопата не по силам",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sleep_bed_you_placed.md",
+      "line": 1,
+      "text": "Лёг в кровать, которую ты ему поставил",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sleep_day.md",
+      "line": 1,
+      "text": "Днём ложится — без сил",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sleep_no_bed_near_you.md",
+      "line": 1,
+      "text": "Спать рядом с тобой негде",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sleep_rain.md",
+      "line": 1,
+      "text": "Устал — идёт спать под дождём",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sleep_storm.md",
+      "line": 1,
+      "text": "Ты лёг днём в грозу — и он",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sleep_woke_alone_far.md",
+      "line": 1,
+      "text": "Проснулся, а тебя нет: перенёсся с кроватью",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sleep_woke_you_here.md",
+      "line": 1,
+      "text": "Проснулся, ты рядом",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sleep_woke_you_near.md",
+      "line": 1,
+      "text": "Проснулся, ты недалеко: пришёл с кроватью",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sniffer.md",
+      "line": 1,
+      "text": "Сниффер",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/snow.md",
+      "line": 1,
+      "text": "Снег",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/snow_golem.md",
+      "line": 1,
+      "text": "Снежный голем",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/squid.md",
+      "line": 1,
+      "text": "Кальмар",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/stare.md",
+      "line": 1,
+      "text": "На него смотрят",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/stone_ask.md",
+      "line": 1,
+      "text": "Просит булыжник",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/stone_dig_near.md",
+      "line": 1,
+      "text": "Копает камень рядом с тобой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/stone_go.md",
+      "line": 1,
+      "text": "Уходит за камнем себе",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/stone_made.md",
+      "line": 1,
+      "text": "Сделал каменную вещь",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/stone_pickaxe_here.md",
+      "line": 1,
+      "text": "Кирка сломалась, делает новую на месте",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/stone_ran_off.md",
+      "line": 1,
+      "text": "Ты ушёл, не дождавшись, пока он копал камень",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/stone_thanks.md",
+      "line": 1,
+      "text": "Спасибо за кинутый булыжник",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/sun.md",
+      "line": 1,
+      "text": "Солнце",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/table_anywhere.md",
+      "line": 1,
+      "text": "Ты ответил «Ставь где хочешь»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/table_placed.md",
+      "line": 1,
+      "text": "Поставил верстак дома",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/table_show.md",
+      "line": 1,
+      "text": "Ты ответил «Сейчас покажу»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/table_where.md",
+      "line": 1,
+      "text": "Где поставить верстак",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/tadpole.md",
+      "line": 1,
+      "text": "Головастик",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/thought.md",
+      "line": 1,
+      "text": "Мысли вслух",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/tired.md",
+      "line": 1,
+      "text": "Устал — энергия ниже 5",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/tired_follow.md",
+      "line": 1,
+      "text": "Устал, а идёт за тобой",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/tired_wait.md",
+      "line": 1,
+      "text": "Устал днём — ждёт ночи у кровати",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/tools_axe_forest.md",
+      "line": 1,
+      "text": "Делает топор в лесу",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/tools_axe_myself.md",
+      "line": 1,
+      "text": "Сделаю топор сам",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/tools_go.md",
+      "line": 1,
+      "text": "Уходит за деревом себе",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/tools_made.md",
+      "line": 1,
+      "text": "Сделал вещь",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/tools_no_trees.md",
+      "line": 1,
+      "text": "Рубить негде, просит дерево",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/tools_thanks.md",
+      "line": 1,
+      "text": "Спасибо за кинутое нужное",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/trader_llama.md",
+      "line": 1,
+      "text": "Торговая лама",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/tropical_fish.md",
+      "line": 1,
+      "text": "Тропическая рыба",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/turtle.md",
+      "line": 1,
+      "text": "Черепаха",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/villager.md",
+      "line": 1,
+      "text": "Житель",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/walled_break.md",
+      "line": 1,
+      "text": "Не открыл: ломает сам",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/walled_leave.md",
+      "line": 1,
+      "text": "Ушёл навсегда",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/walled_refuse.md",
+      "line": 1,
+      "text": "Замуровал, он злится: «Иди за мной» не слушает",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/walled_shelter.md",
+      "line": 1,
+      "text": "Замуровал, а ты запрыгнул к нему: укрытие",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/walled_warn.md",
+      "line": 1,
+      "text": "Замуровал и снова закрыл проход: предупреждение",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/walled_why.md",
+      "line": 1,
+      "text": "Ты его замуровал",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/walled_wood_refuse.md",
+      "line": 1,
+      "text": "Замуровал, он злится: отказ на «Добудь дерева»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wandering_trader.md",
+      "line": 1,
+      "text": "Странствующий торговец",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/water_before.md",
+      "line": 1,
+      "text": "Перед водой — дорога легла через воду",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/water_in.md",
+      "line": 1,
+      "text": "Плюхнулся — вошёл в воду",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/water_out.md",
+      "line": 1,
+      "text": "Вылез из воды",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/water_weak.md",
+      "line": 1,
+      "text": "В воде, а силы кончаются",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/woke_by_you.md",
+      "line": 1,
+      "text": "Ты разбудил его колесом",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/woke_faint.md",
+      "line": 1,
+      "text": "Очнулся после обморока",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/woke_hit.md",
+      "line": 1,
+      "text": "Ударили спящего или в обмороке",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/woke_tired.md",
+      "line": 1,
+      "text": "Проснулся, не выспавшись",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/woke_wet.md",
+      "line": 1,
+      "text": "Дождь пошёл, когда он уже спал",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wolf.md",
+      "line": 1,
+      "text": "Волк",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_already.md",
+      "line": 1,
+      "text": "Уже рубит, а ты попросил снова",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_angry.md",
+      "line": 1,
+      "text": "Злится — отказ",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_apple.md",
+      "line": 1,
+      "text": "Подобрал яблоко",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_ask_no.md",
+      "line": 1,
+      "text": "Ты не разрешил",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_ask_yes.md",
+      "line": 1,
+      "text": "Ты разрешил",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_ask_yours.md",
+      "line": 1,
+      "text": "Спрашивает про твоё дерево",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_axe_broke.md",
+      "line": 1,
+      "text": "Топор сломался, запасного нет",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_axe_got.md",
+      "line": 1,
+      "text": "Ты бросил топор",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_axe_too_good.md",
+      "line": 1,
+      "text": "Таким топором пока не умеет",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_bag_free.md",
+      "line": 1,
+      "text": "У тебя появилось место — отдаёт",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_bag_full.md",
+      "line": 1,
+      "text": "Ты не поднял брёвна",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_by_hand.md",
+      "line": 1,
+      "text": "Рубит руками",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_chest_taken.md",
+      "line": 1,
+      "text": "Брёвна в сундуке ты уже забрал",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_come_down.md",
+      "line": 1,
+      "text": "Ты наверху, не докинуть — «спускайся»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_enough.md",
+      "line": 1,
+      "text": "«Хватит» — несёт, что успел",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_from_chest.md",
+      "line": 1,
+      "text": "Принёс из сундука",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_give.md",
+      "line": 1,
+      "text": "Принёс — отдаёт",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_give_again.md",
+      "line": 1,
+      "text": "Не дотянулся — отдаст ещё раз",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_help_already.md",
+      "line": 1,
+      "text": "Помогает, а ты попросил «Добудь дерева»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_help_far.md",
+      "line": 1,
+      "text": "Помогает — дерево вдали",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_help_follow_empty.md",
+      "line": 1,
+      "text": "«Иди за мной»: ты ушёл, ничего не успел",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_help_follow_give.md",
+      "line": 1,
+      "text": "«Иди за мной»: ты ушёл, отдаёт, что успел",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_help_give.md",
+      "line": 1,
+      "text": "Ты перестал рубить — отдаёт всё",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_help_no_trees.md",
+      "line": 1,
+      "text": "Помогает — других деревьев нет",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_help_offer.md",
+      "line": 1,
+      "text": "Видит, что ты рубишь, — предлагает помощь",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_help_ran_off.md",
+      "line": 1,
+      "text": "Помогал, а ты убежал",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_help_start.md",
+      "line": 1,
+      "text": "Берётся за соседнее дерево",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_help_wait.md",
+      "line": 1,
+      "text": "Помогает — деревья кончились, ждёт тебя",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_in_chest.md",
+      "line": 1,
+      "text": "Положил в сундук",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_met_give.md",
+      "line": 1,
+      "text": "Отдаёт при встрече",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_more_chest.md",
+      "line": 1,
+      "text": "Ещё? А в сундуке лежат прошлые",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_night.md",
+      "line": 1,
+      "text": "Ночью идёт рубить",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_no_axe.md",
+      "line": 1,
+      "text": "Нет топора — просит",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_none.md",
+      "line": 1,
+      "text": "Вернулся ни с чем",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_other_kind.md",
+      "line": 1,
+      "text": "Твоей породы рядом нет",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_rain_hide.md",
+      "line": 1,
+      "text": "Прячется под деревом",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_rain_near_give.md",
+      "line": 1,
+      "text": "Ты рядом, когда пошёл дождь",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_rain_refuse.md",
+      "line": 1,
+      "text": "Дождь — отказ",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_rain_shelter_give.md",
+      "line": 1,
+      "text": "Ты подошёл к его укрытию",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_rain_stop.md",
+      "line": 1,
+      "text": "Дождь пошёл посреди рубки",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_ran_out.md",
+      "line": 1,
+      "text": "Деревья кончились — отдаёт, сколько нашёл",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_rested_give.md",
+      "line": 1,
+      "text": "Выспался — отдаёт, что успел до сна",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_resume.md",
+      "line": 1,
+      "text": "Проснулся — идёт дорубать",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_search_far.md",
+      "line": 1,
+      "text": "Рядом деревьев нет — ищет дальше",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_start.md",
+      "line": 1,
+      "text": "Берётся за «Добудь дерева»",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_thanks_more.md",
+      "line": 1,
+      "text": "Ты бросил другое полезное",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_tired_refuse.md",
+      "line": 1,
+      "text": "Без сил — отказ",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_tired_stop.md",
+      "line": 1,
+      "text": "Силы кончились посреди рубки",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_toss_from.md",
+      "line": 1,
+      "text": "К тебе не подойти — бросает снизу",
+      "has_cyrillic": true
+    },
+    {
+      "file": "assets/mcfriend/lines/wood_toss_level.md",
+      "line": 1,
+      "text": "К тебе не подойти, а ты не выше: бросает с места",
+      "has_cyrillic": true
+    }
+  ]
+}

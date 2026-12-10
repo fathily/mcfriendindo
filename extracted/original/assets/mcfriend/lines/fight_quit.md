@@ -1,0 +1,17 @@
+# Abandons the fight
+взгляд испуг
+1. Oh, there are more of them! [взгляд испуг] [ещё]
+2. We didn't agree to this! [взгляд недовольный] [ещё]
+3. Where did you all come from?! [взгляд испуг] [ещё]
+4. One on one, I said! [взгляд испуг] [ещё]
+5. I can't handle you all! [взгляд испуг] [ещё]
+6. That's it, I can't anymore! [взгляд испуг] [ранен]
+7. Ow! I've had enough! [взгляд испуг] [ранен]
+8. It hurts! I'm out! [взгляд испуг] [ранен]
+9. One more like that, and that's it! [взгляд испуг] [ранен]
+10. Okay, I've had enough. [взгляд недовольный] [ранен]
+11. No, this is too much! [взгляд испуг]
+12. I changed my mind! [взгляд испуг]
+13. Another time! [взгляд испуг]
+14. A draw! A draw! [взгляд испуг]
+15. That was a bad idea! [взгляд испуг]

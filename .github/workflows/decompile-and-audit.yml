@@ -1,0 +1,91 @@
+name: Decompile and audit MCFriend JARs
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/indonesian-genz-rebuild
+    paths:
+      - 'tools/**'
+      - '.github/workflows/decompile-and-audit.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip zip
+
+      - name: Extract and decompile both JARs
+        run: |
+          chmod +x tools/extract_and_decompile.sh
+          ./tools/extract_and_decompile.sh
+
+      - name: Scan for untranslated text
+        run: python3 tools/scan_untranslated.py
+
+      - name: Stage text resources and decompiled sources for review
+        run: |
+          set -euo pipefail
+          rm -rf extracted decompiled
+          mkdir -p extracted decompiled
+          # Only text-like resources are committed; textures and binaries stay out of git.
+          for tree in original indonesian; do
+            if [ -d "work/extract/$tree" ]; then
+              (cd "work/extract/$tree" && find . -type f \
+                \( -name '*.json' -o -name '*.json5' -o -name '*.toml' -o -name '*.properties' \
+                   -o -name '*.xml' -o -name '*.yaml' -o -name '*.yml' -o -name '*.txt' \
+                   -o -name '*.md' -o -name '*.lang' -o -name '*.mcmeta' -o -name '*.cfg' \) \
+                -size -512k -print0 | tar --null -cf - --files-from -) \
+                | tar -xf - -C "extracted" --one-top-level="$tree"
+            fi
+            if [ -d "work/decompiled/$tree" ]; then
+              (cd "work/decompiled/$tree" && find . -type f -name '*.java' -size -512k -print0 | tar --null -cf - --files-from -) \
+                | tar -xf - -C "decompiled" --one-top-level="$tree"
+            fi
+            cp -f "work/extract/$tree.filelist.txt" "extracted/$tree.filelist.txt" 2>/dev/null || true
+          done
+          du -sh extracted decompiled reports || true
+
+      - name: Commit extraction results back to the branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A extracted decompiled reports
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+          else
+            git commit -m 'ci: extraction, decompilation and untranslated-text audit of both JARs'
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
+
+      - name: Upload full artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcfriend-decompiled
+          path: |
+            work/extract
+            work/decompiled
+            reports
+          retention-days: 14

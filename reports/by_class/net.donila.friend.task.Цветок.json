@@ -1,0 +1,13 @@
+{
+  "class": "net/donila/friend/task/Цветок",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Цветок.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 4,
+  "literals": [
+    "Боря: цветок, сказать не вышло: {}",
+    "говорит про цветок",
+    "идёт к цветку",
+    "смотрит на цветок"
+  ]
+}

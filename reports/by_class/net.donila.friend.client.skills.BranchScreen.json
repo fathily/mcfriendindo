@@ -1,0 +1,17 @@
+{
+  "class": "net/donila/friend/client/skills/BranchScreen",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/client/skills/BranchScreen.java",
+  "in_audited_scope": true,
+  "client_package": true,
+  "unresolved_count": 8,
+  "literals": [
+    "\u0001 — ступень \u0001",
+    ". Нагибайся",
+    "Место в древе — не решено",
+    "Можно взять — нужно очко",
+    "Очки: \u0001",
+    "Пока очень забаговано",
+    "Сначала: \u0001",
+    "Что здесь будет — решим."
+  ]
+}

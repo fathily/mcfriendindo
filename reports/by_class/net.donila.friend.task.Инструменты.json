@@ -1,0 +1,14 @@
+{
+  "class": "net/donila/friend/task/Инструменты",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Инструменты.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 5,
+  "literals": [
+    " (перерыв)",
+    "Боря: инструмент {} от тебя — класть некуда, мешок полон: подержу и верну",
+    "Боря: инструмент {} от тебя — поднял",
+    "Боря: инструменты — вышел из игры, не кинув {} шт., кинул сейчас",
+    "Боря: инструменты, {} — {}фраза {}, обратно {} шт."
+  ]
+}

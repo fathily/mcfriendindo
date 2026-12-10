@@ -1,0 +1,20 @@
+{
+  "_about": "Batch 14. Teks UI yang dipakai bersama oleh beberapa layar skill. Konstanta static final String di Java di-inline ke setiap class pemakainya, jadi entri yang dipin ke Branches/BranchScreen/SkillsScreen TIDAK ikut mengganti salinan yang sama di FightScreen dan MineScreen. Entri di bawah menambahkan pin untuk dua class itu saja, dengan target identik supaya terminologinya konsisten.",
+  "_sumber_daftar": [
+    "reports/by_class/net.donila.friend.client.skills.FightScreen.json",
+    "reports/by_class/net.donila.friend.client.skills.MineScreen.json"
+  ],
+  "_catatan": "Target disamakan persis dengan terjemahan yang sudah dipakai di java_literals.json dan java_literals_extra.json.",
+  "entries": [
+    { "source": "Откроется позже", "target": "Nanti kebuka", "where": "client/skills/FightScreen status node terkunci", "kind": "status skill", "classes": ["net/donila/friend/client/skills/FightScreen"] },
+    { "source": "Можно взять — нужно очко", "target": "Bisa diambil — butuh satu poin", "where": "client/skills/FightScreen status node tersedia", "kind": "tooltip skill", "classes": ["net/donila/friend/client/skills/FightScreen"] },
+    { "source": "Очки: \u0001", "target": "Poin: \u0001", "where": "client/skills/FightScreen label poin skill", "kind": "recipe angka poin skill", "classes": ["net/donila/friend/client/skills/FightScreen"] },
+    { "source": ". Нагибайся", "target": ". Ambil aja", "where": "client/skills/FightScreen ekor teks tooltip animasi", "kind": "teks animasi tooltip", "classes": ["net/donila/friend/client/skills/FightScreen"] },
+
+    { "source": "Откроется позже", "target": "Nanti kebuka", "where": "client/skills/MineScreen status node terkunci", "kind": "status skill", "classes": ["net/donila/friend/client/skills/MineScreen"] },
+    { "source": "Можно взять — нужно очко", "target": "Bisa diambil — butuh satu poin", "where": "client/skills/MineScreen status node tersedia", "kind": "tooltip skill", "classes": ["net/donila/friend/client/skills/MineScreen"] },
+    { "source": "Очки: \u0001", "target": "Poin: \u0001", "where": "client/skills/MineScreen label poin skill", "kind": "recipe angka poin skill", "classes": ["net/donila/friend/client/skills/MineScreen"] },
+    { "source": ". Нагибайся", "target": ". Ambil aja", "where": "client/skills/MineScreen ekor teks tooltip animasi", "kind": "teks animasi tooltip", "classes": ["net/donila/friend/client/skills/MineScreen"] },
+    { "source": "Пока очень забаговано", "target": "Masih banyak bug-nya", "where": "client/skills/MineScreen peringatan node buggy", "kind": "peringatan skill", "classes": ["net/donila/friend/client/skills/MineScreen"] }
+  ]
+}

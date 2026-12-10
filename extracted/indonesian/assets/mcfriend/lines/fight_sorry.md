@@ -1,0 +1,15 @@
+# А, извини!
+взгляд испуг
+1. Ah, maaf! [взгляд испуг]
+2. Aduh. Itu bukan aku. [взгляд испуг]
+3. Itu bukan aku, itu dia! [взгляд испуг]
+4. Maaf, salah orang! [взгляд испуг]
+5. Sudah-sudah, jangan marah! [взгляд испуг]
+6. Aku cuma lewat, kok. [взгляд не испугался]
+7. Aku bercanda! [взгляд испуг]
+8. Aduh. Kamu lihat aku. [взгляд удивление]
+9. Aduh. Selanjutnya kamu sendiri ya? [взгляд испуг] [тебе]
+10. Ambil dia lagi! [взгляд испуг] [тебе]
+11. Dia punyamu! Dia punyamu! [взгляд испуг] [тебе]
+12. Maaf, aku pergi! [взгляд испуг] [тебе]
+13. Dia mengincarku! Tolong! [взгляд испуг] [тебе]

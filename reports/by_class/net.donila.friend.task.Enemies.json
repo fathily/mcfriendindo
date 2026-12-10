@@ -1,0 +1,20 @@
+{
+  "class": "net/donila/friend/task/Enemies",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Enemies.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 11,
+  "literals": [
+    "\u0001: спокойный — поглядывает",
+    "\u0001дальше 32",
+    "\u0001ещё не выбрал",
+    "\u0001не видно",
+    "\u0001не знает — не видел и не слышал 10 с",
+    "\u0001невидимый",
+    "\u0001нельзя — \u0001",
+    "\u0001нельзя — лежит",
+    "Боря: злой у тебя за спиной, а я его не вижу — оборачиваюсь ({})",
+    "Боря: злые у тебя кончились — гляну на тебя",
+    "Боря: ты дерёшься рядом — {}"
+  ]
+}

@@ -1,0 +1,17 @@
+# From the burrow: don't leave
+взгляд грусть
+1. Hey, don't go! [взгляд грусть] [тебе]
+2. Where are you going? I'm right here! [взгляд грусть] [тебе]
+3. Hey! What about me?! [взгляд обида] [тебе]
+4. Come back! [взгляд грусть] [тебе]
+5. Wait for me! [взгляд испуг] [тебе]
+6. Don't leave me! [взгляд испуг] [тебе]
+7. Didn't you notice me?! [взгляд обида] [тебе]
+8. I'm sitting right here! [взгляд обида] [тебе]
+9. Can't you hear me?! [взгляд недовольный] [тебе]
+10. Hey! I'm here, actually! [взгляд недовольный] [тебе]
+11. Well, he left... [взгляд грусть] [тебе]
+12. I knew it... [взгляд обида] [тебе]
+13. Walked right past. Thanks. [взгляд обида] [тебе]
+14. Fine. I'll get out myself. Later. [взгляд обида] [тебе]
+15. Is anyone there?.. [взгляд грусть] [тебе]

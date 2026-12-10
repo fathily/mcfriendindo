@@ -1,0 +1,23 @@
+# Brought it — hands it over
+взгляд радость
+голос радость
+1. Take it! [взгляд радость] [тебе]
+2. Here's your wood! [взгляд радость] [тебе]
+3. Brought it! [взгляд радость] [тебе]
+4. Catch! [взгляд радость] [тебе]
+5. Done. Take it. [взгляд обычный] [тебе]
+6. Fresh, straight from the tree. [взгляд радость] [тебе]
+7. Here, as you asked. [взгляд обычный] [тебе]
+8. Accept the work. [взгляд прищур] [тебе]
+9. Firewood delivery! [взгляд радость] [тебе]
+10. Take it. Good logs. [взгляд обычный] [тебе]
+11. Here. Don't thank me. [взгляд прищур] [тебе]
+12. Your firewood has arrived. [взгляд радость] [тебе]
+13. Done! [взгляд радость] [тебе]
+14. Take it while it's fresh. [взгляд прищур] [тебе]
+15. Here. Barely carried it. [взгляд недовольный] [тебе]
+16. This is for you. [взгляд радость] [тебе]
+17. Take it, there's a lot. [взгляд радость] [тебе]
+18. As promised! [взгляд радость] [тебе]
+19. Accept it! [взгляд радость] [тебе]
+20. Done. What's next, boss? [взгляд вопрос] [тебе]

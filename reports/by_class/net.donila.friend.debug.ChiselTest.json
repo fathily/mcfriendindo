@@ -1,0 +1,19 @@
+{
+  "class": "net/donila/friend/debug/ChiselTest",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/debug/ChiselTest.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 10,
+  "literals": [
+    " + %.0f за чары",
+    "%7.2f тика = %.2f сек",
+    "--- чем ломать этот блок ---",
+    "НЕТ, делитель штрафной",
+    "ПРЕДСКАЗАНО %.2f | вышло %d | расхождение %+.2f (%s)",
+    "ПРЕДСКАЗАНО %.2f тиков | начало удара не поймано",
+    "ПРЕДСКАЗАНО: сломать нельзя",
+    "зубило: замер включён — бей блоки чем угодно",
+    "зубило: замер выключен",
+    "прочность %.2f | скорость предмета %.1f%s | требует инструмент: %s | годится: %s"
+  ]
+}

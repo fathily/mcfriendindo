@@ -1,0 +1,21 @@
+{
+  "class": "net/donila/friend/task/BedCarry",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/BedCarry.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 12,
+  "literals": [
+    "Боря: несу кровать — {}",
+    "Боря: с кроватью до {} не дошёл — {}",
+    "Боря: ставлю кровать — взгляд мимо места на %.0f° (поворачивался %d тиков)",
+    "за 90 с не дошёл",
+    "ищет навес",
+    "к \u0001",
+    "место заняли",
+    "навеса нет: \u0001",
+    "ноги встали в %.1f бл от места",
+    "ноги не взяли цель",
+    "под навес",
+    "унесло далеко от старого места"
+  ]
+}

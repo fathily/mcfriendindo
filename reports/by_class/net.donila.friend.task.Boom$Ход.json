@@ -1,0 +1,21 @@
+{
+  "class": "net/donila/friend/task/Boom$Ход",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Boom.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 12,
+  "literals": [
+    "бежит к кровати",
+    "бежит от динамита",
+    "бежит прятаться",
+    "его нашли — смотрит на тебя",
+    "ждёт взрыва",
+    "заметил динамит",
+    "поворачивается к тебе",
+    "слышит шипение",
+    "смотрит на кровать",
+    "смотрит на место взрыва",
+    "смотрит, где рванул крипер",
+    "смотрит, что шипит"
+  ]
+}

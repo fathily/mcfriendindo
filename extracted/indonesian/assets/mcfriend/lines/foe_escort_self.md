@@ -1,0 +1,17 @@
+# Проводы: дом рядом, дальше сам
+взгляд радость
+1. Makasih sudah mengantar! Selanjutnya aku sendiri. [тебе]
+2. Selanjutnya aku sendiri, sudah dekat sini! Makasih! [тебе]
+3. Rumah sudah dekat! Makasih, aku lari sisanya. [тебе]
+4. Kamu sudah hampir sampai mengantarku, selanjutnya aku sendiri! [тебе]
+5. Makasih sudah menemani! Selanjutnya aku lari. [тебе]
+6. Sudah, dari sini aku sendiri! Makasih ya! [тебе]
+7. Dari sini aku lari sendiri, nggak usah diantar lagi. Makasih! [тебе]
+8. Sama kamu nggak serem! Selanjutnya aku sendiri. [тебе]
+9. Hampir sampai! Makasih, aku lari. [тебе]
+10. Makasih! Selanjutnya aku sendiri, selamat malam! [тебе]
+11. Kamu yang terbaik! Rumah sudah dekat, selanjutnya aku sendiri. [тебе]
+12. Makasih sudah nggak meninggalkanku! Selanjutnya aku sendiri. [тебе]
+13. Rumah sudah dekat! Makasih sudah menemaniku. [тебе]
+14. Selanjutnya aku sendiri, makasih! Kamu sahabat sejati. [тебе]
+15. Makasih ya! Dari sini sudah nggak serem. [тебе]

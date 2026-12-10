@@ -1,0 +1,12 @@
+{
+  "class": "net/donila/friend/move/Route",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/move/Route.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 3,
+  "literals": [
+    "кончился лимит работы (\u0001 клеток)",
+    "обшарил всё достижимое — дороги правда нет",
+    "уперся в предел разбега (\u0001 клеток за краем)"
+  ]
+}

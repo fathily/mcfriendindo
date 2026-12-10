@@ -1,0 +1,18 @@
+{
+  "class": "net/donila/friend/task/Hide",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Hide.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 9,
+  "literals": [
+    "Боря: до укрытия не дошёл — {}",
+    "Боря: дождь кончился — в укрытие не бегу",
+    "Боря: иду в укрытие — {} ({})",
+    "Боря: спрятался от дождя — {}",
+    "за 60 с не дошёл",
+    "идёт в укрытие: \u0001",
+    "ноги встали в %.1f бл от места",
+    "ноги не взяли цель",
+    "спрятался от дождя"
+  ]
+}

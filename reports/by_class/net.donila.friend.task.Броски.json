@@ -1,0 +1,15 @@
+{
+  "class": "net/donila/friend/task/Броски",
+  "decompiled_source": "decompiled/indonesian/net/donila/friend/task/Броски.java",
+  "in_audited_scope": false,
+  "client_package": false,
+  "unresolved_count": 6,
+  "literals": [
+    "Боря: {} от тебя — {}, беру без суда",
+    "Боря: {} — {} {}% (повёрнут {}°, ты в {} бл, легла в {} бл, шёл {} бл/с)",
+    "Боря: «Это тебе» — {} мусорных стали подарками",
+    "голоден, ищу еду",
+    "мусор, не беру",
+    "это я сам просил"
+  ]
+}

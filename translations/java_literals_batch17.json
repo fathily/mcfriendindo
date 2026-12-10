@@ -1,0 +1,25 @@
+{
+  "_about": "Batch 17 exact player-facing literals from two debug commands, each verified from its complete decompiled call site. All replacements are class-pinned; recipe U+0001 placeholder counts are unchanged.",
+  "_boryacommand": "debug/BoryaCommand.моб()/очнись() send feedback via method_9213 (error) or method_9226; $Где enum словами values are concatenated into that feedback. Command node keywords are untouched.",
+  "_skillscommand": "debug/SkillsCommand.сказать()/сказатьШахта() build a feedback line via string concat; 2 and 4 dynamic args keep 2 and 4 U+0001.",
+  "entries": [
+    {"source":", \u0001 бл. ","target":", \u0001 blok. ","where":"BoryaCommand.моб distance feedback recipe","classes":["net/donila/friend/debug/BoryaCommand"]},
+    {"source":", в шлеме","target":", pakai helm","where":"BoryaCommand.моб feedback suffix","classes":["net/donila/friend/debug/BoryaCommand"]},
+    {"source":"Бори в этом мире нет","target":"Borya nggak ada di dunia ini","where":"BoryaCommand.моб no-Borya error","classes":["net/donila/friend/debug/BoryaCommand"]},
+    {"source":"Боря и так в сознании","target":"Borya emang udah sadar","where":"BoryaCommand.очнись feedback","classes":["net/donila/friend/debug/BoryaCommand"]},
+    {"source":"Боря очнулся","target":"Borya udah bangun","where":"BoryaCommand.очнись feedback","classes":["net/donila/friend/debug/BoryaCommand"]},
+    {"source":"В доме Бори негде встать","target":"Di rumah Borya nggak ada tempat kosong","where":"BoryaCommand.моб no-spot-at-home error","classes":["net/donila/friend/debug/BoryaCommand"]},
+    {"source":"Там негде встать: поверни Борю или поставь ближе","target":"Di situ nggak ada tempat kosong: puter Borya atau taro lebih deket","where":"BoryaCommand.моб no-spot error","classes":["net/donila/friend/debug/BoryaCommand"]},
+    {"source":"У Бори нет дома","target":"Borya belum punya rumah","where":"BoryaCommand.моб no-home error","classes":["net/donila/friend/debug/BoryaCommand"]},
+
+    {"source":"перед Борей","target":"di depan Borya","where":"BoryaCommand$Где.ПЕРЕД словами","classes":["net/donila/friend/debug/BoryaCommand$Где"]},
+    {"source":"за спиной у Бори","target":"di belakang Borya","where":"BoryaCommand$Где.СЗАДИ словами","classes":["net/donila/friend/debug/BoryaCommand$Где"]},
+    {"source":"за Борей, с дальней от тебя стороны","target":"di belakang Borya, dari sisi yang jauh dari lu","where":"BoryaCommand$Где.ОТ_ТЕБЯ словами","classes":["net/donila/friend/debug/BoryaCommand$Где"]},
+    {"source":"у тебя за спиной","target":"di belakang lu","where":"BoryaCommand$Где.ЗА_ТОБОЙ словами","classes":["net/donila/friend/debug/BoryaCommand$Где"]},
+    {"source":"рядом с тобой","target":"di deket lu","where":"BoryaCommand$Где.У_ТЕБЯ словами","classes":["net/donila/friend/debug/BoryaCommand$Где"]},
+    {"source":"в доме Бори","target":"di rumah Borya","where":"BoryaCommand$Где.ДОМА словами","classes":["net/donila/friend/debug/BoryaCommand$Где"]},
+
+    {"source":"Бой: уровень \u0001, очков \u0001","target":"Bertarung: level \u0001, poin \u0001","where":"SkillsCommand.сказать fight-level feedback recipe (2 args)","classes":["net/donila/friend/debug/SkillsCommand"]},
+    {"source":"Шахта: уровень \u0001, очков \u0001, опыт \u0001 из \u0001","target":"Nambang: level \u0001, poin \u0001, exp \u0001 dari \u0001","where":"SkillsCommand.сказатьШахта mine-level feedback recipe (4 args)","classes":["net/donila/friend/debug/SkillsCommand"]}
+  ]
+}

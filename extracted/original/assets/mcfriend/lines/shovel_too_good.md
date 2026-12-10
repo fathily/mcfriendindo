@@ -1,0 +1,17 @@
+# Shovel too strong for him
+взгляд вопрос
+1. I don't know how to use this one yet. Take it back. [взгляд вопрос] [тебе]
+2. How do you dig with this? Take it for now. [взгляд вопрос] [тебе]
+3. I dig with my paws for now. Take it. [взгляд обычный] [тебе] [деревянная]
+4. I can't even use a wooden one yet. Take it. [взгляд грусть] [тебе] [деревянная]
+5. Is this a shovel? I thought it was some kind of stick. Take it. [взгляд удивление] [тебе] [деревянная]
+6. Stone? So heavy. Take it back. [взгляд удивление] [тебе] [каменная]
+7. With a stone one I'll hit my own foot. Take it. [взгляд испуг] [тебе] [каменная]
+8. Iron? That's for those who know how. Take it. [взгляд обычный] [тебе] [железная]
+9. A good shovel. But I'm a poor digger so far. Take it. [взгляд грусть] [тебе] [железная]
+10. Gold? It'd be a shame to dig dirt with that. Take it. [взгляд прищур] [тебе] [золотая]
+11. How it shines! I'm afraid to scratch it. Take it back. [взгляд испуг] [тебе] [золотая]
+12. Diamond? It's too early for me to dig with that. Take it. [взгляд удивление] [тебе] [алмазная]
+13. Are you kidding! You only dig up treasure with a diamond one. Take it. [взгляд удивление] [тебе] [алмазная]
+14. A shovel from hell? It scares me. Take it. [взгляд испуг] [тебе] [незеритовая]
+15. Only masters dig with those. Take it. [взгляд прищур] [тебе] [незеритовая]
