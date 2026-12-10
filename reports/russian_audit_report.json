@@ -33175,7 +33175,7 @@
       "literal": "Ты у Ходока (было \u0001 бл)",
       "class": "net/donila/friend/item/Call",
       "file": "net/donila/friend/item/Call.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33183,7 +33183,7 @@
       "literal": "[зов] \u0001",
       "class": "net/donila/friend/item/Call",
       "file": "net/donila/friend/item/Call.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33191,7 +33191,7 @@
       "literal": "Ходока поблизости нет — может, кусок мира не загружен",
       "class": "net/donila/friend/item/Call",
       "file": "net/donila/friend/item/Call.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33199,7 +33199,7 @@
       "literal": "Ходок здесь (был в \u0001 бл), приказ снят",
       "class": "net/donila/friend/item/Call",
       "file": "net/donila/friend/item/Call.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33207,7 +33207,7 @@
       "literal": "[выход] \u0001",
       "class": "net/donila/friend/item/Exit",
       "file": "net/donila/friend/item/Exit.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33215,7 +33215,7 @@
       "literal": "Он и так под открытым небом",
       "class": "net/donila/friend/item/Exit",
       "file": "net/donila/friend/item/Exit.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33223,7 +33223,7 @@
       "literal": "Ходока рядом нет",
       "class": "net/donila/friend/item/Exit",
       "file": "net/donila/friend/item/Exit.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33231,7 +33231,7 @@
       "literal": "Наверх, до \u0001 (\u0001 блоков вверх, \u0001)",
       "class": "net/donila/friend/item/Exit",
       "file": "net/donila/friend/item/Exit.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33239,7 +33239,7 @@
       "literal": "Рядом выхода нет — ищу сушу по карте мира…",
       "class": "net/donila/friend/item/Exit",
       "file": "net/donila/friend/item/Exit.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33247,7 +33247,7 @@
       "literal": "Выхода наверх не нашёл даже по карте мира — вокруг вода",
       "class": "net/donila/friend/item/Exit",
       "file": "net/donila/friend/item/Exit.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -37127,7 +37127,7 @@
       "literal": "Бори в этом мире нет",
       "class": "net/donila/friend/okno/ОкноБориСервер",
       "file": "net/donila/friend/okno/ОкноБориСервер.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -37135,7 +37135,7 @@
       "literal": "Боря",
       "class": "net/donila/friend/okno/ОкноБориСервер",
       "file": "net/donila/friend/okno/ОкноБориСервер.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
