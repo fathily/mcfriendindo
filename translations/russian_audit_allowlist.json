@@ -15,7 +15,8 @@
     "decompiled/indonesian/net/donila/friend/talk/TalkPanel.java",
     "decompiled/indonesian/net/donila/friend/talk/TalkAction.java",
     "decompiled/indonesian/net/donila/friend/talk/TalkCommand.java",
-    "decompiled/indonesian/net/donila/friend/item/Stamp.java"
+    "decompiled/indonesian/net/donila/friend/item/Stamp.java",
+    "decompiled/indonesian/net/donila/friend/task/Follow.java"
   ],
   "_reasons": {
     "task_ids": "First Map.entry argument in ДелоСтрокой.ДЕЛА; looked up by Task.name().",
@@ -28,7 +29,8 @@
     "marker_log": "Marker.report passes these exact seven strings only to McFriend.LOGGER.info. Marker.say action-bar constants are separate and translated.",
     "talkpanel_internal": "TalkPanel builds a dev-only HTTP panel (gated behind isDevelopmentEnvironment()). The JSON-field fragments feed the alive() JSON response; the Речь:/Внимание: lines are McFriend.LOGGER.info/warn; нечего говорить, страница не нашлась, не тот вид are HTTP response bodies seen only in the debug browser; Вода — у края... is a JSON label value. None reach an in-game Text component.",
     "talkaction_internal": "TalkAction: the two Боря: «{}» — за брошенным lines and the three giveUp() args (вещь пропала, иду слишком долго, ноги встали...) are McFriend.LOGGER.info only. дал вещь is an answer sentinel compared via .equals. говорить через ЛЛМ is a who.switched(...) routing key (also used by TalkCommand). The doing() status strings (ждёт ответа, идёт за брошенным, говорит) are player-visible and translated in java_literals_batch18.json, not allowlisted.",
-    "stamp_logger": "Stamp.put passes 'Оттиск: {} — {} блоков в {}' only to McFriend.LOGGER.info(new Object[]{...}). The varargs Object[] call is why the bytecode logger detector misses it. Player action-bar text in Stamp is a separate set of constants, translated in java_literals_batch18.json. Stamp JSON keys (мир, блоки, м, состояние, поиск, старт, цель), the след- filename prefix and the Z:/polygon/следы path are key_like/internal and need no allowlist entry."
+    "stamp_logger": "Stamp.put passes 'Оттиск: {} — {} блоков в {}' only to McFriend.LOGGER.info(new Object[]{...}). The varargs Object[] call is why the bytecode logger detector misses it. Player action-bar text in Stamp is a separate set of constants, translated in java_literals_batch18.json. Stamp JSON keys (мир, блоки, м, состояние, поиск, старт, цель), the след- filename prefix and the Z:/polygon/следы path are key_like/internal and need no allowlist entry.",
+    "follow_logger": "Follow: all 14 'Боря: ...' constants are sole arguments of McFriend.LOGGER.info in вперёдВТоннеле(), begin(), tick(), отпустить(), отстал(), onTheWay(), ноги()/aimAt(). Byte-exact text taken from reports/by_class/net.donila.friend.task.Follow.json. The player sees a separate translation key (mcfriend.follow.tired via method_43469) and Remark/Lines dialogue, never these constants. Follow.doing() display strings are translated in java_literals_batch20.json, not allowlisted."
   },
   "internal_literals": [
     "ходить за мной", "добыть дерево", "нести кровать", "враг атакует", "вылез из воды", "отдаёт обратно", "поднимает, что ты бросил", "ворчит на тебя", "сказать тебе", "разобрать стройку", "копает себе землю", "рубит себе дерево", "делает топор", "делает кирку", "делает лопату", "делает мотыгу", "делает меч", "идёт за камнем", "копает себе камень", "просит булыжник", "берёт булыжник из сундука", "берёт дерево из сундука", "кладёт дерево в сундук", "берёт инструмент из сундука", "ставит верстак", "забирает свой верстак", "делает себе вещи", "идёт за деревом", "просит дерево", "берёт железо из сундука", "берёт топливо из сундука", "просит железо", "ставит печку", "плавит железо", "выполняет приказ", "без сознания", "собирает саженцы", "кладёт саженцы в сундук", "берёт саженцы из сундука", "сажает рощу", "идёт домой", "ждёт у входа", "в своей шахте", "в обмороке", "делает поножи", "делает ботинки", "делает шлем", "делает щит", "берёт блоки из сундука", "кладёт лишние блоки в сундук", "просит вернуть", "подбирает своё у печки", "забирает свою печку", "делает нагрудник",
@@ -62,6 +64,21 @@
 
     "Боря: «{}» — за брошенным не пошёл: {}", "Боря: «{}» — за брошенным: {}", "вещь пропала", "говорить через ЛЛМ", "дал вещь", "иду слишком долго", "ноги встали, а до вещи не добрались",
 
-    "Оттиск: {} — {} блоков в {}"
+    "Оттиск: {} — {} блоков в {}",
+
+    "Боря: в тоннеле встал сбоку, {} — пропускаю тебя",
+    "Боря: в тоннеле ты встал — встал и я",
+    "Боря: в тоннеле ты идёшь на меня — иду к выходу первым, {}",
+    "Боря: в тоннеле ты идёшь на меня — отхожу в сторону, {}, пропущу тебя",
+    "Боря: догоняю тебя — ты в {} бл",
+    "Боря: дороги к тебе нет, через {} с телепорт",
+    "Боря: за тобой не поспеть, пережду (за минуту ближе на {} бл)",
+    "Боря: иду за тобой",
+    "Боря: места у тебя нет — строю столб к тебе, в {}",
+    "Боря: минуту иду за тобой, стал ближе на {} бл — иду дальше",
+    "Боря: под землёй дорога к тебе дольше {} с — как «дороги нет», телепорт",
+    "Боря: ты в другом мире — к тебе не иду",
+    "Боря: ты остановился — «иди за мной» выключилась, живу рядом сам",
+    "Боря: ты убежал — отстал, за тобой больше не иду (ты в {} бл)"
   ]
 }
