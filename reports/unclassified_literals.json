@@ -72,116 +72,6 @@
       "reason": "cyrillic player_text not allowlisted"
     },
     {
-      "literal": "ОТМЕТКА {} | ==== нажал клавишу, {} ====",
-      "class": "net/donila/friend/client/MarkScreen",
-      "file": "net/donila/friend/client/MarkScreen.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "[маршруты] показ включён",
-      "class": "net/donila/friend/client/McFriendClient",
-      "file": "net/donila/friend/client/McFriendClient.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "[маршруты] показ выключен",
-      "class": "net/donila/friend/client/McFriendClient",
-      "file": "net/donila/friend/client/McFriendClient.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "[глаза] показ фильтров включён",
-      "class": "net/donila/friend/client/McFriendClient",
-      "file": "net/donila/friend/client/McFriendClient.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "[глаза] показ фильтров выключен",
-      "class": "net/donila/friend/client/McFriendClient",
-      "file": "net/donila/friend/client/McFriendClient.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "[дом] скрыто",
-      "class": "net/donila/friend/client/McFriendClient",
-      "file": "net/donila/friend/client/McFriendClient.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "[маршрут] плитки с номерами",
-      "class": "net/donila/friend/client/McFriendClient",
-      "file": "net/donila/friend/client/McFriendClient.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "[маршрут] плитки",
-      "class": "net/donila/friend/client/McFriendClient",
-      "file": "net/donila/friend/client/McFriendClient.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "[дом] поставленное игроком",
-      "class": "net/donila/friend/client/McFriendClient",
-      "file": "net/donila/friend/client/McFriendClient.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "[маршрут] выключено",
-      "class": "net/donila/friend/client/McFriendClient",
-      "file": "net/donila/friend/client/McFriendClient.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "[дом] примерная зона",
-      "class": "net/donila/friend/client/McFriendClient",
-      "file": "net/donila/friend/client/McFriendClient.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "НЕТ ПУТИ",
       "class": "net/donila/friend/client/PathDebugRenderer",
       "file": "net/donila/friend/client/PathDebugRenderer.class",
@@ -255,156 +145,6 @@
       "literal": "%s  %.1f мс · %d клеток · %.0f мкс/клетка",
       "class": "net/donila/friend/client/RouteDebugRenderer",
       "file": "net/donila/friend/client/RouteDebugRenderer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "=== РАЗБОР ПО КУСКАМ ===",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": " С ГОЛОВОЙ",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "%s, воздуха ушло %d",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "ПОЛЁТ %d: %d тиков, вперёд %.2f, спустился на %.2f, падал %.2f (урон %d), отрыв %s",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "режим плаванья ВКЛЮЧАЛСЯ",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "плыл поверху",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "С ПРЫЖКОМ",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "без прыжка",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "по суше",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "=== СЛЕЖКА ВКЛЮЧЕНА ===",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": " тик        x       y       z   вперёд    вверх  клавиши   состояние            погр  воздух",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "=== СЛЕЖКА ВЫКЛЮЧЕНА, тиков {} ===",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "до %.2f",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "(предел {} тиков — выключаю сама)",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "полётов не было — с земли не сходил",
-      "class": "net/donila/friend/client/Tracer",
-      "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
       "allowlisted_internal": false,
@@ -672,16 +412,6 @@
       "reason": "cyrillic player_text not allowlisted"
     },
     {
-      "literal": "кружки\u0001",
-      "class": "net/donila/friend/client/skills/FightScreen",
-      "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "Можно взять — нужно очко",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
@@ -703,26 +433,6 @@
     },
     {
       "literal": "Требуется навык: «\u0001»",
-      "class": "net/donila/friend/client/skills/FightScreen",
-      "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "узел-тряска\u0001",
-      "class": "net/donila/friend/client/skills/FightScreen",
-      "file": "net/donila/friend/client/skills/FightScreen.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "узел-ломка\u0001",
       "class": "net/donila/friend/client/skills/FightScreen",
       "file": "net/donila/friend/client/skills/FightScreen.class",
       "in_audited_scope": true,
@@ -1332,16 +1042,6 @@
       "reason": "cyrillic player_text not allowlisted"
     },
     {
-      "literal": "кружки\u0001",
-      "class": "net/donila/friend/client/skills/MineScreen",
-      "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "Боря научится ходить в шахту без тебя, сам или по твоей просьбе.",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
@@ -1452,27 +1152,7 @@
       "reason": "cyrillic player_text not allowlisted"
     },
     {
-      "literal": "узел-тряска\u0001",
-      "class": "net/donila/friend/client/skills/MineScreen",
-      "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "Боря научится приносить из шахты находки: зачарованные книги, золотые яблоки и пластинки.",
-      "class": "net/donila/friend/client/skills/MineScreen",
-      "file": "net/donila/friend/client/skills/MineScreen.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "узел-ломка\u0001",
       "class": "net/donila/friend/client/skills/MineScreen",
       "file": "net/donila/friend/client/skills/MineScreen.class",
       "in_audited_scope": true,

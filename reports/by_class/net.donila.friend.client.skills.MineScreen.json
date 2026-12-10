@@ -3,7 +3,7 @@
   "decompiled_source": "decompiled/indonesian/net/donila/friend/client/skills/MineScreen.java",
   "in_audited_scope": true,
   "client_package": true,
-  "unresolved_count": 39,
+  "unresolved_count": 36,
   "literals": [
     ". Нагибайся",
     "Алмазная кирка",
@@ -40,9 +40,6 @@
     "Удача I",
     "Удача II",
     "Удача III",
-    "Удача Бори растёт! Руда будто сама просится к нему в лапы.",
-    "кружки\u0001",
-    "узел-ломка\u0001",
-    "узел-тряска\u0001"
+    "Удача Бори растёт! Руда будто сама просится к нему в лапы."
   ]
 }

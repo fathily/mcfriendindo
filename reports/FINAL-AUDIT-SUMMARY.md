@@ -10,10 +10,10 @@ real data instead of guessed.
 |---|---|
 | classes_scanned | 747 |
 | class_cyrillic_literals | 7806 |
-| class_cyrillic_player_text_unresolved | 5345 |
+| class_cyrillic_player_text_unresolved | 5313 |
 | class_cyrillic_in_scope | 511 |
 | class_english_candidates | 2 |
-| class_unclassified | 5371 |
+| class_unclassified | 5339 |
 | dialogue_files | 465 |
 | dialogue_spoken_lines | 6707 |
 | dialogue_spoken_russian | 0 |
@@ -61,12 +61,9 @@ vocabulary and are excluded here on purpose.
 | `net/donila/friend/client/skills/Branches` | `Учится драться. Открывает ветку боя.` |
 | `net/donila/friend/client/skills/Branches` | `Ходит с тобой в шахту.` |
 | `net/donila/friend/client/skills/Branches` | `Сам делает себе вещи.` |
-| `net/donila/friend/client/skills/FightScreen` | `кружки` |
 | `net/donila/friend/client/skills/FightScreen` | `Можно взять — нужно очко` |
 | `net/donila/friend/client/skills/FightScreen` | `Откроется позже` |
 | `net/donila/friend/client/skills/FightScreen` | `Требуется навык: «»` |
-| `net/donila/friend/client/skills/FightScreen` | `узел-тряска` |
-| `net/donila/friend/client/skills/FightScreen` | `узел-ломка` |
 | `net/donila/friend/client/skills/FightScreen` | `Деревянный меч` |
 | `net/donila/friend/client/skills/FightScreen` | `Боря уже взрослый кот! Пора бы ему научиться пользоваться мечом! Пока игрушечным, но и им можно неплохо так отпинать врага!` |
 | `net/donila/friend/client/skills/FightScreen` | `Боря научится пользоваться деревянным мечом.` |
@@ -78,6 +75,9 @@ vocabulary and are excluded here on purpose.
 | `net/donila/friend/client/skills/FightScreen` | `Боря научится пользоваться железным и золотым мечом.` |
 | `net/donila/friend/client/skills/FightScreen` | `Алмазный меч` |
 | `net/donila/friend/client/skills/FightScreen` | `Острый, прочный и очень дорогой! Боря будет начищать его каждый вечер, чтобы блестел.` |
+| `net/donila/friend/client/skills/FightScreen` | `Очки: ` |
+| `net/donila/friend/client/skills/FightScreen` | `Боря научится пользоваться алмазным мечом.` |
+| `net/donila/friend/client/skills/FightScreen` | `Незеритовый меч` |
 
 ## How to read this
 

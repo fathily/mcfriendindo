@@ -113,7 +113,7 @@
       "file": "net/donila/friend/client/MarkScreen.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[маршруты] показ включён",
@@ -121,7 +121,7 @@
       "file": "net/donila/friend/client/McFriendClient.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[маршруты] показ выключен",
@@ -129,7 +129,7 @@
       "file": "net/donila/friend/client/McFriendClient.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[глаза] показ фильтров включён",
@@ -137,7 +137,7 @@
       "file": "net/donila/friend/client/McFriendClient.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[глаза] показ фильтров выключен",
@@ -145,7 +145,7 @@
       "file": "net/donila/friend/client/McFriendClient.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[дом] скрыто",
@@ -153,7 +153,7 @@
       "file": "net/donila/friend/client/McFriendClient.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[маршрут] плитки с номерами",
@@ -161,7 +161,7 @@
       "file": "net/donila/friend/client/McFriendClient.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[маршрут] плитки",
@@ -169,7 +169,7 @@
       "file": "net/donila/friend/client/McFriendClient.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[дом] поставленное игроком",
@@ -177,7 +177,7 @@
       "file": "net/donila/friend/client/McFriendClient.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[маршрут] выключено",
@@ -185,7 +185,7 @@
       "file": "net/donila/friend/client/McFriendClient.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[дом] примерная зона",
@@ -193,7 +193,7 @@
       "file": "net/donila/friend/client/McFriendClient.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "НЕТ ПУТИ",
@@ -297,7 +297,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "что",
@@ -377,7 +377,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": " ПЛЫВЁТ",
@@ -393,7 +393,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ПОЛЁТ %d: %d тиков, вперёд %.2f, спустился на %.2f, падал %.2f (урон %d), отрыв %s",
@@ -401,7 +401,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "режим плаванья ВКЛЮЧАЛСЯ",
@@ -409,7 +409,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "плыл поверху",
@@ -417,7 +417,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "С ПРЫЖКОМ",
@@ -425,7 +425,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "без прыжка",
@@ -433,7 +433,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ВПЛАВЬ",
@@ -449,7 +449,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "=== СЛЕЖКА ВКЛЮЧЕНА ===",
@@ -457,7 +457,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": " тик        x       y       z   вперёд    вверх  клавиши   состояние            погр  воздух",
@@ -465,7 +465,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "=== СЛЕЖКА ВЫКЛЮЧЕНА, тиков {} ===",
@@ -473,7 +473,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "до %.2f",
@@ -481,7 +481,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "(предел {} тиков — выключаю сама)",
@@ -489,7 +489,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "полётов не было — с земли не сходил",
@@ -497,7 +497,7 @@
       "file": "net/donila/friend/client/Tracer.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "У КЛИЕНТА РЫВОК ВДОГОНКУ: шаг {} при обычных {}",
@@ -1065,7 +1065,7 @@
       "file": "net/donila/friend/client/skills/FightScreen.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Взято",
@@ -1129,7 +1129,7 @@
       "file": "net/donila/friend/client/skills/FightScreen.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "узел-ломка\u0001",
@@ -1137,7 +1137,7 @@
       "file": "net/donila/friend/client/skills/FightScreen.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "взял",
@@ -1929,7 +1929,7 @@
       "file": "net/donila/friend/client/skills/MineScreen.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря научится ходить в шахту без тебя, сам или по твоей просьбе.",
@@ -2089,7 +2089,7 @@
       "file": "net/donila/friend/client/skills/MineScreen.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря научится приносить из шахты находки: зачарованные книги, золотые яблоки и пластинки.",
@@ -2105,7 +2105,7 @@
       "file": "net/donila/friend/client/skills/MineScreen.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "взял",

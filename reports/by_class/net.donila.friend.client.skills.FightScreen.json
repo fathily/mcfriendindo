@@ -3,7 +3,7 @@
   "decompiled_source": "decompiled/indonesian/net/donila/friend/client/skills/FightScreen.java",
   "in_audited_scope": true,
   "client_package": true,
-  "unresolved_count": 49,
+  "unresolved_count": 46,
   "literals": [
     ". Нагибайся",
     "Алмазная броня",
@@ -50,9 +50,6 @@
     "Скелеты целятся всю ночь, а попасть не могут. Боре их даже немного жалко.",
     "Стрелы и удары зомби теперь достаются щиту! А Боря за ним цел и невредим.",
     "Требуется навык: «\u0001»",
-    "Удар в прыжке",
-    "кружки\u0001",
-    "узел-ломка\u0001",
-    "узел-тряска\u0001"
+    "Удар в прыжке"
   ]
 }
