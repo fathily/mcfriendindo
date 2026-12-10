@@ -4,6 +4,7 @@
   "_batch_13": "FightScreen dan MineScreen (skill tree UI): node id ('м1', 'лук', 'шахта', dll.) dan enum/record tetap dipertahankan sebagai internal key. Hanya nama node, lelucon, deskripsi 'belajar apa', dan recipe tooltip yang diterjemahkan.",
   "_batch_15": "item/Exit, item/Call dan okno/ОкноБориСервер: seluruh literal Rusia-nya dikirim via player.method_7353(Text, true) — action-bar pemain. Tidak ada internal key di sini. Terjemahannya ada di translations/java_literals_batch15.json.",
   "_batch_16": "PlacedRenderer (action-bar zona rumah), ChiselRenderer/PathDebugRenderer (label dunia), КамераПовтора (feedback command), serta Frame/Gauge/Marker/Recorder (action-bar alat debug) diaudit dari source lengkap. Hanya literal yang dirender/dikirim ke pemain yang dipatch; pesan logger-only Marker tetap di allowlist.",
+  "_batch_17": "debug/BoryaCommand (+$Где enum словами) dan debug/SkillsCommand: seluruh literal Rusia yang diaudit dikirim ke pemain via method_9213 (error command), method_9226 (feedback command), atau concat feedback. Command node names (brigadier method_9247 keyword) tetap sebagai internal key dan tidak disentuh. Terjemahan di translations/java_literals_batch17.json.",
   "class_prefixes": [
     "net/donila/friend/client/BoryaBagScreen",
     "net/donila/friend/client/ChiselRenderer",
@@ -17,6 +18,8 @@
     "net/donila/friend/client/skills/SkillBranches",
     "net/donila/friend/client/skills/SkillsScreen",
     "net/donila/friend/client/wheel/WheelScreen",
+    "net/donila/friend/debug/BoryaCommand",
+    "net/donila/friend/debug/SkillsCommand",
     "net/donila/friend/item/Call",
     "net/donila/friend/item/Exit",
     "net/donila/friend/item/Frame",
