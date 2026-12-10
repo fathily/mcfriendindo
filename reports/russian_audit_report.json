@@ -43807,7 +43807,7 @@
       "literal": "пережидает",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -43815,7 +43815,7 @@
       "literal": "догоняет тебя",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43823,7 +43823,7 @@
       "literal": "идёт за тобой",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43831,7 +43831,7 @@
       "literal": "рядом",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -43839,7 +43839,7 @@
       "literal": "Боря: в тоннеле ты встал — встал и я",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43847,7 +43847,7 @@
       "literal": "Боря: дороги к тебе нет, через {} с телепорт",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43855,7 +43855,7 @@
       "literal": "Боря: ты в другом мире — к тебе не иду",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43863,7 +43863,7 @@
       "literal": "Боря: ты остановился — «иди за мной» выключилась, живу рядом сам",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43871,7 +43871,7 @@
       "literal": "Боря: минуту иду за тобой, стал ближе на {} бл — иду дальше",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43879,7 +43879,7 @@
       "literal": "Боря: за тобой не поспеть, пережду (за минуту ближе на {} бл)",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43887,7 +43887,7 @@
       "literal": "Боря: под землёй дорога к тебе дольше {} с — как «дороги нет», телепорт",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43895,7 +43895,7 @@
       "literal": "Боря: в тоннеле ты идёшь на меня — отхожу в сторону, {}, пропущу тебя",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43903,7 +43903,7 @@
       "literal": "Боря: в тоннеле ты идёшь на меня — иду к выходу первым, {}",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43911,7 +43911,7 @@
       "literal": "Боря: догоняю тебя — ты в {} бл",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43919,7 +43919,7 @@
       "literal": "Боря: ты убежал — отстал, за тобой больше не иду (ты в {} бл)",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43927,7 +43927,7 @@
       "literal": "Боря: иду за тобой",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43935,7 +43935,7 @@
       "literal": "Боря: в тоннеле встал сбоку, {} — пропускаю тебя",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43943,7 +43943,7 @@
       "literal": "НЕТ",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -43951,7 +43951,7 @@
       "literal": "Боря: места у тебя нет — строю столб к тебе, в {}",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -43959,7 +43959,7 @@
       "literal": "ходить за мной",
       "class": "net/donila/friend/task/Follow",
       "file": "net/donila/friend/task/Follow.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": true
     },
