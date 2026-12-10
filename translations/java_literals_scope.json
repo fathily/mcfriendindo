@@ -2,7 +2,8 @@
   "_about": "Daftar class yang SUDAH diaudit manual. tools/patch_classfile.py hanya akan menyentuh .class yang path-nya diawali salah satu prefix di bawah. Ini mencegah kata pendek seperti 'Боря', 'Дома', 'Бой', atau 'Спит' ikut terganti di class lain yang mungkin memakainya sebagai kunci logika.",
   "_cara_menambah": "Baca dulu source decompile class tersebut, pastikan literal yang mau diterjemahkan memang tampil ke pemain, baru tambahkan prefix-nya di sini.",
   "_batch_13": "FightScreen dan MineScreen (skill tree UI): node id ('м1', 'лук', 'шахта', dll.) dan enum/record tetap dipertahankan sebagai internal key. Hanya nama node, lelucon, deskripsi 'belajar apa', dan recipe tooltip yang diterjemahkan.",
-  "_batch_15": "item/Exit, item/Call dan okno/ОкноБориСервер: seluruh literal Rusia-nya dikirim via player.method_7353(Text, true) — action-bar pemain. Tidak ada internal key di sini.",
+  "_batch_15": "item/Exit, item/Call dan okno/ОкноБориСервер: seluruh literal Rusia-nya dikirim via player.method_7353(Text, true) — action-bar pemain. Tidak ada internal key di sini. Terjemahannya ada di translations/java_literals_batch15.json.",
+  "_catatan_ci": "Workflow build dan audit belum punya filter path untuk translations/java_literals_batch*.json. Sampai itu ditambahkan, perubahan sidecar batch harus disertai satu commit ke file ini agar pipeline berjalan.",
   "class_prefixes": [
     "net/donila/friend/client/BoryaBagScreen",
     "net/donila/friend/client/skills/Branches",
