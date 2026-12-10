@@ -33871,7 +33871,7 @@
       "literal": "м",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -33879,7 +33879,7 @@
       "literal": "Оттиск. Выбран: \u0001",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33887,7 +33887,7 @@
       "literal": "не читается папка \u0001: \u0001",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33895,7 +33895,7 @@
       "literal": "в \u0001 нет ни одного следа",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33903,7 +33903,7 @@
       "literal": "старт",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -33911,7 +33911,7 @@
       "literal": "тычок по блоку — поставить, шифт-тычок — следующий",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33919,7 +33919,7 @@
       "literal": "цель",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -33927,7 +33927,7 @@
       "literal": "Оттиск: выбран «\u0001»",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33935,7 +33935,7 @@
       "literal": ", не понял \u0001",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33943,7 +33943,7 @@
       "literal": "Поставлен «\u0001»: блоков \u0001\u0001",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33951,7 +33951,7 @@
       "literal": "след-",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -33959,7 +33959,7 @@
       "literal": "поиск",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -33967,7 +33967,7 @@
       "literal": "зелёный столбик — начало, красный — цель",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33975,7 +33975,7 @@
       "literal": "Оттиск: {} — {} блоков в {}",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33983,7 +33983,7 @@
       "literal": "не прочёлся файл: \u0001",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -33991,7 +33991,7 @@
       "literal": "Z:/polygon/следы",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -33999,7 +33999,7 @@
       "literal": "мир",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -34007,7 +34007,7 @@
       "literal": "блоки",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -34015,7 +34015,7 @@
       "literal": "слишком большой мир: \u0001 блоков, предел 20000",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -34023,7 +34023,7 @@
       "literal": "состояние",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -34031,7 +34031,7 @@
       "literal": "Кирка прежней хозяйки",
       "class": "net/donila/friend/item/КиркаХозяйки",
       "file": "net/donila/friend/item/КиркаХозяйки.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -34039,7 +34039,7 @@
       "literal": "Досталась Боре от прежней хозяйки. Совсем старая.",
       "class": "net/donila/friend/item/КиркаХозяйки",
       "file": "net/donila/friend/item/КиркаХозяйки.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -34047,7 +34047,7 @@
       "literal": "к1",
       "class": "net/donila/friend/item/КиркаХозяйки",
       "file": "net/donila/friend/item/КиркаХозяйки.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -40223,7 +40223,7 @@
       "literal": "идёт за брошенным",
       "class": "net/donila/friend/talk/TalkAction",
       "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -40231,7 +40231,7 @@
       "literal": "ждёт ответа",
       "class": "net/donila/friend/talk/TalkAction",
       "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -40239,7 +40239,7 @@
       "literal": "Боря: «{}» — за брошенным: {}",
       "class": "net/donila/friend/talk/TalkAction",
       "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": true
     },
@@ -40247,7 +40247,7 @@
       "literal": "говорит",
       "class": "net/donila/friend/talk/TalkAction",
       "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -40255,7 +40255,7 @@
       "literal": "вещь пропала",
       "class": "net/donila/friend/talk/TalkAction",
       "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": true
     },
@@ -40263,7 +40263,7 @@
       "literal": "ноги встали, а до вещи не добрались",
       "class": "net/donila/friend/talk/TalkAction",
       "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": true
     },
@@ -40271,7 +40271,7 @@
       "literal": "иду слишком долго",
       "class": "net/donila/friend/talk/TalkAction",
       "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": true
     },
@@ -40279,7 +40279,7 @@
       "literal": "дал вещь",
       "class": "net/donila/friend/talk/TalkAction",
       "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": true
     },
@@ -40287,7 +40287,7 @@
       "literal": "молчит",
       "class": "net/donila/friend/talk/TalkAction",
       "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -40295,7 +40295,7 @@
       "literal": "Боря: «{}» — за брошенным не пошёл: {}",
       "class": "net/donila/friend/talk/TalkAction",
       "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": true
     },
@@ -40303,7 +40303,7 @@
       "literal": "говорить через ЛЛМ",
       "class": "net/donila/friend/talk/TalkAction",
       "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": true
     },
@@ -40311,7 +40311,7 @@
       "literal": "(Бори рядом нет)",
       "class": "net/donila/friend/talk/TalkCommand",
       "file": "net/donila/friend/talk/TalkCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -40319,7 +40319,7 @@
       "literal": "проверка",
       "class": "net/donila/friend/talk/TalkCommand",
       "file": "net/donila/friend/talk/TalkCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -40327,7 +40327,7 @@
       "literal": "Проверка разговора. Выбери ответ или промолчи.",
       "class": "net/donila/friend/talk/TalkCommand",
       "file": "net/donila/friend/talk/TalkCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -40335,7 +40335,7 @@
       "literal": "да",
       "class": "net/donila/friend/talk/TalkCommand",
       "file": "net/donila/friend/talk/TalkCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -40343,7 +40343,7 @@
       "literal": "нет",
       "class": "net/donila/friend/talk/TalkCommand",
       "file": "net/donila/friend/talk/TalkCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -40351,7 +40351,7 @@
       "literal": "не знаю",
       "class": "net/donila/friend/talk/TalkCommand",
       "file": "net/donila/friend/talk/TalkCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -40359,7 +40359,7 @@
       "literal": "говорить через ЛЛМ",
       "class": "net/donila/friend/talk/TalkCommand",
       "file": "net/donila/friend/talk/TalkCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": true
     },
@@ -40367,7 +40367,7 @@
       "literal": "<\u0001> понял: «\u0001»",
       "class": "net/donila/friend/talk/TalkCommand",
       "file": "net/donila/friend/talk/TalkCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
