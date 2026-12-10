@@ -1,0 +1,40 @@
+{
+  "_about": "Batch 16: player-facing action-bar literals verified from the complete decompiled PlacedRenderer source. Five exact replacements, pinned to that class. printf specifiers and invokedynamic placeholders are unchanged.",
+  "entries": [
+    {
+      "source": "[дом] зон рядом нет",
+      "target": "[rumah] nggak ada zona di sekitar",
+      "where": "PlacedRenderer.accept(HomeZones), no zone near player",
+      "kind": "player-visible dev action bar",
+      "classes": ["net/donila/friend/client/PlacedRenderer"]
+    },
+    {
+      "source": "[дом] %.0f%%, %s — %s%s",
+      "target": "[rumah] %.0f%%, %s — %s%s",
+      "where": "PlacedRenderer.accept(HomeZones), zone summary",
+      "kind": "player-visible dev action bar printf format",
+      "classes": ["net/donila/friend/client/PlacedRenderer"]
+    },
+    {
+      "source": "; стены природные %.0f%%",
+      "target": "; dinding alami %.0f%%",
+      "where": "PlacedRenderer.accept(HomeZones), natural-wall percentage suffix",
+      "kind": "player-visible dev action bar printf format",
+      "classes": ["net/donila/friend/client/PlacedRenderer"]
+    },
+    {
+      "source": "; обжито %.0f%%",
+      "target": "; ditempati %.0f%%",
+      "where": "PlacedRenderer.accept(HomeZones), inhabited percentage suffix",
+      "kind": "player-visible dev action bar printf format",
+      "classes": ["net/donila/friend/client/PlacedRenderer"]
+    },
+    {
+      "source": "; Боря: «\u0001»",
+      "target": "; Borya: «\u0001»",
+      "where": "PlacedRenderer.accept(HomeZones), dynamic Borya home-grade suffix",
+      "kind": "player-visible dev action bar concat recipe",
+      "classes": ["net/donila/friend/client/PlacedRenderer"]
+    }
+  ]
+}

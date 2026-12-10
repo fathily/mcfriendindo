@@ -7,7 +7,9 @@
     "decompiled/indonesian/net/donila/friend/client/McFriendClient.java",
     "decompiled/indonesian/net/donila/friend/client/Tracer.java",
     "decompiled/indonesian/net/donila/friend/client/MarkScreen.java",
-    "decompiled/indonesian/net/donila/friend/talk/Bubble.java"
+    "decompiled/indonesian/net/donila/friend/talk/Bubble.java",
+    "decompiled/indonesian/net/donila/friend/client/FrameMeter.java",
+    "decompiled/indonesian/net/donila/friend/client/WalkerWatch.java"
   ],
   "_reasons": {
     "task_ids": "First Map.entry argument in ДелоСтрокой.ДЕЛА; looked up by Task.name().",
@@ -17,7 +19,8 @@
     "logger": "Exact McFriend.LOGGER.info/info messages (Wheel, MarkScreen, Bubble); server/console only.",
     "dev_debug": "McFriendClient action-bar toggles gated behind isDevelopmentEnvironment() or dev-only keybinds (toggleEyes/Paths/Route/Placed); never shown in normal play.",
     "tracer": "Tracer flight-diagnostic log lines printed to console/log; not player UI.",
-    "bubble_log": "вЛог() in Bubble.java only ever calls McFriend.LOGGER.info(...); these literals are its message/argument constants, never shown in a speech bubble or on screen."
+    "bubble_log": "вЛог() in Bubble.java only ever calls McFriend.LOGGER.info(...); these literals are its message/argument constants, never shown in a speech bubble or on screen.",
+    "client_performance_log": "FrameMeter.frame and WalkerWatch.tick pass these exact literals only to McFriend.LOGGER.warn(...); no Text, HUD, screen, toast, action-bar or chat call uses them."
   },
   "internal_literals": [
     "ходить за мной", "добыть дерево", "нести кровать", "враг атакует", "вылез из воды", "отдаёт обратно", "поднимает, что ты бросил", "ворчит на тебя", "сказать тебе", "разобрать стройку", "копает себе землю", "рубит себе дерево", "делает топор", "делает кирку", "делает лопату", "делает мотыгу", "делает меч", "идёт за камнем", "копает себе камень", "просит булыжник", "берёт булыжник из сундука", "берёт дерево из сундука", "кладёт дерево в сундук", "берёт инструмент из сундука", "ставит верстак", "забирает свой верстак", "делает себе вещи", "идёт за деревом", "просит дерево", "берёт железо из сундука", "берёт топливо из сундука", "просит железо", "ставит печку", "плавит железо", "выполняет приказ", "без сознания", "собирает саженцы", "кладёт саженцы в сундук", "берёт саженцы из сундука", "сажает рощу", "идёт домой", "ждёт у входа", "в своей шахте", "в обмороке", "делает поножи", "делает ботинки", "делает шлем", "делает щит", "берёт блоки из сундука", "кладёт лишние блоки в сундук", "просит вернуть", "подбирает своё у печки", "забирает свою печку", "делает нагрудник",
@@ -56,6 +59,13 @@
     "режим плаванья ВКЛЮЧАЛСЯ",
 
     "ОТМЕТКА {} | ==== нажал клавишу, {} ====",
+
+    "КАДР ЗАСТРЯЛ: {} мс{}",
+    " — это уже видно невооружённым глазом",
+    "ЗА МИНУТУ: застреваний {}, самое долгое {} мс",
+    "У КЛИЕНТА ЗАМИНКА: шаг {} при обычных {}",
+    "У КЛИЕНТА РЫВОК ВДОГОНКУ: шаг {} при обычных {}",
+    "ЗА МИНУТУ у клиента: рывков {}",
 
     "Боря: колесо — «Добудь дерева», а он злится: не пойду",
     "Боря: колесо — «Добудь дерева», а сил нет: пока не отдохнёт, кнопка серая",
