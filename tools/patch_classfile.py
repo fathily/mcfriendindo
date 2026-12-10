@@ -9,7 +9,8 @@ Safety boundaries:
 - only classes allowed by translations/java_literals_scope.json are scanned;
 - an entry may additionally pin itself to specific classes via "classes";
 - only exact source strings from translations/java_literals.json (and the
-  optional translations/java_literals_extra.json sidecar) are replaced;
+  optional translations/java_literals_extra.json and
+  translations/java_literals_batch*.json sidecars) are replaced;
 - UTF-8 entries used as class/method/field names or descriptors are never touched;
 - dialogue .md files and every non-.class resource are out of scope;
 - duplicate source literals with conflicting targets in the same class are rejected;
@@ -29,6 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TRANSLATIONS = ROOT / "translations" / "java_literals.json"
 EXTRA = ROOT / "translations" / "java_literals_extra.json"
+BATCH_GLOB = "java_literals_batch*.json"
 SCOPE = ROOT / "translations" / "java_literals_scope.json"
 OPTIONAL = ROOT / "translations" / "java_literals_optional.json"
 REPORT = ROOT / "reports" / "java_literals_patch_report.json"
@@ -177,6 +179,10 @@ def _clean_entries(raw_entries: object, origin: str) -> list[dict]:
             raise ValueError(f"{origin}: invalid source literal: {source!r}")
         if not isinstance(target, str) or not target:
             raise ValueError(f"{origin}: empty/invalid target for {source!r}")
+        # Concat recipes: the \u0001 placeholder count must survive, otherwise
+        # the invokedynamic bootstrap receives the wrong number of arguments.
+        if source.count("\u0001") != target.count("\u0001"):
+            raise ValueError(f"{origin}: placeholder count changed for {source!r}")
         pinned = item.get("classes", [])
         if isinstance(pinned, str):
             pinned = [pinned]
@@ -187,21 +193,31 @@ def _clean_entries(raw_entries: object, origin: str) -> list[dict]:
             "target": target,
             "where": item.get("where", ""),
             "kind": item.get("kind", ""),
+            "origin": origin,
             "classes": [normalize_prefix(p) for p in pinned if normalize_prefix(p)],
         })
     return cleaned
+
+
+def sidecar_paths() -> list[Path]:
+    """Every verified sidecar, in a stable order. Same schema as the big file."""
+    paths: list[Path] = []
+    if EXTRA.exists():
+        paths.append(EXTRA)
+    paths += sorted((ROOT / "translations").glob(BATCH_GLOB))
+    return paths
 
 
 def load_config() -> tuple[list[dict], list[str], set[str]]:
     raw = json.loads(TRANSLATIONS.read_text(encoding="utf-8"))
     cleaned = _clean_entries(raw.get("entries", []), "translations/java_literals.json")
 
-    # Optional sidecar for verified entries kept out of the big file so parallel
-    # edits to java_literals.json do not collide. Same schema, same checks.
-    if EXTRA.exists():
-        extra_raw = json.loads(EXTRA.read_text(encoding="utf-8"))
+    # Sidecars keep verified entries out of the big file so parallel edits to
+    # java_literals.json do not collide. Same schema, same checks.
+    for path in sidecar_paths():
+        side_raw = json.loads(path.read_text(encoding="utf-8"))
         cleaned += _clean_entries(
-            extra_raw.get("entries", []), "translations/java_literals_extra.json"
+            side_raw.get("entries", []), path.relative_to(ROOT).as_posix()
         )
 
     scope_raw = json.loads(SCOPE.read_text(encoding="utf-8"))
@@ -233,7 +249,7 @@ def load_config() -> tuple[list[dict], list[str], set[str]]:
             if src not in known:
                 raise ValueError(
                     f"java_literals_optional.json lists {src!r} which is not in "
-                    "translations/java_literals.json or java_literals_extra.json"
+                    "java_literals.json or any java_literals sidecar"
                 )
             optional_sources.add(src)
 
@@ -283,6 +299,9 @@ def main() -> int:
         return 2
 
     total: Counter = Counter()
+    # Per (source, pinned class) coverage, so an entry pinned to a class where
+    # the literal does not exist is reported even if another class matched.
+    per_class: Counter = Counter()
     files_changed: dict[str, dict[str, int]] = {}
     errors: list[dict[str, str]] = []
 
@@ -298,6 +317,8 @@ def main() -> int:
             if counts:
                 files_changed[relative] = dict(sorted(counts.items()))
                 total.update(counts)
+                for source, n in counts.items():
+                    per_class[(source, stem)] += n
                 if not args.dry_run:
                     tmp = path.with_suffix(path.suffix + ".tmp")
                     tmp.write_bytes(patched)
@@ -308,12 +329,21 @@ def main() -> int:
     missing: list[dict[str, object]] = []
     optional_missing: list[dict[str, object]] = []
     for item in entries:
-        if total[item["source"]] != 0:
+        if item["classes"]:
+            found = any(
+                n for (src, stem), n in per_class.items()
+                if src == item["source"]
+                and any(matches_prefix(stem, prefix) for prefix in item["classes"])
+            )
+        else:
+            found = total[item["source"]] != 0
+        if found:
             continue
         bucket = optional_missing if item["source"] in optional_sources else missing
         bucket.append({
             "source": item["source"],
             "where": item["where"],
+            "origin": item["origin"],
             "classes": item["classes"],
         })
 
@@ -321,6 +351,7 @@ def main() -> int:
         "dry_run": args.dry_run,
         "engine": "dependency-free classfile parser",
         "tree": str(tree),
+        "sidecars": [p.relative_to(ROOT).as_posix() for p in sidecar_paths()],
         "configured_entries": len(entries),
         "configured_unique_sources": len(unique_sources),
         "optional_sources": sorted(optional_sources),
@@ -337,6 +368,7 @@ def main() -> int:
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    print(f"Sidecars: {', '.join(report['sidecars']) or '-'}")
     print(f"Scoped classes: {len(scoped_files)}")
     print(f"Configured entries: {len(entries)} ({len(unique_sources)} unique sources)")
     print(f"Replacement occurrences: {sum(total.values())}")
@@ -348,10 +380,15 @@ def main() -> int:
     if errors:
         for item in errors:
             print(f"ERROR {item['class']}: {item['error']}", file=sys.stderr)
+            print(f"::error title=patch error::{item['class']}: {item['error']}")
         return 1
     if args.require_all and missing:
         for item in missing:
             print(f"MISSING {item['source']!r} ({item.get('where', '?')})", file=sys.stderr)
+            print(
+                f"::error title=literal missing::{ascii(item['source'])} "
+                f"| {item.get('origin', '?')} | classes={','.join(item['classes'])}"
+            )
         return 1
     if optional_missing:
         for item in optional_missing:
