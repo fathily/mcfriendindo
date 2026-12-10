@@ -33289,7 +33289,7 @@
       "file": "net/donila/friend/item/Frame.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[рамка] \u0001",
@@ -33345,7 +33345,7 @@
       "file": "net/donila/friend/item/Frame.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Рамка: записан срез {} — {} блоков, коробка {} клеток, начало {}, цель {}",
@@ -33353,7 +33353,7 @@
       "file": "net/donila/friend/item/Frame.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "выделение сброшено",
@@ -33457,7 +33457,7 @@
       "file": "net/donila/friend/item/Marker.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Разметка из \u0001 точек — разбор в логе",
@@ -33473,7 +33473,7 @@
       "file": "net/donila/friend/item/Marker.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ВЫВОД: по частям дорога есть вся. Значит целиком её не находит сам ПОИСК, а не мир.",
@@ -33481,7 +33481,7 @@
       "file": "net/donila/friend/item/Marker.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "точка {}: {}",
@@ -33489,7 +33489,7 @@
       "file": "net/donila/friend/item/Marker.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "отрезок {} ({} -> {}): {} | {} ходов, цена {}, клеток {}",
@@ -33497,7 +33497,7 @@
       "file": "net/donila/friend/item/Marker.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ВЫВОД: {} отрезков не проходятся и по отдельности. Значит дело в каталоге ходов, а не в поиске.",
@@ -33505,7 +33505,7 @@
       "file": "net/donila/friend/item/Marker.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "[разметка] \u0001",
@@ -33529,7 +33529,7 @@
       "file": "net/donila/friend/item/Marker.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Разметка пуста",

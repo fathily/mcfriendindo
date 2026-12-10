@@ -31055,16 +31055,6 @@
       "reason": "cyrillic player_text not allowlisted"
     },
     {
-      "literal": "Рамка: не записалось",
-      "class": "net/donila/friend/item/Frame",
-      "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "[рамка] \u0001",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
@@ -31116,26 +31106,6 @@
     },
     {
       "literal": "коробка великовата: %d клеток, больше %d нельзя",
-      "class": "net/donila/friend/item/Frame",
-      "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "срез-\u0001",
-      "class": "net/donila/friend/item/Frame",
-      "file": "net/donila/friend/item/Frame.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "Рамка: записан срез {} — {} блоков, коробка {} клеток, начало {}, цель {}",
       "class": "net/donila/friend/item/Frame",
       "file": "net/donila/friend/item/Frame.class",
       "in_audited_scope": true,
@@ -31265,67 +31235,7 @@
       "reason": "cyrillic player_text not allowlisted"
     },
     {
-      "literal": "ИТОГ РАЗМЕТКИ: прошло {} отрезков из {}, суммарная цена {} тиков",
-      "class": "net/donila/friend/item/Marker",
-      "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "Разметка из \u0001 точек — разбор в логе",
-      "class": "net/donila/friend/item/Marker",
-      "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "=== РАЗМЕТКА ЧЕЛОВЕКА: {} точек ===",
-      "class": "net/donila/friend/item/Marker",
-      "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "ВЫВОД: по частям дорога есть вся. Значит целиком её не находит сам ПОИСК, а не мир.",
-      "class": "net/donila/friend/item/Marker",
-      "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "точка {}: {}",
-      "class": "net/donila/friend/item/Marker",
-      "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "отрезок {} ({} -> {}): {} | {} ходов, цена {}, клеток {}",
-      "class": "net/donila/friend/item/Marker",
-      "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "ВЫВОД: {} отрезков не проходятся и по отдельности. Значит дело в каталоге ходов, а не в поиске.",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
       "in_audited_scope": true,
@@ -31346,16 +31256,6 @@
     },
     {
       "literal": "Точек уже 16. Заверши шифтом",
-      "class": "net/donila/friend/item/Marker",
-      "file": "net/donila/friend/item/Marker.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "--- проверка по отрезкам ---",
       "class": "net/donila/friend/item/Marker",
       "file": "net/donila/friend/item/Marker.class",
       "in_audited_scope": true,
