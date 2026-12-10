@@ -3,12 +3,11 @@
   "decompiled_source": "decompiled/indonesian/net/donila/friend/talk/TalkCommand.java",
   "in_audited_scope": false,
   "client_package": false,
-  "unresolved_count": 5,
+  "unresolved_count": 4,
   "literals": [
     "(Бори рядом нет)",
     "<\u0001> понял: «\u0001»",
     "Проверка разговора. Выбери ответ или промолчи.",
-    "говорить через ЛЛМ",
     "не знаю"
   ]
 }

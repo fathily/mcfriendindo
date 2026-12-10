@@ -3,7 +3,7 @@
   "decompiled_source": "decompiled/indonesian/net/donila/friend/entity/BoryaEntity.java",
   "in_audited_scope": false,
   "client_package": false,
-  "unresolved_count": 102,
+  "unresolved_count": 101,
   "literals": [
     " (толчком, без урона)",
     "%.1f из %.0f",
@@ -82,7 +82,6 @@
     "брать из моих сундуков",
     "бросил разговор",
     "всё, кроме твоего",
-    "говорить через ЛЛМ",
     "дома нет",
     "здоровье кончилось",
     "игрок дал",

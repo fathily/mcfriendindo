@@ -3,7 +3,7 @@
   "decompiled_source": "decompiled/indonesian/net/donila/friend/talk/Talk.java",
   "in_audited_scope": false,
   "client_package": false,
-  "unresolved_count": 19,
+  "unresolved_count": 18,
   "literals": [
     "\n=== недавнее из журнала ===\n",
     "\n=== чем может кончиться ===\n",
@@ -18,7 +18,6 @@
     "=== кто говорит ===\n",
     "Разговор {}: кончился ответом «{}»",
     "Разговор {}: промт не записался — {}",
-    "дал вещь",
     "ответить молчанием",
     "ответить так",
     "спрашивали не тебя",

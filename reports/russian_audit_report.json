@@ -3407,7 +3407,7 @@
       "literal": "перед Борей",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3415,7 +3415,7 @@
       "literal": "за спиной у Бори",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3423,7 +3423,7 @@
       "literal": "ПЕРЕД",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3431,7 +3431,7 @@
       "literal": "за Борей, с дальней от тебя стороны",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3439,7 +3439,7 @@
       "literal": "СЗАДИ",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3447,7 +3447,7 @@
       "literal": "ОТ_ТЕБЯ",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3455,7 +3455,7 @@
       "literal": "ЗА_ТОБОЙ",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3463,7 +3463,7 @@
       "literal": "у тебя за спиной",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3471,7 +3471,7 @@
       "literal": "У_ТЕБЯ",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3479,7 +3479,7 @@
       "literal": "рядом с тобой",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3487,7 +3487,7 @@
       "literal": "ДОМА",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3495,7 +3495,7 @@
       "literal": "в доме Бори",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3503,7 +3503,7 @@
       "literal": "от",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3511,7 +3511,7 @@
       "literal": "тебя",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3519,7 +3519,7 @@
       "literal": "Боря и так в сознании",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3527,7 +3527,7 @@
       "literal": "Боря очнулся",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3535,7 +3535,7 @@
       "literal": "кто",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3543,7 +3543,7 @@
       "literal": "за",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3551,7 +3551,7 @@
       "literal": "тобой",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3559,7 +3559,7 @@
       "literal": "у",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3567,7 +3567,7 @@
       "literal": "блоков",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3575,7 +3575,7 @@
       "literal": "очнись",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3583,7 +3583,7 @@
       "literal": "Бори в этом мире нет",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3591,7 +3591,7 @@
       "literal": ", \u0001 бл. ",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3599,7 +3599,7 @@
       "literal": "У Бори нет дома",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3607,7 +3607,7 @@
       "literal": "дома",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3615,7 +3615,7 @@
       "literal": ", в шлеме",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3623,7 +3623,7 @@
       "literal": "боря",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3631,7 +3631,7 @@
       "literal": "шлем",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3639,7 +3639,7 @@
       "literal": "В доме Бори негде встать",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3647,7 +3647,7 @@
       "literal": "Там негде встать: поверни Борю или поставь ближе",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -3655,7 +3655,7 @@
       "literal": "Поставил: ",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3663,7 +3663,7 @@
       "literal": "сзади",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -3671,7 +3671,7 @@
       "literal": "моб",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -6087,7 +6087,7 @@
       "literal": "уровень",
       "class": "net/donila/friend/debug/SkillsCommand",
       "file": "net/donila/friend/debug/SkillsCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -6095,7 +6095,7 @@
       "literal": "Бой: уровень \u0001, очков \u0001",
       "class": "net/donila/friend/debug/SkillsCommand",
       "file": "net/donila/friend/debug/SkillsCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -6103,7 +6103,7 @@
       "literal": "сброс",
       "class": "net/donila/friend/debug/SkillsCommand",
       "file": "net/donila/friend/debug/SkillsCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -6111,7 +6111,7 @@
       "literal": "опыт",
       "class": "net/donila/friend/debug/SkillsCommand",
       "file": "net/donila/friend/debug/SkillsCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -6119,7 +6119,7 @@
       "literal": "навыки",
       "class": "net/donila/friend/debug/SkillsCommand",
       "file": "net/donila/friend/debug/SkillsCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -6127,7 +6127,7 @@
       "literal": "Шахта: уровень \u0001, очков \u0001, опыт \u0001 из \u0001",
       "class": "net/donila/friend/debug/SkillsCommand",
       "file": "net/donila/friend/debug/SkillsCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -6135,7 +6135,7 @@
       "literal": "шахта",
       "class": "net/donila/friend/debug/SkillsCommand",
       "file": "net/donila/friend/debug/SkillsCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -6143,7 +6143,7 @@
       "literal": "сколько",
       "class": "net/donila/friend/debug/SkillsCommand",
       "file": "net/donila/friend/debug/SkillsCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "key_like",
       "allowlisted_internal": false
     },
@@ -28913,7 +28913,7 @@
       "file": "net/donila/friend/entity/BoryaEntity.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "удирает",
@@ -35481,7 +35481,7 @@
       "file": "net/donila/friend/nodes/built/Poest.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "игрок отказал",
@@ -40073,7 +40073,7 @@
       "file": "net/donila/friend/talk/Talk.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "этот разговор уже кончился",
@@ -40241,7 +40241,7 @@
       "file": "net/donila/friend/talk/TalkAction.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "говорит",
@@ -40257,7 +40257,7 @@
       "file": "net/donila/friend/talk/TalkAction.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ноги встали, а до вещи не добрались",
@@ -40265,7 +40265,7 @@
       "file": "net/donila/friend/talk/TalkAction.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "иду слишком долго",
@@ -40273,7 +40273,7 @@
       "file": "net/donila/friend/talk/TalkAction.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "дал вещь",
@@ -40281,7 +40281,7 @@
       "file": "net/donila/friend/talk/TalkAction.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "молчит",
@@ -40297,7 +40297,7 @@
       "file": "net/donila/friend/talk/TalkAction.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "говорить через ЛЛМ",
@@ -40305,7 +40305,7 @@
       "file": "net/donila/friend/talk/TalkAction.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "(Бори рядом нет)",
@@ -40361,7 +40361,7 @@
       "file": "net/donila/friend/talk/TalkCommand.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "<\u0001> понял: «\u0001»",
@@ -40385,7 +40385,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "/забыть",
@@ -40409,7 +40409,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "/сбросить-встречи",
@@ -40425,7 +40425,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "страница не нашлась",
@@ -40433,7 +40433,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Речь: окно не поднялось, свободного порта не нашлось",
@@ -40441,7 +40441,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "вид",
@@ -40457,7 +40457,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Вода — у края, плюхнулся, вылез",
@@ -40465,7 +40465,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ходить за мной",
@@ -40481,7 +40481,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Речь, окно с телефона (тот же вайфай): http://{}:{}/",
@@ -40489,7 +40489,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "что",
@@ -40513,7 +40513,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "\",\"группа\":\"",
@@ -40521,7 +40521,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "остальное",
@@ -40537,7 +40537,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "нечего говорить",
@@ -40545,7 +40545,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "как",
@@ -40569,7 +40569,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": ",\"реплик\":",
@@ -40577,7 +40577,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Речь: из окна пришло «{}»",
@@ -40585,7 +40585,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": ",\"встреч\":",
@@ -40593,7 +40593,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ок",
@@ -40609,7 +40609,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "/сказать",
@@ -40633,7 +40633,7 @@
       "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "/живое",

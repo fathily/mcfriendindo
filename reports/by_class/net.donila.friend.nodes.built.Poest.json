@@ -3,7 +3,7 @@
   "decompiled_source": "decompiled/indonesian/net/donila/friend/nodes/built/Poest.java",
   "in_audited_scope": false,
   "client_package": false,
-  "unresolved_count": 63,
+  "unresolved_count": 62,
   "literals": [
     "7 и больше",
     "Проверить есть ли еда в инвентаре",
@@ -13,7 +13,6 @@
     "в мешке есть съедобная еда?",
     "вернуть ту вещь",
     "дай пожалуйста еды чувак",
-    "дал вещь",
     "дела\\поесть.json",
     "дело «Поесть», старшинство 11",
     "есть еда, которая влезет?",

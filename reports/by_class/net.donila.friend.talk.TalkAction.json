@@ -3,16 +3,9 @@
   "decompiled_source": "decompiled/indonesian/net/donila/friend/talk/TalkAction.java",
   "in_audited_scope": false,
   "client_package": false,
-  "unresolved_count": 9,
+  "unresolved_count": 2,
   "literals": [
-    "Боря: «{}» — за брошенным не пошёл: {}",
-    "Боря: «{}» — за брошенным: {}",
-    "вещь пропала",
-    "говорить через ЛЛМ",
-    "дал вещь",
     "ждёт ответа",
-    "иду слишком долго",
-    "идёт за брошенным",
-    "ноги встали, а до вещи не добрались"
+    "идёт за брошенным"
   ]
 }

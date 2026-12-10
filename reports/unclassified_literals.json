@@ -1825,7 +1825,7 @@
       "literal": "перед Борей",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1835,7 +1835,7 @@
       "literal": "за спиной у Бори",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1845,7 +1845,7 @@
       "literal": "за Борей, с дальней от тебя стороны",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1855,7 +1855,7 @@
       "literal": "у тебя за спиной",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1865,7 +1865,7 @@
       "literal": "рядом с тобой",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1875,7 +1875,7 @@
       "literal": "в доме Бори",
       "class": "net/donila/friend/debug/BoryaCommand$Где",
       "file": "net/donila/friend/debug/BoryaCommand$Где.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1885,7 +1885,7 @@
       "literal": "Боря и так в сознании",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1895,7 +1895,7 @@
       "literal": "Боря очнулся",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1905,7 +1905,7 @@
       "literal": "Бори в этом мире нет",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1915,7 +1915,7 @@
       "literal": ", \u0001 бл. ",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1925,7 +1925,7 @@
       "literal": "У Бори нет дома",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1935,7 +1935,7 @@
       "literal": ", в шлеме",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1945,7 +1945,7 @@
       "literal": "В доме Бори негде встать",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -1955,7 +1955,7 @@
       "literal": "Там негде встать: поверни Борю или поставь ближе",
       "class": "net/donila/friend/debug/BoryaCommand",
       "file": "net/donila/friend/debug/BoryaCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -3627,7 +3627,7 @@
       "literal": "Бой: уровень \u0001, очков \u0001",
       "class": "net/donila/friend/debug/SkillsCommand",
       "file": "net/donila/friend/debug/SkillsCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -3637,7 +3637,7 @@
       "literal": "Шахта: уровень \u0001, очков \u0001, опыт \u0001 из \u0001",
       "class": "net/donila/friend/debug/SkillsCommand",
       "file": "net/donila/friend/debug/SkillsCommand.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false,
       "source": "class",
@@ -27878,16 +27878,6 @@
       "reason": "cyrillic player_text not allowlisted"
     },
     {
-      "literal": "говорить через ЛЛМ",
-      "class": "net/donila/friend/entity/BoryaEntity",
-      "file": "net/donila/friend/entity/BoryaEntity.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "Боря: после драки глядеть не вышло — {}",
       "class": "net/donila/friend/entity/BoryaEntity",
       "file": "net/donila/friend/entity/BoryaEntity.class",
@@ -32811,16 +32801,6 @@
       "reason": "cyrillic player_text not allowlisted"
     },
     {
-      "literal": "дал вещь",
-      "class": "net/donila/friend/nodes/built/Poest",
-      "file": "net/donila/friend/nodes/built/Poest.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "игрок отказал",
       "class": "net/donila/friend/nodes/built/Poest",
       "file": "net/donila/friend/nodes/built/Poest.class",
@@ -35279,16 +35259,6 @@
       "reason": "latin text, language undetermined"
     },
     {
-      "literal": "дал вещь",
-      "class": "net/donila/friend/talk/Talk",
-      "file": "net/donila/friend/talk/Talk.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "этот разговор уже кончился",
       "class": "net/donila/friend/talk/Talk",
       "file": "net/donila/friend/talk/Talk.class",
@@ -35469,76 +35439,6 @@
       "reason": "cyrillic player_text not allowlisted"
     },
     {
-      "literal": "Боря: «{}» — за брошенным: {}",
-      "class": "net/donila/friend/talk/TalkAction",
-      "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "вещь пропала",
-      "class": "net/donila/friend/talk/TalkAction",
-      "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "ноги встали, а до вещи не добрались",
-      "class": "net/donila/friend/talk/TalkAction",
-      "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "иду слишком долго",
-      "class": "net/donila/friend/talk/TalkAction",
-      "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "дал вещь",
-      "class": "net/donila/friend/talk/TalkAction",
-      "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "Боря: «{}» — за брошенным не пошёл: {}",
-      "class": "net/donila/friend/talk/TalkAction",
-      "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "говорить через ЛЛМ",
-      "class": "net/donila/friend/talk/TalkAction",
-      "file": "net/donila/friend/talk/TalkAction.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "(Бори рядом нет)",
       "class": "net/donila/friend/talk/TalkCommand",
       "file": "net/donila/friend/talk/TalkCommand.class",
@@ -35569,39 +35469,9 @@
       "reason": "cyrillic player_text not allowlisted"
     },
     {
-      "literal": "говорить через ЛЛМ",
-      "class": "net/donila/friend/talk/TalkCommand",
-      "file": "net/donila/friend/talk/TalkCommand.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "<\u0001> понял: «\u0001»",
       "class": "net/donila/friend/talk/TalkCommand",
       "file": "net/donila/friend/talk/TalkCommand.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "не тот вид",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "Внимание: велено посмотреть на «{}»",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
       "in_audited_scope": false,
       "classification": "player_text",
       "allowlisted_internal": false,
@@ -35618,56 +35488,6 @@
       "reason": "latin text, language undetermined"
     },
     {
-      "literal": "Речь: Боря {} говорит «{}» голосом «{}»",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "страница не нашлась",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "Речь: окно не поднялось, свободного порта не нашлось",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "Речь, окно на этом компьютере: http://127.0.0.1:{}/",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "Вода — у края, плюхнулся, вылез",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "text/html; charset=utf-8",
       "class": "net/donila/friend/talk/TalkPanel",
       "file": "net/donila/friend/talk/TalkPanel.class",
@@ -35677,116 +35497,6 @@
       "reason": "latin text, language undetermined"
     },
     {
-      "literal": "{\"вид\":\"",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "Речь, окно с телефона (тот же вайфай): http://{}:{}/",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "\",\"зовут\":\"",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "\",\"группа\":\"",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "\",\"смотреть\":",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "нечего говорить",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": ",\"сброс\":",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": ",\"реплик\":",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": "Речь: из окна пришло «{}»",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": ",\"встреч\":",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
-      "literal": ",\"молчит\":",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "application/json; charset=utf-8",
       "class": "net/donila/friend/talk/TalkPanel",
       "file": "net/donila/friend/talk/TalkPanel.class",
@@ -35794,16 +35504,6 @@
       "language_guess": "unknown",
       "source": "class",
       "reason": "latin text, language undetermined"
-    },
-    {
-      "literal": "Внимание: встречи с «{}» сброшены",
-      "class": "net/donila/friend/talk/TalkPanel",
-      "file": "net/donila/friend/talk/TalkPanel.class",
-      "in_audited_scope": false,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
     },
     {
       "literal": "Боря: заметил издалека {} — «{}»",
