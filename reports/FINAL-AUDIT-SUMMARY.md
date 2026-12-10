@@ -10,10 +10,10 @@ real data instead of guessed.
 |---|---|
 | classes_scanned | 747 |
 | class_cyrillic_literals | 7806 |
-| class_cyrillic_player_text_unresolved | 5300 |
-| class_cyrillic_in_scope | 523 |
+| class_cyrillic_player_text_unresolved | 5294 |
+| class_cyrillic_in_scope | 528 |
 | class_english_candidates | 2 |
-| class_unclassified | 5326 |
+| class_unclassified | 5320 |
 | dialogue_files | 465 |
 | dialogue_spoken_lines | 6707 |
 | dialogue_spoken_russian | 0 |
@@ -39,6 +39,11 @@ vocabulary and are excluded here on purpose.
 | Class | Literal |
 |---|---|
 | `net/donila/friend/client/BoryaBagScreen` | `в руке` |
+| `net/donila/friend/client/PlacedRenderer` | `[дом] %.0f%%, %s — %s%s` |
+| `net/donila/friend/client/PlacedRenderer` | `; стены природные %.0f%%` |
+| `net/donila/friend/client/PlacedRenderer` | `; обжито %.0f%%` |
+| `net/donila/friend/client/PlacedRenderer` | `; Боря: «»` |
+| `net/donila/friend/client/PlacedRenderer` | `[дом] зон рядом нет` |
 | `net/donila/friend/client/okno/ОкноБориScreen` | `Где он:` |
 | `net/donila/friend/client/okno/ОкноБориScreen` | `рядом с тобой` |
 | `net/donila/friend/client/okno/ОкноБориScreen` | `Что делает:` |
@@ -73,11 +78,6 @@ vocabulary and are excluded here on purpose.
 | `net/donila/friend/client/skills/FightScreen` | `Железный и золотой меч` |
 | `net/donila/friend/client/skills/FightScreen` | `Настоящее оружие! Железный надёжный, золотой красивый, но быстро ломается. Боря возьмёт тот, что найдётся.` |
 | `net/donila/friend/client/skills/FightScreen` | `Боря научится пользоваться железным и золотым мечом.` |
-| `net/donila/friend/client/skills/FightScreen` | `Алмазный меч` |
-| `net/donila/friend/client/skills/FightScreen` | `Острый, прочный и очень дорогой! Боря будет начищать его каждый вечер, чтобы блестел.` |
-| `net/donila/friend/client/skills/FightScreen` | `Очки: ` |
-| `net/donila/friend/client/skills/FightScreen` | `Боря научится пользоваться алмазным мечом.` |
-| `net/donila/friend/client/skills/FightScreen` | `Незеритовый меч` |
 
 ## How to read this
 

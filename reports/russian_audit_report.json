@@ -89,7 +89,7 @@
       "file": "net/donila/friend/client/FrameMeter.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ЗА МИНУТУ: застреваний {}, самое долгое {} мс",
@@ -97,7 +97,7 @@
       "file": "net/donila/friend/client/FrameMeter.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "КАДР ЗАСТРЯЛ: {} мс{}",
@@ -105,7 +105,7 @@
       "file": "net/donila/friend/client/FrameMeter.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ОТМЕТКА {} | ==== нажал клавишу, {} ====",
@@ -223,7 +223,7 @@
       "literal": "[дом] %.0f%%, %s — %s%s",
       "class": "net/donila/friend/client/PlacedRenderer",
       "file": "net/donila/friend/client/PlacedRenderer.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -231,7 +231,7 @@
       "literal": "; стены природные %.0f%%",
       "class": "net/donila/friend/client/PlacedRenderer",
       "file": "net/donila/friend/client/PlacedRenderer.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -239,7 +239,7 @@
       "literal": "; обжито %.0f%%",
       "class": "net/donila/friend/client/PlacedRenderer",
       "file": "net/donila/friend/client/PlacedRenderer.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -247,7 +247,7 @@
       "literal": "; Боря: «\u0001»",
       "class": "net/donila/friend/client/PlacedRenderer",
       "file": "net/donila/friend/client/PlacedRenderer.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -255,7 +255,7 @@
       "literal": "[дом] зон рядом нет",
       "class": "net/donila/friend/client/PlacedRenderer",
       "file": "net/donila/friend/client/PlacedRenderer.class",
-      "in_audited_scope": false,
+      "in_audited_scope": true,
       "classification": "player_text",
       "allowlisted_internal": false
     },
@@ -505,7 +505,7 @@
       "file": "net/donila/friend/client/WalkerWatch.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "У КЛИЕНТА ЗАМИНКА: шаг {} при обычных {}",
@@ -513,7 +513,7 @@
       "file": "net/donila/friend/client/WalkerWatch.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ЗА МИНУТУ у клиента: рывков {}",
@@ -521,7 +521,7 @@
       "file": "net/donila/friend/client/WalkerWatch.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "слои;вещи",

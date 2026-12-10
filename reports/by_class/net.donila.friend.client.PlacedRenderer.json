@@ -1,7 +1,7 @@
 {
   "class": "net/donila/friend/client/PlacedRenderer",
   "decompiled_source": "decompiled/indonesian/net/donila/friend/client/PlacedRenderer.java",
-  "in_audited_scope": false,
+  "in_audited_scope": true,
   "client_package": true,
   "unresolved_count": 5,
   "literals": [
