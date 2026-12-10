@@ -38121,7 +38121,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "страх",
@@ -38137,7 +38137,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "выброшена из очереди (замолчал)",
@@ -38145,7 +38145,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "тебе",
@@ -38161,7 +38161,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "в пространство",
@@ -38185,7 +38185,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "выброшена, ждала тебя (дело кончилось)",
@@ -38193,7 +38193,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "оборвана (дело кончилось)",
@@ -38201,7 +38201,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "фраза: \u0001",
@@ -38209,7 +38209,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ждёт, пока увидит тебя",
@@ -38217,7 +38217,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: фраза тебе не сказана — 5 с не видел тебя",
@@ -38225,7 +38225,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "спокойно",
@@ -38241,7 +38241,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: фраза не сказана — отошёл от места на {} бл, а говорить её не дальше {}",
@@ -38249,7 +38249,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "т",
@@ -38289,7 +38289,7 @@
       "file": "net/donila/friend/talk/Bubble.class",
       "in_audited_scope": false,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "(мурчит)",
