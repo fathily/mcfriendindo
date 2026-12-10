@@ -1,40 +1,53 @@
 {
-  "_about": "Batch 16: player-facing action-bar literals verified from the complete decompiled PlacedRenderer source. Five exact replacements, pinned to that class. printf specifiers and invokedynamic placeholders are unchanged.",
+  "_about": "Batch 16 exact player-facing literals, each verified from its complete decompiled call site. All replacements are class-pinned; printf specifiers, logger placeholders and invokedynamic U+0001 counts are unchanged.",
   "entries": [
-    {
-      "source": "[дом] зон рядом нет",
-      "target": "[rumah] nggak ada zona di sekitar",
-      "where": "PlacedRenderer.accept(HomeZones), no zone near player",
-      "kind": "player-visible dev action bar",
-      "classes": ["net/donila/friend/client/PlacedRenderer"]
-    },
-    {
-      "source": "[дом] %.0f%%, %s — %s%s",
-      "target": "[rumah] %.0f%%, %s — %s%s",
-      "where": "PlacedRenderer.accept(HomeZones), zone summary",
-      "kind": "player-visible dev action bar printf format",
-      "classes": ["net/donila/friend/client/PlacedRenderer"]
-    },
-    {
-      "source": "; стены природные %.0f%%",
-      "target": "; dinding alami %.0f%%",
-      "where": "PlacedRenderer.accept(HomeZones), natural-wall percentage suffix",
-      "kind": "player-visible dev action bar printf format",
-      "classes": ["net/donila/friend/client/PlacedRenderer"]
-    },
-    {
-      "source": "; обжито %.0f%%",
-      "target": "; ditempati %.0f%%",
-      "where": "PlacedRenderer.accept(HomeZones), inhabited percentage suffix",
-      "kind": "player-visible dev action bar printf format",
-      "classes": ["net/donila/friend/client/PlacedRenderer"]
-    },
-    {
-      "source": "; Боря: «\u0001»",
-      "target": "; Borya: «\u0001»",
-      "where": "PlacedRenderer.accept(HomeZones), dynamic Borya home-grade suffix",
-      "kind": "player-visible dev action bar concat recipe",
-      "classes": ["net/donila/friend/client/PlacedRenderer"]
-    }
+    {"source":"[дом] зон рядом нет","target":"[rumah] nggak ada zona di sekitar","where":"PlacedRenderer action bar","classes":["net/donila/friend/client/PlacedRenderer"]},
+    {"source":"[дом] %.0f%%, %s — %s%s","target":"[rumah] %.0f%%, %s — %s%s","where":"PlacedRenderer action bar printf","classes":["net/donila/friend/client/PlacedRenderer"]},
+    {"source":"; стены природные %.0f%%","target":"; dinding alami %.0f%%","where":"PlacedRenderer action bar printf suffix","classes":["net/donila/friend/client/PlacedRenderer"]},
+    {"source":"; обжито %.0f%%","target":"; ditempati %.0f%%","where":"PlacedRenderer action bar printf suffix","classes":["net/donila/friend/client/PlacedRenderer"]},
+    {"source":"; Боря: «\u0001»","target":"; Borya: «\u0001»","where":"PlacedRenderer dynamic action-bar suffix","classes":["net/donila/friend/client/PlacedRenderer"]},
+
+    {"source":"не сломать","target":"nggak bisa dihancurin","where":"ChiselRenderer world-space tooltip","classes":["net/donila/friend/client/ChiselRenderer"]},
+    {"source":"%.1f тика · %.2f сек","target":"%.1f tick · %.2f detik","where":"ChiselRenderer world-space tooltip printf","classes":["net/donila/friend/client/ChiselRenderer"]},
+
+    {"source":"НЕТ ПУТИ","target":"NGGAK ADA JALAN","where":"PathDebugRenderer world-space path label","classes":["net/donila/friend/client/PathDebugRenderer"]},
+    {"source":"в очереди","target":"lagi antre","where":"PathDebugRenderer world-space queue label","classes":["net/donila/friend/client/PathDebugRenderer"]},
+
+    {"source":"Камера за Ходоком: вкл, \u0001 бл. Режим наблюдателя: /gamemode spectator","target":"Kamera ngikutin Pejalan: nyala, \u0001 blok. Mode pengamat: /gamemode spectator","where":"КамераПовтора client-command feedback recipe","classes":["net/donila/friend/client/КамераПовтора"]},
+    {"source":"Камера за Ходоком: выкл","target":"Kamera ngikutin Pejalan: mati","where":"КамераПовтора client-command feedback","classes":["net/donila/friend/client/КамераПовтора"]},
+    {"source":"Камера за Ходоком: вкл, \u0001 бл","target":"Kamera ngikutin Pejalan: nyala, \u0001 blok","where":"КамераПовтора distance-command feedback recipe","classes":["net/donila/friend/client/КамераПовтора"]},
+
+    {"source":"[рамка] \u0001","target":"[bingkai] \u0001","where":"Frame.say action-bar recipe","classes":["net/donila/friend/item/Frame"]},
+    {"source":"выделение сброшено","target":"pilihan area direset","where":"Frame shift action bar","classes":["net/donila/friend/item/Frame"]},
+    {"source":"угол A: \u0001","target":"sudut A: \u0001","where":"Frame first-corner recipe","classes":["net/donila/friend/item/Frame"]},
+    {"source":"угол B: %s · коробка %s","target":"sudut B: %s · kotak %s","where":"Frame second-corner printf","classes":["net/donila/friend/item/Frame"]},
+    {"source":"сперва обведи область: два тычка по блокам","target":"tandain areanya dulu: klik dua blok","where":"Frame missing-box action bar","classes":["net/donila/friend/item/Frame"]},
+    {"source":"сперва проложи маршрут Указкой: шифт-тычок начало, шифт-тычок конец","target":"bikin rute pakai Penanda dulu: Shift-klik titik awal, lalu Shift-klik titik akhir","where":"Frame missing-route action bar","classes":["net/donila/friend/item/Frame"]},
+    {"source":"начало или цель вне рамки — расширь её","target":"titik awal atau tujuan di luar bingkai — gedein areanya","where":"Frame route-outside-box action bar","classes":["net/donila/friend/item/Frame"]},
+    {"source":"коробка великовата: %d клеток, больше %d нельзя","target":"kotaknya kegedean: %d sel, maksimal %d","where":"Frame box-size action bar printf","classes":["net/donila/friend/item/Frame"]},
+    {"source":"не записалось: \u0001","target":"gagal disimpan: \u0001","where":"Frame dynamic failure recipe","classes":["net/donila/friend/item/Frame"]},
+    {"source":"записано: %s · %d блоков из %d клеток","target":"tersimpan: %s · %d blok dari %d sel","where":"Frame success action bar printf","classes":["net/donila/friend/item/Frame"]},
+    {"source":"%d×%d×%d = %d клеток","target":"%d×%d×%d = %d sel","where":"Frame dimensions printf","classes":["net/donila/friend/item/Frame"]},
+
+    {"source":"[мерка] \u0001","target":"[pengukur] \u0001","where":"Gauge.say action-bar recipe","classes":["net/donila/friend/item/Gauge"]},
+    {"source":"Старт: \u0001. Теперь ткни в конец","target":"Mulai: \u0001. Sekarang klik titik akhir","where":"Gauge first-point recipe","classes":["net/donila/friend/item/Gauge"]},
+    {"source":"Финиш: \u0001, длина \u0001 бл. Шифт — поехали","target":"Selesai: \u0001, panjang \u0001 blok. Tekan Shift buat mulai","where":"Gauge finish recipe","classes":["net/donila/friend/item/Gauge"]},
+    {"source":"Начинаю заново. Старт: \u0001","target":"Mulai ulang. Titik awal: \u0001","where":"Gauge restart recipe","classes":["net/donila/friend/item/Gauge"]},
+    {"source":"Прежний замер оборван","target":"Pengukuran sebelumnya dibatalin","where":"Gauge speed-test cancellation","classes":["net/donila/friend/item/Gauge"]},
+    {"source":"Нужны обе точки: ткни в начало, потом в конец","target":"Butuh dua titik: klik titik awal, lalu titik akhir","where":"Gauge speed-test missing points","classes":["net/donila/friend/item/Gauge"]},
+    {"source":"След включён — теперь каждый тик пишется в лог","target":"Pelacakan nyala — sekarang tiap tick dicatat di log","where":"Gauge trace toggle action bar","classes":["net/donila/friend/item/Gauge"]},
+    {"source":"След выключен","target":"Pelacakan mati","where":"Gauge trace toggle action bar","classes":["net/donila/friend/item/Gauge"]},
+    {"source":"Прежний замер прыжка оборван","target":"Tes lompatan sebelumnya dibatalin","where":"Gauge jump-test cancellation","classes":["net/donila/friend/item/Gauge"]},
+    {"source":"Нужны обе точки: начало разбега и черта, с которой прыгать","target":"Butuh dua titik: awal ancang-ancang dan garis buat lompat","where":"Gauge jump-test missing points","classes":["net/donila/friend/item/Gauge"]},
+
+    {"source":"[разметка] \u0001","target":"[penanda] \u0001","where":"Marker.say action-bar recipe","classes":["net/donila/friend/item/Marker"]},
+    {"source":"Точек уже 16. Заверши шифтом","target":"Udah 16 titik. Selesaiin pakai Shift","where":"Marker maximum-points action bar","classes":["net/donila/friend/item/Marker"]},
+    {"source":"Точка \u0001: \u0001 (шифт — закончить)","target":"Titik \u0001: \u0001 (Shift buat selesai)","where":"Marker point-added recipe","classes":["net/donila/friend/item/Marker"]},
+    {"source":"Нужно хотя бы две точки","target":"Minimal butuh dua titik","where":"Marker too-few-points action bar","classes":["net/donila/friend/item/Marker"]},
+    {"source":"Разметка из \u0001 точек — разбор в логе","target":"Penanda berisi \u0001 titik — detailnya ada di log","where":"Marker completion recipe","classes":["net/donila/friend/item/Marker"]},
+    {"source":"Разметка пуста","target":"Penandanya kosong","where":"Marker empty action bar","classes":["net/donila/friend/item/Marker"]},
+
+    {"source":"самописец: пишу каждый тик — иди и прыгай","target":"perekam: tiap tick lagi dicatat — jalan dan lompat aja","where":"Recorder toggle player action bar and log","classes":["net/donila/friend/item/Recorder"]},
+    {"source":"самописец: остановлен, итог в логе","target":"perekam: berhenti, hasilnya ada di log","where":"Recorder toggle player action bar and log","classes":["net/donila/friend/item/Recorder"]}
   ]
 }
