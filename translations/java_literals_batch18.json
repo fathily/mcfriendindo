@@ -1,21 +1,24 @@
 {
   "_about": "Batch 18 exact player-facing literals verified from complete decompiled call sites. All replacements are class-pinned; every U+0001 recipe preserves its placeholder count.",
   "_item_pickaxe": "КиркаХозяйки.новая writes a custom item name and lore through DataComponent Text values, so both are player-visible inventory/tooltip text.",
-  "_talk": "TalkCommand sends four constants to player chat/test dialogue. TalkAction.doing is returned by TreeTask.doing and then displayed by ДелоСтрокой status fallback; routing/sentinel/logger constants are untouched.",
+  "_talk": "TalkCommand sends its chat/test-dialogue constants to the player. TalkAction.doing is returned by TreeTask.doing and then displayed by ДелоСтрокой status fallback; routing/sentinel/logger constants are untouched.",
   "_stamp": "Stamp sends ten constants to the player action bar. Its one Оттиск logger format is not patched.",
   "entries": [
     {"source":"Кирка прежней хозяйки","target":"Pickaxe pemilik lama","where":"КиркаХозяйки.новая custom item name","classes":["net/donila/friend/item/КиркаХозяйки"]},
     {"source":"Досталась Боре от прежней хозяйки. Совсем старая.","target":"Borya dapet ini dari pemilik lamanya. Udah tua banget.","where":"КиркаХозяйки.новая item lore","classes":["net/donila/friend/item/КиркаХозяйки"]},
 
-    {"source":"(Бори рядом нет)","target":"(Borya nggak ada di dekat sini)","where":"TalkCommand.answer player chat","classes":["net/donila/friend/talk/TalkCommand"]},
-    {"source":"<\u0001> понял: «\u0001»","target":"<\u0001> paham: «\u0001»","where":"TalkCommand.answer player chat recipe","classes":["net/donila/friend/talk/TalkCommand"]},
-    {"source":"Проверка разговора. Выбери ответ или промолчи.","target":"Tes ngobrol. Pilih jawaban atau diem aja.","where":"TalkCommand.test dialogue line","classes":["net/donila/friend/talk/TalkCommand"]},
+    {"source":"(Бори рядом нет)","target":"(Borya nggak ada di dekat sini)","where":"TalkCommand.test player chat","classes":["net/donila/friend/talk/TalkCommand"]},
+    {"source":"<\u0001> понял: «\u0001»","target":"<\u0001> paham: «\u0001»","where":"TalkCommand.test player chat recipe","classes":["net/donila/friend/talk/TalkCommand"]},
+    {"source":"Проверка разговора. Выбери ответ или промолчи.","target":"Tes ngobrol. Pilih jawaban atau diem aja.","where":"TalkCommand.test visible dialogue line","classes":["net/donila/friend/talk/TalkCommand"]},
+    {"source":"да","target":"iya","where":"TalkCommand.test visible answer option","classes":["net/donila/friend/talk/TalkCommand"]},
+    {"source":"нет","target":"nggak","where":"TalkCommand.test visible answer option","classes":["net/donila/friend/talk/TalkCommand"]},
     {"source":"не знаю","target":"nggak tahu","where":"TalkCommand.test visible answer option","classes":["net/donila/friend/talk/TalkCommand"]},
 
     {"source":"ждёт ответа","target":"lagi nunggu jawaban","where":"TalkAction.doing status displayed by TreeTask.doing -> ДелоСтрокой fallback","classes":["net/donila/friend/talk/TalkAction"]},
     {"source":"идёт за брошенным","target":"lagi ngambil barang yang dilempar","where":"TalkAction.doing status displayed by TreeTask.doing -> ДелоСтрокой fallback","classes":["net/donila/friend/talk/TalkAction"]},
+    {"source":"говорит","target":"lagi ngobrol","where":"TalkAction.doing status displayed by TreeTask.doing -> ДелоСтрокой fallback","classes":["net/donila/friend/talk/TalkAction"]},
 
-    {"source":"Оттиск. Выбран: \u0001","target":"Cetakan. Dipilih: \u0001","where":"Stamp tooltip selected trace recipe","classes":["net/donila/friend/item/Stamp"]},
+    {"source":"Оттиск. Выбран: \u0001","target":"Cetakan. Dipilih: \u0001","where":"Stamp selected-list action bar recipe","classes":["net/donila/friend/item/Stamp"]},
     {"source":"Оттиск: выбран «\u0001»","target":"Cetakan: «\u0001» dipilih","where":"Stamp selected action-bar recipe","classes":["net/donila/friend/item/Stamp"]},
     {"source":"Поставлен «\u0001»: блоков \u0001\u0001","target":"«\u0001» dipasang: \u0001 blok\u0001","where":"Stamp placement action-bar recipe","classes":["net/donila/friend/item/Stamp"]},
     {"source":"в \u0001 нет ни одного следа","target":"nggak ada jejak di \u0001","where":"Stamp empty-folder action-bar recipe","classes":["net/donila/friend/item/Stamp"]},
