@@ -1,0 +1,82 @@
+{
+  "_about": "Batch 15: exact player-facing action-bar literals verified from complete decompiled sources. Internal identifiers and class/method/field names remain untouched.",
+  "entries": [
+    {
+      "source": "[выход] \u0001",
+      "target": "[keluar] \u0001",
+      "where": "Exit.say action-bar concat recipe",
+      "kind": "player-visible action bar",
+      "classes": ["net/donila/friend/item/Exit"]
+    },
+    {
+      "source": "Выхода наверх не нашёл даже по карте мира — вокруг вода",
+      "target": "Jalan ke atas nggak ketemu, bahkan di peta dunia — sekelilingnya air",
+      "where": "Exit async far search failure",
+      "kind": "player-visible action bar",
+      "classes": ["net/donila/friend/item/Exit"]
+    },
+    {
+      "source": "Наверх, до \u0001 (\u0001 блоков вверх, \u0001)",
+      "target": "Naik ke \u0001 (\u0001 blok ke atas, \u0001)",
+      "where": "Exit.go dynamic destination message",
+      "kind": "player-visible action bar recipe",
+      "classes": ["net/donila/friend/item/Exit"]
+    },
+    {
+      "source": "Он и так под открытым небом",
+      "target": "Dia udah ada di tempat terbuka",
+      "where": "Exit outside early return",
+      "kind": "player-visible action bar",
+      "classes": ["net/donila/friend/item/Exit"]
+    },
+    {
+      "source": "Рядом выхода нет — ищу сушу по карте мира…",
+      "target": "Jalan keluar nggak ada di dekat sini — lagi cari daratan di peta dunia…",
+      "where": "Exit far search started",
+      "kind": "player-visible action bar",
+      "classes": ["net/donila/friend/item/Exit"]
+    },
+    {
+      "source": "Ходока рядом нет",
+      "target": "Pejalan nggak ada di dekat sini",
+      "where": "Exit no WalkerEntity found",
+      "kind": "player-visible action bar",
+      "classes": ["net/donila/friend/item/Exit"]
+    },
+    {
+      "source": "[зов] \u0001",
+      "target": "[panggil] \u0001",
+      "where": "Call.say action-bar concat recipe",
+      "kind": "player-visible action bar",
+      "classes": ["net/donila/friend/item/Call"]
+    },
+    {
+      "source": "Ты у Ходока (было \u0001 бл)",
+      "target": "Lu sekarang di dekat Pejalan (tadinya \u0001 blok)",
+      "where": "Call.go dynamic teleport message",
+      "kind": "player-visible action bar recipe",
+      "classes": ["net/donila/friend/item/Call"]
+    },
+    {
+      "source": "Ходок здесь (был в \u0001 бл), приказ снят",
+      "target": "Pejalan udah di sini (tadinya \u0001 blok), perintah dibatalin",
+      "where": "Call.bring dynamic message",
+      "kind": "player-visible action bar recipe",
+      "classes": ["net/donila/friend/item/Call"]
+    },
+    {
+      "source": "Ходока поблизости нет — может, кусок мира не загружен",
+      "target": "Pejalan nggak ada di sekitar — mungkin chunk-nya belum dimuat",
+      "where": "Call no WalkerEntity found",
+      "kind": "player-visible action bar",
+      "classes": ["net/donila/friend/item/Call"]
+    },
+    {
+      "source": "Бори в этом мире нет",
+      "target": "Borya nggak ada di dunia ini",
+      "where": "ОкноБориСервер no Borya found",
+      "kind": "player-visible action bar",
+      "classes": ["net/donila/friend/okno/ОкноБориСервер"]
+    }
+  ]
+}
