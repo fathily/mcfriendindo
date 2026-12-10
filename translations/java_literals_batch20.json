@@ -1,0 +1,9 @@
+{
+  "_about": "Batch 20 player-facing literals, verified from the complete decompiled call site. Class-pinned; no U+0001 recipes involved.",
+  "_chain": "Task.doing() is player-visible: ОкноБориСостояние.из -> ДелоСтрокой.из builds the status line, and TreeTask.doing returns action.doing() when non-empty. Follow.doing() returns these two constants directly.",
+  "_not_translated": "Follow's 14 'Боря: ...' constants are McFriend.LOGGER.info arguments and stay Russian in latest.log. Follow.name() is not Cyrillic-flagged and is untouched.",
+  "entries": [
+    {"source":"догоняет тебя","target":"lagi nyusul lu","where":"Follow.doing status in the Borya window","classes":["net/donila/friend/task/Follow"]},
+    {"source":"идёт за тобой","target":"lagi ngikutin lu","where":"Follow.doing status in the Borya window","classes":["net/donila/friend/task/Follow"]}
+  ]
+}
