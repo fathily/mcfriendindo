@@ -1,10 +1,7 @@
 {
-  "_about": "Daftar class yang SUDAH diaudit manual. tools/patch_classfile.py hanya akan menyentuh .class yang path-nya diawali salah satu prefix di bawah. Ini mencegah kata pendek seperti 'Боря', 'Дома', 'Бой', atau 'Спит' ikut terganti di class lain yang mungkin memakainya sebagai kunci logika.",
-  "_cara_menambah": "Baca dulu source decompile class tersebut, pastikan literal yang mau diterjemahkan memang tampil ke pemain, baru tambahkan prefix-nya di sini.",
-  "_batch_13": "FightScreen dan MineScreen (skill tree UI): node id ('м1', 'лук', 'шахта', dll.) dan enum/record tetap dipertahankan sebagai internal key. Hanya nama node, lelucon, deskripsi 'belajar apa', dan recipe tooltip yang diterjemahkan.",
-  "_batch_15": "item/Exit, item/Call dan okno/ОкноБориСервер: seluruh literal Rusia-nya dikirim via player.method_7353(Text, true) — action-bar pemain. Tidak ada internal key di sini. Terjemahannya ada di translations/java_literals_batch15.json.",
-  "_batch_16": "PlacedRenderer (action-bar zona rumah), ChiselRenderer/PathDebugRenderer (label dunia), КамераПовтора (feedback command), serta Frame/Gauge/Marker/Recorder (action-bar alat debug) diaudit dari source lengkap. Hanya literal yang dirender/dikirim ke pemain yang dipatch; pesan logger-only Marker tetap di allowlist.",
-  "_batch_17": "debug/BoryaCommand (+$Где enum словами) dan debug/SkillsCommand: seluruh literal Rusia yang diaudit dikirim ke pemain via method_9213 (error command), method_9226 (feedback command), atau concat feedback. Command node names (brigadier method_9247 keyword) tetap sebagai internal key dan tidak disentuh. Terjemahan di translations/java_literals_batch17.json.",
+  "_about": "Daftar class yang SUDAH diaudit manual. tools/patch_classfile.py hanya akan menyentuh .class yang path-nya diawali salah satu prefix di bawah. Ini mencegah kata pendek ikut terganti di class lain yang mungkin memakainya sebagai kunci logika.",
+  "_cara_menambah": "Baca source decompile class dan caller-nya, pastikan literal memang tampil ke pemain, baru tambahkan prefix-nya.",
+  "_batch_18": "КиркаХозяйки item name/lore, Stamp action bar, TalkCommand chat/test dialogue, dan TalkAction.doing status diaudit dari source lengkap. Parser/routing/logger literals tetap internal.",
   "class_prefixes": [
     "net/donila/friend/client/BoryaBagScreen",
     "net/donila/friend/client/ChiselRenderer",
@@ -26,8 +23,12 @@
     "net/donila/friend/item/Gauge",
     "net/donila/friend/item/Marker",
     "net/donila/friend/item/Recorder",
+    "net/donila/friend/item/Stamp",
+    "net/donila/friend/item/КиркаХозяйки",
     "net/donila/friend/okno/ДелоСтрокой",
     "net/donila/friend/okno/ОкноБориСервер",
+    "net/donila/friend/talk/TalkAction",
+    "net/donila/friend/talk/TalkCommand",
     "net/donila/friend/wheel/Wheel",
     "net/donila/friend/client/okno/ОкноБориScreen"
   ]
