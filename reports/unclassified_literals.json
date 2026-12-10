@@ -31565,16 +31565,6 @@
       "reason": "cyrillic player_text not allowlisted"
     },
     {
-      "literal": "Оттиск: {} — {} блоков в {}",
-      "class": "net/donila/friend/item/Stamp",
-      "file": "net/donila/friend/item/Stamp.class",
-      "in_audited_scope": true,
-      "classification": "player_text",
-      "allowlisted_internal": false,
-      "source": "class",
-      "reason": "cyrillic player_text not allowlisted"
-    },
-    {
       "literal": "не прочёлся файл: \u0001",
       "class": "net/donila/friend/item/Stamp",
       "file": "net/donila/friend/item/Stamp.class",

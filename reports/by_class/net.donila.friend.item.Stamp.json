@@ -3,11 +3,10 @@
   "decompiled_source": "decompiled/indonesian/net/donila/friend/item/Stamp.java",
   "in_audited_scope": true,
   "client_package": false,
-  "unresolved_count": 11,
+  "unresolved_count": 10,
   "literals": [
     ", не понял \u0001",
     "Оттиск. Выбран: \u0001",
-    "Оттиск: {} — {} блоков в {}",
     "Оттиск: выбран «\u0001»",
     "Поставлен «\u0001»: блоков \u0001\u0001",
     "в \u0001 нет ни одного следа",

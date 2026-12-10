@@ -33977,7 +33977,7 @@
       "file": "net/donila/friend/item/Stamp.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "не прочёлся файл: \u0001",
