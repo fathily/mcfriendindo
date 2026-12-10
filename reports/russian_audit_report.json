@@ -43841,7 +43841,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: дороги к тебе нет, через {} с телепорт",
@@ -43849,7 +43849,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: ты в другом мире — к тебе не иду",
@@ -43857,7 +43857,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: ты остановился — «иди за мной» выключилась, живу рядом сам",
@@ -43865,7 +43865,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: минуту иду за тобой, стал ближе на {} бл — иду дальше",
@@ -43873,7 +43873,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: за тобой не поспеть, пережду (за минуту ближе на {} бл)",
@@ -43881,7 +43881,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: под землёй дорога к тебе дольше {} с — как «дороги нет», телепорт",
@@ -43889,7 +43889,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: в тоннеле ты идёшь на меня — отхожу в сторону, {}, пропущу тебя",
@@ -43897,7 +43897,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: в тоннеле ты идёшь на меня — иду к выходу первым, {}",
@@ -43905,7 +43905,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: догоняю тебя — ты в {} бл",
@@ -43913,7 +43913,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: ты убежал — отстал, за тобой больше не иду (ты в {} бл)",
@@ -43921,7 +43921,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: иду за тобой",
@@ -43929,7 +43929,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "Боря: в тоннеле встал сбоку, {} — пропускаю тебя",
@@ -43937,7 +43937,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "НЕТ",
@@ -43953,7 +43953,7 @@
       "file": "net/donila/friend/task/Follow.class",
       "in_audited_scope": true,
       "classification": "player_text",
-      "allowlisted_internal": false
+      "allowlisted_internal": true
     },
     {
       "literal": "ходить за мной",

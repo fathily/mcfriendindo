@@ -10,10 +10,10 @@ real data instead of guessed.
 |---|---|
 | classes_scanned | 747 |
 | class_cyrillic_literals | 7806 |
-| class_cyrillic_player_text_unresolved | 5253 |
+| class_cyrillic_player_text_unresolved | 5239 |
 | class_cyrillic_in_scope | 681 |
 | class_english_candidates | 2 |
-| class_unclassified | 5279 |
+| class_unclassified | 5265 |
 | dialogue_files | 465 |
 | dialogue_spoken_lines | 6707 |
 | dialogue_spoken_russian | 0 |
