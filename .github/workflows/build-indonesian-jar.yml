@@ -31,6 +31,7 @@ on:
       - 'translations/java_literals_optional.json'
       - 'tools/patch_classfile.py'
       - 'translations/resource_overrides/indonesian/**'
+      - 'reports/PROGRESS-batch-*.md'
 
 permissions:
   contents: read

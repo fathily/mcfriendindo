@@ -20,6 +20,7 @@ on:
       - 'translations/java_literals_optional.json'
       - 'translations/russian_audit_allowlist.json'
       - 'translations/resource_overrides/indonesian/**'
+      - 'reports/PROGRESS-batch-*.md'
 
 permissions:
   contents: read
