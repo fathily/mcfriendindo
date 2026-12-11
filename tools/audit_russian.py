@@ -58,6 +58,16 @@ CYRILLIC = re.compile(r"[\u0400-\u04FF]")
 PLACEHOLDER_ONLY = re.compile(r"^[\s\u0001%0-9$sdif.,:;!?+\-]*$")
 IDENTIFIER_LIKE = re.compile(r"^[\w.:/$\-\[\]{}#@;]+$")
 RECORD_DESCRIPTOR = re.compile(r"^\w+(?:;\w+)+$")
+# Match the dialogue grammar used by tools/audit_candidates.py.
+DIALOGUE_TAG = re.compile(r"\[[^\[\]]*\]")
+DIALOGUE_BRACE_TAG = re.compile(r"\{[^{}]*\}")
+DIALOGUE_NUMBERED = re.compile(r"^\s*\d+\.\s*")
+DIALOGUE_LINES_PREFIX = "assets/mcfriend/lines/"
+RESOURCE_METADATA = {
+    "assets/mcfriend/beta.txt": "build_metadata",
+    "assets/mcfriend/faces.json": "schema_metadata",
+    "assets/mcfriend/skills/clip.json": "animation_metadata",
+}
 LOGGER_CLASS = "org/slf4j/Logger"
 LOGGER_DESC = "Lorg/slf4j/Logger;"
 
@@ -343,26 +353,7 @@ def cyrillic_lines(raw: str):
             yield line[:200]
 
 
-def audit_resources(tree: Path):
-    findings = []
-    files = 0
-    for path in sorted(tree.rglob("*")):
-        if not path.is_file():
-            continue
-        relative = path.relative_to(tree).as_posix()
-        if any(part in relative for part in SKIP_PARTS):
-            continue
-        if path.suffix.lower() not in TEXT_SUFFIXES:
-            continue
-        files += 1
-        try:
-            raw = path.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, OSError):
-            continue
-        for value in sorted(set(cyrillic_lines(raw))):
-            findings.append({"origin": "resource", "file": relative, "scoped": False,
-                             "category": classify(value), "text": value})
-    return findings, files
+def audit_resources(tree: Path):,    findings = [],    files = 0,    for path in sorted(tree.rglob("*")):,        if not path.is_file():,            continue,        relative = path.relative_to(tree).as_posix(),        if any(part in relative for part in SKIP_PARTS):,            continue,        if path.suffix.lower() not in TEXT_SUFFIXES:,            continue,        files += 1,        try:,            raw = path.read_text(encoding="utf-8"),        except (UnicodeDecodeError, OSError):,            continue,,        # Dialogue markdown has a parser grammar: only numbered speech outside,        # tags is player-facing. Headings and bare tag lines are metadata.,        if relative.startswith(DIALOGUE_LINES_PREFIX) and path.suffix.lower() == ".md":,            for number, raw_line in enumerate(raw.splitlines(), start=1):,                line = raw_line.strip(),                if not line or not CYRILLIC.search(line):,                    continue,                if line.startswith("#"):,                    category = "dialogue_heading",                    value = line[:200],                elif DIALOGUE_NUMBERED.match(line):,                    spoken = DIALOGUE_NUMBERED.sub("", line),                    spoken = DIALOGUE_TAG.sub("", spoken),                    spoken = DIALOGUE_BRACE_TAG.sub("", spoken).strip(),                    if not CYRILLIC.search(spoken):,                        continue,                    category = "player_text",                    value = f"{number}: {spoken[:180]}",                else:,                    category = "dialogue_tag",                    value = line[:200],                findings.append({"origin": "resource", "file": relative, "scoped": False,,                                 "category": category, "text": value}),            continue,,        # These three files are build/schema/animation metadata, not UI copy.,        metadata_category = RESOURCE_METADATA.get(relative),        if metadata_category:,            for value in sorted(set(cyrillic_lines(raw))):,                findings.append({"origin": "resource", "file": relative, "scoped": False,,                                 "category": metadata_category, "text": value}),            continue,,        for value in sorted(set(cyrillic_lines(raw))):,            findings.append({"origin": "resource", "file": relative, "scoped": False,,                             "category": classify(value), "text": value}),    return findings, files
 
 
 def emit(level: str, title: str, message: str) -> None:
