@@ -141,3 +141,8 @@ any risk to the parser until `Lines.java` heading handling is read in full.
    not, the КРАФТ status line stays Russian and that is a documented limitation.
 3. Read the full middle of Wood.java and each `this.что =` site in СамВШахту to
    finish sections 2d and 3 before those classes can enter scope.
+
+
+## 8. Rebuild request (2026-12-11)
+
+User requested a fresh JAR build from the existing verified translation configuration. No new translation entries are claimed in this rebuild-only step. The build workflow is configured to run on changes to this progress report and will perform its own dry-run, patch validation, repack, and artifact upload.
